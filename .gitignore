@@ -13,3 +13,4 @@ qa/
 reference/
 .env*
 .wrangler/
+.ig-state.json

@@ -29,12 +29,21 @@ export async function recentPosts(user = USER) {
 }
 
 const posts = await recentPosts();
-// --check: exit 0 when the feed has a post the site doesn't (so the hourly job should run), 1 when there's nothing new.
+// --check: exit 0 when the feed has a post the site doesn't, or a live story's post changed or vanished on Instagram
+// (scripts/check-updates.mjs reads a small batch each hour), so the hourly job should run. 1 when there's nothing to do.
 if (process.argv.includes('--check')) {
   const { existingCodes } = await import('./import-instagram.mjs');
   const fresh = posts.filter((p) => !existingCodes().has(p.code));
-  console.log(fresh.length ? `New on Instagram: ${fresh.map((p) => p.code).join(' ')}` : 'Nothing new on Instagram.');
-  process.exit(fresh.length ? 0 : 1);
+  let changed = [], removed = [];
+  try { ({ changed, removed } = await (await import('./check-updates.mjs')).scan({ limit: 14, gap: 700 })); }
+  catch (e) { console.log(`Update scan skipped: ${e.message}`); }
+  const lines = [
+    fresh.length && `New on Instagram: ${fresh.map((p) => p.code).join(' ')}`,
+    changed.length && `Changed on Instagram: ${changed.map((p) => p.code).join(' ')}`,
+    removed.length && `Removed from Instagram: ${removed.map((p) => p.code).join(' ')}`,
+  ].filter(Boolean);
+  console.log(lines.length ? lines.join('\n') : 'Nothing new on Instagram.');
+  process.exit(lines.length ? 0 : 1);
 }
 console.log(`Instagram feed: ${posts.length} newest posts read (${posts[0]?.date || 'none'} newest).`);
 const added = await importPosts(posts, { dry: DRY });
