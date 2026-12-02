@@ -9,7 +9,7 @@ const DRY = process.argv.includes('--dry-run');
 const USER = 'nwa_next';
 
 export async function recentPosts(user = USER) {
-  const res = await fetch(`https://www.instagram.com/${user}/embed/`, { headers: { 'user-agent': 'Mozilla/5.0' } });
+  const res = await fetch(`https://www.instagram.com/${user}/embed/`, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`profile embed answered ${res.status}`);
   const html = await res.text();
   // The page carries its data as a JSON string inside a JSON object: "contextJSON":"{\"context\":...}"
@@ -34,8 +34,8 @@ const posts = await recentPosts();
 if (process.argv.includes('--check')) {
   const { existingCodes } = await import('./import-instagram.mjs');
   const fresh = posts.filter((p) => !existingCodes().has(p.code));
-  let changed = [], removed = [];
-  try { ({ changed, removed } = await (await import('./check-updates.mjs')).scan({ limit: 14, gap: 700 })); }
+  let changed = [], removed = [], unknown = [];
+  try { ({ changed, removed, unknown } = await (await import('./check-updates.mjs')).scan({ limit: 14, gap: 700, budget: 30000 })); }
   catch (e) { console.log(`Update scan skipped: ${e.message}`); }
   const lines = [
     fresh.length && `New on Instagram: ${fresh.map((p) => p.code).join(' ')}`,
@@ -43,6 +43,7 @@ if (process.argv.includes('--check')) {
     removed.length && `Removed from Instagram: ${removed.map((p) => p.code).join(' ')}`,
   ].filter(Boolean);
   console.log(lines.length ? lines.join('\n') : 'Nothing new on Instagram.');
+  if (unknown.length) console.log(`Update scan: ${unknown.length} post(s) unreadable (${unknown[0].why}).`);
   process.exit(lines.length ? 0 : 1);
 }
 console.log(`Instagram feed: ${posts.length} newest posts read (${posts[0]?.date || 'none'} newest).`);

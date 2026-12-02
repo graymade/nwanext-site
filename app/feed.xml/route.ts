@@ -10,7 +10,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 // Images point at the 1200px JPEG made by scripts/images.mjs (same path as the content uses).
 export function GET() {
   const site = getSite();
-  const items = getArticles().slice(0, 50).map((a) => {
+  const items = getArticles().filter((a) => !a.replacedBy).slice(0, 50).map((a) => {
     const img = a.showImage && a.image && mediaInfo(a.image) ? absoluteUrl(a.image) : '';
     const file = img && a.image ? path.join(process.cwd(), 'public', a.image) : '';
     const length = file && fs.existsSync(file) ? fs.statSync(file).size : 0;

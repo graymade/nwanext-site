@@ -172,6 +172,9 @@ export function getArticles(): Article[] {
       modified: updates[0] ? new Date(`${updates[0].date}T12:00:00-06:00`).toISOString() : new Date(data.date || Date.now()).toISOString(),
     } satisfies Article;
   });
+  // replaced_by only counts when it names a real story; otherwise the story would vanish from lists with nothing to point to.
+  const slugs = new Set(list.map((a) => a.slug));
+  for (const a of list) if (a.replacedBy && (!slugs.has(a.replacedBy) || a.replacedBy === a.slug)) { console.warn(`replaced_by "${a.replacedBy}" on ${a.slug} names no story; ignored`); a.replacedBy = undefined; }
   // Stories dated after "now" are left out, so NWA_NOW previews the site as it was on that day.
   const visible = list.filter((a) => new Date(a.date) <= NOW);
   visible.sort((a, b) => (a.date < b.date ? 1 : -1));
