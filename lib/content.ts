@@ -32,7 +32,14 @@ export type Article = {
   free: boolean;
   html: string;
   text: string;
+  // Corrections, newest first: shown as "Updated" notes at the top of the story (IG_SYNC_LOOP.md, corrections).
+  updates: Update[];
+  // When the Instagram post was removed and replaced by a newer story: that story's slug. Kept live, out of lists.
+  replacedBy?: string;
+  // The newest update date, or the posted date.
+  modified: string;
 };
+export type Update = { date: string; note: string };
 
 export type City = { slug: string; name: string; county: string; intro: string; lat: number; lon: number; featured: boolean };
 export type Guide = { slug: string; title: string; summary: string; order: number; html: string };
@@ -132,6 +139,10 @@ export function getArticles(): Article[] {
     const text = content.trim();
     const bodyMd = linkify(dropLeadSentence(String(data.title || ''), text));
     const hay = `${data.title} ${text}`.toLowerCase();
+    const updates: Update[] = (Array.isArray(data.updates) ? data.updates : [])
+      .filter((u: any) => u && u.date && u.note)
+      .map((u: any) => ({ date: String(u.date instanceof Date ? u.date.toISOString().slice(0, 10) : u.date).slice(0, 10), note: String(u.note).trim() }))
+      .sort((a: Update, b: Update) => (a.date < b.date ? 1 : -1));
     return {
       slug,
       title: String(data.title || 'Untitled'),
@@ -156,6 +167,9 @@ export function getArticles(): Article[] {
       free: data.free === true || /\bfree\b/.test(hay),
       html: marked.parse(bodyMd, { async: false }) as string,
       text,
+      updates,
+      replacedBy: data.replaced_by ? String(data.replaced_by) : undefined,
+      modified: updates[0] ? new Date(`${updates[0].date}T12:00:00-06:00`).toISOString() : new Date(data.date || Date.now()).toISOString(),
     } satisfies Article;
   });
   // Stories dated after "now" are left out, so NWA_NOW previews the site as it was on that day.

@@ -1,5 +1,5 @@
 // Every page body as HTML. app/**/page.tsx files call these and wrap them in the shell.
-import { getGuides, getPhotos, getResources, getSite, slugify, type City } from '../content';
+import { getArticle, getGuides, getPhotos, getResources, getSite, slugify, type City } from '../content';
 import { PLACES, TOPICS, placeBySlug, type Topic } from '../taxonomy';
 import { addDays } from '../now';
 import { B, CITIES, COUNTIES, I, all, badge, calMenu, cityUrl, countyOf, data, esc, ext, factsDl, img, label, lb, mark, INK, CLAY, more, news, openings, pastEvents, pick, pickMenu, save, short, showDay, split, today, townOpts, upcoming, wd, type V } from './kit';
@@ -80,6 +80,15 @@ const repeats = (p: string, ref: string) => { const a = words(p), b = words(ref)
 const md = (s: string) => esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, `<a href="$2" ${ext}>$1</a>`)
   .replace(/(^|[\s(])((?:https?:\/\/)?(?:www\.)?([\w-]+\.(?:com|org|net|edu|us|co|pizza|gov|events|art|coffee))(\/[^\s<)]*)?)(?=[\s.,;)]|$)/g, (m, pre, url, host) => `${pre}<a href="${url.startsWith('http') ? url : 'https://' + url}" ${ext}>${host}</a>`);
 
+// Corrections sit above the caption: a replaced post points to the story that took its place, then each update, newest first.
+const MON = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+const noteDay = (d: string) => `${MON[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8, 10))}`;
+function notes(a: V['a']) {
+  const to = a.replacedBy ? getArticle(a.replacedBy) : undefined;
+  const swap = to ? `<p class="upd-note"><b>This post was replaced.</b> <a href="/news/${esc(to.slug)}/">${esc(to.title)}</a></p>` : '';
+  return swap + a.updates.map((u) => `<p class="upd-note"><b>Updated ${noteDay(u.date)}:</b> ${md(u.note)}</p>`).join('');
+}
+
 export function story(v: V) {
   const a = v.a, paras = a.text.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
   const links: string[] = [];
@@ -103,7 +112,7 @@ export function story(v: V) {
   const srcUrl = src.find((x) => x.url)?.url;
   const fig = v.image ? `<figure class="stph">${label(kind)}${img(v.image, '(max-width:1000px) 100vw, 28rem', 1600, true, v.alt)}${v.credit || a.instagram ? `<figcaption>${v.credit ? `<span>Photo: ${srcUrl ? `<a href="${esc(srcUrl)}" ${ext}>${esc(v.credit)}</a>` : esc(v.credit)}</span>` : ''}${a.instagram ? `<a class="orig" href="${esc(a.instagram)}" ${ext}>Original post${I.arrow}</a>` : ''}</figcaption>` : ''}</figure>` : `<div class="stph none">${label(kind)}</div>`;
   return shell({ cur, body: `<article class="story wrap">
-<div class="stmain"><header class="sthead rv"><h1>${esc(a.title)}</h1>${dekCovered ? '' : `<p class="dek">${esc(v.summary)}</p>`}<p class="meta"><a href="${cityUrl(v.city)}">${esc(v.city)}</a> · Posted ${v.posted}</p></header>
+<div class="stmain"><header class="sthead rv"><h1>${esc(a.title)}</h1>${dekCovered ? '' : `<p class="dek">${esc(v.summary)}</p>`}<p class="meta"><a href="${cityUrl(v.city)}">${esc(v.city)}</a> · Posted ${v.posted}</p>${notes(a)}</header>
 <div class="prose rv">${body.map((p) => `<p>${md(p)}</p>`).join('')}
 ${links.length && v.kind === 'event' ? `<p><a href="${esc(links[0])}" ${ext}>Event details from the organizer</a></p>` : ''}
 ${src.length ? `<div class="srcs"><h2>Sources</h2><ul>${src.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" ${ext}>${esc(s.name)}</a>` : esc(s.name)}</li>`).join('')}</ul></div>` : ''}

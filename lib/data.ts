@@ -8,7 +8,8 @@ import { TODAY, addDays } from './now';
 export type Item = Story & { href: string; facts: Facts };
 export const item = (a: Article): Item => ({ ...story(a), href: `/news/${a.slug}/`, facts: factsFor(a) });
 
-export const items = () => getArticles().map(item);
+// Stories replaced by a newer post stay reachable at their URL but leave every list, calendar and count.
+export const items = () => getArticles().filter((a) => !a.replacedBy).map(item);
 const byStart = (a: Item, b: Item) => (a.facts.start! < b.facts.start! ? -1 : a.facts.start! > b.facts.start! ? 1 : (a.facts.startTime || '') < (b.facts.startTime || '') ? -1 : 1);
 
 // Events that have not ended, soonest first. A multi-day event counts from today while it runs.

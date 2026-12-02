@@ -24,6 +24,9 @@ tags:
   - nwa
 featured: false
 synced_from: 'instagram:Df52hhYE7Jc'
+updates:
+  - date: '2026-12-02'
+    note: 'The Lights of the Ozarks Parade moved to Dec. 10, so it no longer falls on opening night.'
 ---
 Fayetteville, the Square is getting a new brewery. 🍻
 
@@ -32,4 +35,4 @@ Foxglove Bar and Brewing opens Thursday, Dec 3rd, right on the Square at 37 E Ce
 📍 Foxglove Bar and Brewing, 37 E Center St, Fayetteville
 🗓️ Thursday, Dec 3rd, 3 to 10 PM
 
-It opens the same night as the Lights of the Ozarks Parade, so the Square will be buzzing. Come say hi to Logan and Hugh.
+It opens on the Square in the middle of Lights of the Ozarks season. Come say hi to Logan and Hugh.

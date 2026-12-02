@@ -86,7 +86,7 @@ export function articleLd(a: Article, f: Facts) {
     headline: a.title,
     description: a.summary || undefined,
     datePublished: a.date,
-    dateModified: a.date,
+    dateModified: a.modified,
     articleSection: a.category,
     ...(img ? { image: [absoluteUrl(img)] } : {}),
     author: { '@id': `${s.url}/#org` },

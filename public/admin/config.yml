@@ -17,7 +17,7 @@ collections:
   - name: articles
     label: Stories
     label_singular: Story
-    description: Published Instagram posts sync here automatically. Edit freely; the sync never overwrites a story once it exists.
+    description: Published Instagram posts sync here automatically. Edit freely. The sync never rewrites a story; it only adds Updates when a post changes on Instagram.
     folder: content/articles
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
@@ -49,6 +49,15 @@ collections:
         options: [opening, closing, building, changing]
       - { name: summary, label: Summary, widget: text, required: false, hint: One or two sentences for cards and search results. }
       - { name: event_date, label: Event date, widget: datetime, time_format: false, format: YYYY-MM-DD, required: false }
+      - label: Updates
+        name: updates
+        widget: list
+        required: false
+        hint: Corrections shown at the top of the story, newest first. Change the event date and any facts in the story too.
+        fields:
+          - { name: date, label: Date, widget: datetime, time_format: false, format: YYYY-MM-DD }
+          - { name: note, label: What changed, widget: string, hint: "One sentence, e.g. The parade moved to Thursday, Dec. 10 because of the forecast." }
+      - { name: replaced_by, label: Replaced by, widget: string, required: false, hint: "If the Instagram post was removed for a newer one, that story's slug (the part after /news/). This story then leaves every list." }
       - { name: featured, label: Lead story, widget: boolean, default: false, hint: The newest featured story becomes the homepage lead. }
       - { name: free, label: Free, widget: boolean, default: false, required: false, hint: Adds it to Free things to do. Stories that say "free" are added automatically. }
       - { name: body, label: Story, widget: markdown }

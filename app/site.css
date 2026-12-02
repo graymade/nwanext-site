@@ -540,6 +540,11 @@ html.js .big:not(.in) .bigsvg{translate:0 112%}
 .stph.none{display:flex;padding-block:1rem}
 .past{background:var(--card);border-radius:14px;padding:.9rem 1rem;margin-block-end:1rem;color:var(--muted)}
 .past a{color:var(--ink);font-weight:650;border-block-end:1.5px solid var(--clay)}
+/* Corrections at the top of a story: dated, above the caption, clay rule so they read as news, not decoration */
+.upd-note{border-inline-start:4px solid var(--clay);background:var(--card);border-radius:0 14px 14px 0;padding:.8rem 1rem;margin-block:0 1rem}
+.sthead .upd-note{margin-block:1.25rem 0;max-inline-size:40rem}.sthead .upd-note+.upd-note{margin-block-start:.6rem}
+.upd-note b{font-weight:750}
+.upd-note a{color:var(--ink);font-weight:650;border-block-end:1.5px solid var(--clay)}
 .nothing .btn{margin-inline-start:.5rem;vertical-align:middle}
 .empty .acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-block-start:1rem}
 .tipform .alt{font-size:.95rem;color:var(--muted)}.tipform .alt a,.tiphead a{border-block-end:1.5px solid var(--clay);font-weight:650;color:var(--ink)}

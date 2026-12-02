@@ -34,6 +34,9 @@ tags:
   - holidaylights
 featured: false
 synced_from: 'instagram:Df2x3HnjyVy'
+updates:
+  - date: '2026-12-02'
+    note: 'The Lights of the Ozarks Parade moved from Dec. 3 to Thursday, Dec. 10 at 6:30 PM because of the forecast.'
 ---
 The Square is about to glow again ✨
 
@@ -44,7 +47,7 @@ It all starts with Light Night on Friday, Nov 20 at 6 PM, when the switch flips 
 After opening night, the lights shine nightly from 5 PM to 1 AM through Jan 1. Bundle up, grab a hot cocoa and take a slow stroll around the Square. Admission is free.
 
 Save this date too:
-🎄 Lights of the Ozarks Parade: Thursday, Dec 3 at 6:30 PM around the Square
+🎄 Lights of the Ozarks Parade: Thursday, Dec 10 at 6:30 PM around the Square
 
 And here is a fun one: the display is nominated for USA Today 10Best Best Public Holiday Lights Display. You can vote once a day through Monday, Nov 30 at 11 AM to help Fayetteville land in the top 10.
 

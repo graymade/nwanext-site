@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const a = getArticle(slug);
   if (!a) return {};
-  return pageMeta({ title: a.title, description: a.summary || `${a.title}. ${a.city}, Northwest Arkansas.`, path: `/news/${a.slug}/`, image: a.showImage ? a.image : undefined, type: 'article' });
+  return pageMeta({ title: a.title, description: a.summary || `${a.title}. ${a.city}, Northwest Arkansas.`, path: `/news/${a.slug}/`, image: a.showImage ? a.image : undefined, type: 'article', noindex: !!a.replacedBy });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -22,7 +22,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const a = getArticle(slug);
   if (!a) notFound();
   const it = item(a);
-  const ev = eventLd(a, it.facts);
+  const ev = a.replacedBy ? null : eventLd(a, it.facts);
   return (
     <>
       <JsonLd data={articleLd(a, it.facts)} />

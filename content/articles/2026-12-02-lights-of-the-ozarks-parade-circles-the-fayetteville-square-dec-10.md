@@ -31,6 +31,10 @@ tags:
   - nwa
 featured: false
 synced_from: 'instagram:Dgcpl3ijywh'
+replaced_by: lights-of-the-ozarks-parade-in-fayetteville-postponed-to-dec-10
+updates:
+  - date: '2026-12-02'
+    note: 'This post said Dec. 3. The parade moved to Thursday, Dec. 10 at 6:30 PM because of the forecast.'
 ---
 Thursday night, the Square gets its parade. 🎄
 
@@ -43,7 +47,3 @@ Free to watch, just show up and find your spot.
 🎟 Free
 
 [@fayettevillear](https://www.instagram.com/fayettevillear/)
-
-## More details
-
-Experience Fayetteville now lists the parade for Thursday, Dec. 10, 2026, at 6:30 p.m., a week later than the Dec. 3 date in the post above (Experience Fayetteville). The route runs along East Avenue, clockwise around the Square and north on Block Avenue (Experience Fayetteville).
