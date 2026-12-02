@@ -86,7 +86,7 @@ const noteDay = (d: string) => `${MON[Number(d.slice(5, 7)) - 1]} ${Number(d.sli
 function notes(a: V['a']) {
   const to = a.replacedBy ? getArticle(a.replacedBy) : undefined;
   const swap = to ? `<p class="upd-note"><b>This post was replaced.</b> <a href="/news/${esc(to.slug)}/">${esc(to.title)}</a></p>` : '';
-  return swap + a.updates.map((u) => `<p class="upd-note"><b>Updated ${noteDay(u.date)}:</b> ${md(u.note)}</p>`).join('');
+  return swap + a.updates.map((u) => `<p class="upd-note"><b>Updated ${noteDay(u.date)}:</b> ${esc(u.note)}</p>`).join('');
 }
 
 export function story(v: V) {

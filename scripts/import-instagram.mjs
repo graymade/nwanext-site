@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
+import { remember } from './check-updates.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ARTICLES = path.join(ROOT, 'content/articles'), MEDIA = path.join(ROOT, 'media/posts');
@@ -144,6 +145,7 @@ const existing = existingCodes();
     for (const k of Object.keys(fm)) if (fm[k] === undefined || fm[k] === '' || (Array.isArray(fm[k]) && !fm[k].length && k !== 'tags')) delete fm[k];
     const name = `${date.slice(0, 10)}-${slug}.md`;
     if (!DRY) fs.writeFileSync(path.join(ARTICLES, name), matter.stringify(`${linkHandles(text)}\n`, fm));
+    if (!DRY) remember(p.code, caption); // baseline for check-updates.mjs, so an edit right after posting isn't missed
     names.add(name); existing.add(p.code); added.push(`${name}${image ? '' : ' (no picture)'}`);
   }
     log(`Instagram import: ${added.length} new, ${skipped.length} already on site, ${failed.length} failed.`);
