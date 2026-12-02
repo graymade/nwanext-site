@@ -66,9 +66,26 @@ export async function readPost(code) {
     const caption = unescape(m[1].replace(/<a class="CaptionUsername"[\s\S]*?<\/a>/, '').replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '')).replace(/\n{3,}/g, '\n\n').trim().replace(COMMENTS, '');
     return { status: 'ok', caption };
   }
-  // Instagram's own wording for a deleted or private post. Anything else (login wall, new layout) is unknown, never removed.
-  if (/may have been removed/i.test(html) && !/class="EmbeddedMedia/.test(html)) return { status: 'removed' };
-  return { status: 'unknown', why: 'no caption in embed' };
+  // Some live posts won't embed and show the same "may have been removed" notice, so the post page decides.
+  const page = await readPage(code);
+  if (page.status === 'ok') return page;
+  // Removed only when both say so: the embed's deleted-post notice and a post page with no post on it.
+  if (/may have been removed/i.test(html) && !/class="EmbeddedMedia/.test(html) && page.status === 'empty') return { status: 'removed' };
+  return { status: 'unknown', why: page.why || 'no caption in embed' };
+}
+
+// The post page's og:description holds the whole caption: 4 likes, 0 comments - nwa_next on November 18, 2026: "caption".
+async function readPage(code) {
+  let html;
+  try {
+    const r = await fetch(`https://www.instagram.com/p/${code}/`, { headers: { 'user-agent': 'Mozilla/5.0' }, redirect: 'follow', signal: AbortSignal.timeout(8000) });
+    if (!r.ok) return { status: 'unknown', why: `page HTTP ${r.status}` };
+    html = await r.text();
+  } catch (e) { return { status: 'unknown', why: String(e.message || e) }; }
+  const m = html.match(/<meta property="og:description" content="([^"]*)"/);
+  if (!m) return /<title>\s*Instagram\s*</.test(html) ? { status: 'empty' } : { status: 'unknown', why: 'post page changed' };
+  const d = unescape(m[1]), q = d.match(/^[\s\S]*? on [A-Z][a-z]+ \d{1,2}, \d{4}: "([\s\S]*)"\.?\s*$/);
+  return q ? { status: 'ok', caption: q[1].replace(COMMENTS, '').trim() } : { status: 'unknown', why: 'post page caption format changed' };
 }
 
 // Record a caption we already know (the importer calls this for each new post) so the first scan can't miss an edit.
