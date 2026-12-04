@@ -5,7 +5,8 @@ city: Fayetteville
 category: Events
 summary: >-
   Free Lights of the Ozarks movie nights play on the Downtown Fayetteville
-  Square at 6 PM on Saturdays, Dec. 5, 12 and 19.
+  Square: Frozen and The Grinch on Saturday, Dec. 12, and The Polar Express on
+  Dec. 19.
 sources:
   - name: 'Experience Fayetteville, Lights of the Ozarks'
     url: 'https://www.experiencefayetteville.com/experience/lights-of-the-ozarks'
@@ -29,13 +30,16 @@ tags:
   - nwa
 featured: false
 synced_from: 'instagram:DgVHqCbjw-K'
+updates:
+  - date: '2026-12-04'
+    note: 'There is no movie on Saturday, Dec. 5 because of the weather forecast. Frozen moved to Saturday, Dec. 12 at 5:30 PM, a double feature with The Grinch at 7:15 PM.'
 ---
 Grab a blanket, the Square is turning into a movie theater 🎬
 
-Lights of the Ozarks Holiday Movie Nights are back on the Downtown Fayetteville Square, with a free outdoor screening every Saturday night at 6. Frozen kicks it off December 5, followed by The Grinch on December 12 and The Polar Express on December 19. Bring a chair or a blanket and settle in under the lights.
+Lights of the Ozarks Holiday Movie Nights are back on the Downtown Fayetteville Square, with free outdoor screenings on Saturday nights. Frozen and The Grinch play as a double feature on December 12, and The Polar Express closes the series on December 19. Bring a chair or a blanket and settle in under the lights.
 
-🎬 Frozen, Sat Dec 5, 6 PM
-🎄 The Grinch, Sat Dec 12, 6 PM
+🎬 Frozen, Sat Dec 12, 5:30 PM
+🎄 The Grinch, Sat Dec 12, 7:15 PM
 🚂 The Polar Express, Sat Dec 19, 6 PM
 📍 Downtown Fayetteville Square
 🎟️ Free

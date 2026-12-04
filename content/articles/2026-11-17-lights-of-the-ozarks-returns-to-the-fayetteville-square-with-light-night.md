@@ -35,6 +35,8 @@ tags:
 featured: false
 synced_from: 'instagram:Df2x3HnjyVy'
 updates:
+  - date: '2026-12-04'
+    note: 'The Dec. 5 holiday movie night is off because of the weather forecast. Frozen moved to Saturday, Dec. 12, a double feature with The Grinch.'
   - date: '2026-12-02'
     note: 'The Lights of the Ozarks Parade moved from Dec. 3 to Thursday, Dec. 10 at 6:30 PM because of the forecast.'
 ---
@@ -55,4 +57,4 @@ Hosted by [@fayettevillear](https://www.instagram.com/fayettevillear/)
 
 ## More details
 
-Visits with Santa run from 6 to 8 PM on the Square on Fridays, Dec. 4, 11 and 18 (Experience Fayetteville). Holiday movie nights start at 6 PM on Saturdays, Dec. 5, 12 and 19 (Experience Fayetteville).
+Visits with Santa run from 6 to 8 PM on the Square on Fridays, Dec. 4, 11 and 18 (Experience Fayetteville). Holiday movie nights play on Saturday, Dec. 12 (Frozen at 5:30 PM, The Grinch at 7:15 PM) and Saturday, Dec. 19 at 6 PM (City of Fayetteville).
