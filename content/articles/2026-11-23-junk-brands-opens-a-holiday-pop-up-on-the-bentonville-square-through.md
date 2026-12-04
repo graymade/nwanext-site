@@ -32,12 +32,15 @@ tags:
   - nwa
 featured: false
 synced_from: 'instagram:DgFpikEjuQe'
+updates:
+  - date: '2026-12-04'
+    note: 'Weekend hours changed: the pop-up opens at 10 AM on Saturdays and noon on Sundays.'
 ---
 JUNK Brands has a home on the Bentonville Square for the holidays. 🎄
 
 Their holiday pop-up is open now through Christmas, stocked with headbands, hats, apparel, and gifts for the list-makers and last-minute shoppers.
 
 📍 117 W Central Ave, Bentonville
-🕚 Tue-Sat 11 AM-6 PM, Sun 11 AM-5 PM
+🕖 Tue-Fri 11 AM-6 PM, Sat 10 AM-6 PM, Sun 12-5 PM
 
 [@junkonthesquare](https://www.instagram.com/junkonthesquare/)

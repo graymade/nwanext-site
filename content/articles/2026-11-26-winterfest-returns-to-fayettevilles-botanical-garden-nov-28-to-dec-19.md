@@ -32,6 +32,9 @@ tags:
   - winterfest
 featured: false
 synced_from: 'instagram:DgNSqmdj8lg'
+updates:
+  - date: '2026-12-04'
+    note: 'The Dec. 5 daytime Winter Market is now free with registration. The evening Light Stroll is still ticketed.'
 ---
 Fayetteville, the Garden is glowing again ✨
 
@@ -39,10 +42,10 @@ WinterFest is back at the Botanical Garden of the Ozarks, Tuesdays and Saturdays
 
 🎄 Four Saturdays: Nov 28, Dec 5, 12, and 19
 💡 Light Stroll 5 to 7 PM on Nov 28, Dec 5, and Dec 12
-🎟️ $14 adults, $7 ages 4 to 17, free 3 and under
+🎟️ Dec 5 daytime market: free with registration. Evening Light Stroll: $14 adults, $7 ages 4 to 17, free 3 and under
 📍 4703 N Crossover Rd, Fayetteville
 
-Come during the day and your ticket gets you back in for the evening Light Stroll. Registration is required for everyone, including members, so grab your spot ahead of time. Season passes are $75 and cover four guests for all four Saturdays.
+Come during the day for the free Winter Market, then come back for the evening Light Stroll. Registration is required for everyone, including members, so grab your spot ahead of time. Season passes are $75 and cover four guests for all four Saturdays.
 
 [@bgozarks](https://www.instagram.com/bgozarks/)
 
