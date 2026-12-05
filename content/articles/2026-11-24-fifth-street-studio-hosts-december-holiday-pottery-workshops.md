@@ -3,10 +3,15 @@ title: Fifth Street Studio hosts December holiday pottery workshops in Bentonvil
 date: '2026-11-24T13:41:01.000Z'
 city: Bentonville
 category: Events
-event_date: '2026-12-04'
+event_date: '2026-12-11'
 summary: >-
   Fifth Street Studio in Bentonville has one-night holiday pottery workshops
-  Dec. 4, 11 and 19, 6 to 8 PM, from $57. No experience needed.
+  Dec. 11 and 19, 6 to 8 PM, from $57. No experience needed.
+updates:
+  - date: '2026-12-05'
+    note: >-
+      The Dec. 4 poinsettia ornament session has passed, so two December
+      sessions still have seats: Dec. 11 and Dec. 19.
 sources:
   - name: Fifth Street Studio
     url: 'https://fifthstreet.studio/collections/workshops'
@@ -34,9 +39,8 @@ synced_from: 'instagram:DgIFddTiYte'
 ---
 Bentonville, your December plans just got craftier 🎄
 
-Fifth Street Studio has a run of festive one-night pottery workshops on the calendar, and every one ends with something handmade by you. All sessions run 6 to 8 PM, and no experience is needed. Three sessions still have seats:
+Fifth Street Studio has a run of festive one-night pottery workshops on the calendar, and every one ends with something handmade by you. All sessions run 6 to 8 PM, and no experience is needed. Two sessions still have seats:
 
-🌺 Fri Dec 4: Poinsettia Ornaments with Kelli Welsh, $73
 🏠 Fri Dec 11: Handbuilt Votive Houses, $73
 ⭐ Sat Dec 19: Carved Christmas Ornaments, $57
 
