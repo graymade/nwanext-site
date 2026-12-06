@@ -42,12 +42,19 @@ export const plansPanels = () => `<aside class="side">
 <div class="subp"><h3>Every event, in your calendar</h3><p>Subscribe once and new events show up on their own.</p>${subButtons()}</div></aside>`;
 const wkLabel = () => { const d = new Date(`${today}T12:00:00Z`), mon = addDays(today, -((d.getUTCDay() + 6) % 7)), sun = addDays(mon, 6), f = (k: string, o: Intl.DateTimeFormatOptions) => new Date(`${k}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', ...o });
   return `${f(mon, { month: 'short', day: 'numeric' })}–${mon.slice(5, 7) === sun.slice(5, 7) ? f(sun, { day: 'numeric' }) : f(sun, { month: 'short', day: 'numeric' })}`; };
+// This week's day strip, written at build time so the agenda doesn't jump when site.js fills it.
+// Same markup as render() in public/site.js, which replaces it with identical buttons on load.
+const stripDays = (list: V[]) => { const d = new Date(`${today}T12:00:00Z`), mon = addDays(today, -((d.getUTCDay() + 6) % 7));
+  return Array.from({ length: 7 }, (_, i) => { const iso = addDays(mon, i), at = new Date(`${iso}T12:00:00Z`), n = list.filter((v) => showDay(v) === iso).length;
+    const nm = iso === today ? 'Today' : at.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+    const lab = `${at.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })}, ${n ? `${n} ${n === 1 ? 'event' : 'events'}` : 'nothing posted yet'}`;
+    return `<button type="button" data-day="${iso}" aria-pressed="false" class="${n ? 'has' : ''} ${i > 3 ? 'we' : ''}" ${iso < today ? 'disabled' : ''} aria-label="${lab}"><small>${nm}</small><b>${at.getUTCDate()}</b>${n ? `<i class="ct" aria-hidden="true">${n}</i>` : ''}</button>`; }).join(''); };
 // Event data for site.js (week strip, plans, calendar files).
 export const evData = (list: V[]) => data('ev', { now: today, ev: list.map((v) => ({ id: v.slug, t: v.name, s: v.icsS, e: v.icsE, l: v.full, u: `https://nwanext.com${v.href}`, d: `${v.day}, ${v.mon} ${v.dnum}`, date: showDay(v), city: v.city, c: v.cat })) });
 export const onBlock = (hTag = 'h2', id = 'on') => { const up = upcoming(); return `<section class="wrap ask rv" id="${id}"><${hTag} class="askh split">${wd(['Show', 'me', pick('what', WHAT, 'What'), 'in', pick('town', townOpts(up), 'Town')])}</${hTag}>
 ${pickMenu('what', WHAT, 'Pick what')}${pickMenu('town', townOpts(up), 'Pick a town')}
 <div class="wknav"><p class="wkl" aria-live="polite"><small>This week</small> <b>${wkLabel()}</b></p><button type="button" class="arw" data-wk="-1" aria-label="Previous week">${I.left}</button><button type="button" class="arw" data-wk="1" aria-label="Next week">${I.arrow}</button><button type="button" class="clear" hidden>Show the whole week</button></div>
-<div class="strip" role="group" aria-label="Pick a day"></div></section>
+<div class="strip" role="group" aria-label="Pick a day">${stripDays(up)}</div></section>
 <section class="wrap layout"><div class="agenda">${agendaRows(up)}<div class="empty" hidden><p>${up.length ? 'Nothing posted for that yet.' : 'Nothing on the calendar yet.'} We add events as soon as we confirm them.</p><div class="acts">${B('Jump to the next week with events', { cls: 'line', attrs: 'data-jump', icon: I.arrow })}${B('Tell us about an event', { cls: 'line', attrs: 'data-open="tip" data-kind="event"' })}${up.length ? '' : B('See new spots', { cls: 'ink', href: '/openings/', icon: I.arrow })}</div></div></div>${plansPanels()}</section>
 ${evData(up)}`; };
 
