@@ -79,6 +79,9 @@ export const slugify = (s: string) =>
   s.toLowerCase().replace(/&/g, 'and').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const HANDLES = (() => { try { return JSON.parse(fs.readFileSync(C('handles.json'), 'utf8')) as Record<string, string>; } catch { return {}; } })();
+// Titles never show an @handle: the mapped name, else the handle without its @ (Sam, 2026-12-06)
+export const deHandle = (t: string) => t.replace(/@([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*)/g, (_, h: string) => HANDLES[h.toLowerCase()] || h);
+export const handleName = (h: string): string | undefined => HANDLES[h.replace(/^@/, '').toLowerCase()];
 const plain = (md: string) => md.replace(/\[@([^\]]+)\]\([^)]+\)/g, (_, h: string) => HANDLES[h.toLowerCase()] || h).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_#>`]/g, '').replace(/\s+/g, ' ').trim();
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
 

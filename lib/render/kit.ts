@@ -2,7 +2,7 @@
 // Pages render these at build time (static HTML); public/site.js adds the behaviour. Ported from the Round 4 comp (_Round4/build-site.mjs).
 import MARKS from '../brand/marks.json';
 import media from '../media.json';
-import { getArticle, getCities, shortCredit, type Article, type City } from '../content';
+import { deHandle, getArticle, getCities, shortCredit, type Article, type City } from '../content';
 import { hasOpened, items, type Item } from '../data';
 import { TODAY, addDays } from '../now';
 import { googleCalendarUrl, runLabel } from '../when';
@@ -132,7 +132,7 @@ export function view(i: Item): V {
   const sources = a.sources.filter((x) => x.name).length ? a.sources.filter((x) => x.name) : said ? [{ name: said }] : [];
   const cat = [a.free && 'free', i.category === 'Arts & Music' && 'music', i.category === 'Outdoors' && 'outside'].filter(Boolean).join(' ');
   return {
-    slug: i.slug, href: i.href, title: a.title, name: short(cleanTitle(a.title), 70), city: i.city, topic: i.category, summary: a.summary,
+    slug: i.slug, href: i.href, title: deHandle(a.title), name: short(cleanTitle(deHandle(a.title)), 70), city: i.city, topic: i.category, summary: a.summary,
     kind, coming: f.kind === 'coming', upcoming: f.upcoming, featured: a.featured, free: a.free, date,
     posted: new Date(a.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: TZ }), postedIso: a.date,
     day: fmt(date, { weekday: 'short' }), dayLong: fmt(date, { weekday: 'long' }), mon: fmt(date, { month: 'short' }), dnum: +fmt(date, { day: 'numeric' }),
