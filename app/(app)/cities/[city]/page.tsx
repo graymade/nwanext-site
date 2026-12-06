@@ -3,7 +3,8 @@ import { getCities, photo } from '@/lib/content';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbLd, pageMeta } from '@/lib/seo';
 import { items } from '@/lib/data';
-import { cityAnswer, faqLd } from '@/lib/hubs';
+import { eventListLd } from '@/lib/hubs';
+import { snapshotWeekend } from '@/lib/render/hubs';
 import { inArea } from '@/lib/render/kit';
 import * as P from '@/lib/render/pages';
 import { getPhotos } from '@/lib/content';
@@ -28,7 +29,7 @@ export default async function Page({ params }: { params: Promise<{ city: string 
   const { city } = await params;
   const c = getCities().find((x) => x.slug === city)!;
   if (!inArea(c)) return <><meta httpEquiv="refresh" content="0; url=/cities/" /><Html html={P.outOfArea(c)} /></>;
-  // Quick answers (FAQPage) only on towns with stories, built from the same text the page shows.
-  const ans = hasStories(c.name) ? cityAnswer(c) : undefined;
-  return <>{ans && <JsonLd data={faqLd(ans.qa)} />}<JsonLd data={breadcrumbLd([{ name: 'Home', href: '/' }, { name: 'Towns', href: '/cities/' }, { name: c.name, href: `/cities/${c.slug}/` }])} /><Html html={P.town(c)} /></>;
+  // ItemList for the snapshot's "This weekend" rows (the same events the page shows).
+  const wk = hasStories(c.name) ? snapshotWeekend(c) : [];
+  return <>{wk.length > 0 && <JsonLd data={eventListLd(`Things to do in ${c.name} this weekend`, wk)} />}<JsonLd data={breadcrumbLd([{ name: 'Home', href: '/' }, { name: 'Towns', href: '/cities/' }, { name: c.name, href: `/cities/${c.slug}/` }])} /><Html html={P.town(c)} /></>;
 }

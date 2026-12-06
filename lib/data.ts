@@ -8,19 +8,44 @@ import { TODAY, addDays } from './now';
 export type Item = Story & { href: string; facts: Facts };
 export const item = (a: Article): Item => ({ ...story(a), href: `/news/${a.slug}/`, facts: factsFor(a) });
 
-// Stories replaced by a newer post stay reachable at their URL but leave every list, calendar and count.
-export const items = () => getArticles().filter((a) => !a.replacedBy).map(item);
+// Duplicate guard: two event stories on the same day in the same town with near-identical headlines are one event.
+// The newest stays in lists; the older one keeps its URL. The fix that sticks is `replaced_by` on the older story (IG_SYNC_LOOP.md 4b).
+const STOP = new Set(['the', 'a', 'an', 'in', 'on', 'at', 'to', 'of', 'and', 'its', 'for', 'with', 'returns', 'return', 'hosts', 'host', 'holds', 'comes', 'brings', 'dec', 'nov', 'oct', 'sept', 'jan']);
+const words = (t: string) => new Set(t.toLowerCase().replace(/['’]s\b/g, '').replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w && !STOP.has(w) && !/^\d+$/.test(w)));
+export function sameEvent(a: Item, b: Item) {
+  if (a.facts.kind !== 'event' || b.facts.kind !== 'event' || a.city !== b.city || a.facts.start !== b.facts.start) return false;
+  const x = words(a.title), y = words(b.title), both = [...x].filter((w) => y.has(w)).length;
+  return both / Math.min(x.size, y.size) >= 0.6;
+}
+export function dropDuplicates(list: Item[]) {
+  const kept: Item[] = [], dupes: [Item, Item][] = [];
+  for (const i of list) { const twin = kept.find((k) => sameEvent(k, i)); if (twin) dupes.push([i, twin]); else kept.push(i); }
+  return { kept, dupes };
+}
+let warned = false;
+// Stories replaced by a newer post (and duplicates the guard finds) stay reachable at their URL but leave every list, calendar and count.
+export const items = () => {
+  const { kept, dupes } = dropDuplicates(getArticles().filter((a) => !a.replacedBy).map(item));
+  if (dupes.length && !warned) { warned = true; for (const [d, k] of dupes) console.warn(`Duplicate event hidden from lists: ${d.slug} (same day, town and headline as ${k.slug}). Set replaced_by: ${k.slug} on it.`); }
+  return kept;
+};
+export const hiddenDuplicates = () => new Set(dropDuplicates(getArticles().filter((a) => !a.replacedBy).map(item)).dupes.map(([d]) => d.slug));
 const byStart = (a: Item, b: Item) => (a.facts.start! < b.facts.start! ? -1 : a.facts.start! > b.facts.start! ? 1 : (a.facts.startTime || '') < (b.facts.startTime || '') ? -1 : 1);
 
 // Events that have not ended, soonest first. A multi-day event counts from today while it runs.
-export const upcoming = (list = items()) => list.filter((i) => i.facts.kind === 'event' && i.facts.upcoming).sort(byStart);
+export const upcoming = (list = items()) =>
+  list.filter((i) => i.facts.kind === 'event' && i.facts.upcoming).sort((a, b) => { const x = `${showDay(a)}${a.facts.startTime || ''}`, y = `${showDay(b)}${b.facts.startTime || ''}`; return x < y ? -1 : x > y ? 1 : 0; });
 // Events that are over, most recent first.
 export const pastEvents = (list = items()) => list.filter((i) => i.facts.kind === 'event' && !i.facts.upcoming).sort((a, b) => -byStart(a, b));
 export const openings = (list = items()) => list.filter((i) => i.facts.kind === 'opening');
 export const comingSoon = (list = items()) => list.filter((i) => i.facts.kind === 'coming');
 
-// The day an event shows under in a calendar: its start, or today if it started already and still runs.
-export const showDay = (i: Item) => (i.facts.start! < TODAY && i.facts.end ? TODAY : i.facts.start!);
+// The first day on or after `from` that an event happens: the next date of a run ("Fridays, Dec. 4, 11 and 18"),
+// or `from` itself for a running event that started earlier.
+export const dayFrom = (i: Item, from: string) =>
+  i.facts.dates ? i.facts.dates.find((d) => d >= from) || i.facts.dates[i.facts.dates.length - 1] : i.facts.start! < from && i.facts.end ? from : i.facts.start!;
+// The day an event shows under in a calendar: its start, the next date of a run, or today if it started already and still runs.
+export const showDay = (i: Item) => dayFrom(i, TODAY);
 
 // Upcoming events grouped by day: [{ day: '2026-09-25', items: [...] }].
 export function byDay(list: Item[]) {
@@ -42,7 +67,11 @@ export function weekendOf(day: string) {
   return { from: fri, to: addDays(fri, 2) };
 }
 export const weekend = () => weekendOf(TODAY);
-export const inRange = (i: Item, from: string, to: string) => i.facts.start! <= to && (i.facts.end || i.facts.start!) >= from;
+// Does the event happen between from and to? A run of dates counts only on its own days.
+export const inRange = (i: Item, from: string, to: string) =>
+  i.facts.dates ? i.facts.dates.some((d) => d >= from && d <= to)
+  : i.facts.select ? [i.facts.start!, i.facts.end!].some((d) => d >= from && d <= to) // unstated dates: only the first and last day are known
+  : i.facts.start! <= to && (i.facts.end || i.facts.start!) >= from;
 
 export function cityStats() {
   const list = items();

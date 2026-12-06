@@ -30,6 +30,7 @@ tags:
   - NWA
 featured: false
 synced_from: 'instagram:DdtmGf1D626'
+replaced_by: big-diamond-comedy-festival-takes-over-downtown-bentonville-oct-22-to-24
 ---
 [@bigdiamondcomedyfestival](https://www.instagram.com/bigdiamondcomedyfestival/) is back in Bentonville Oct. 22–24.
 

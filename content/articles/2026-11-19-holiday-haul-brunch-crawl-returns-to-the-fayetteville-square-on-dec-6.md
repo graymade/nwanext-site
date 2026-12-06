@@ -28,6 +28,7 @@ tags:
   - nwa
 featured: false
 synced_from: 'instagram:Df52oa-E_Ub'
+replaced_by: holiday-haul-brunch-crawl-hits-20-stops-on-the-fayetteville-square-dec-6
 ---
 Fayetteville, brunch is better as a crawl. 🥂
 

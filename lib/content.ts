@@ -15,9 +15,11 @@ export type Article = {
   date: string;
   city: string;
   category: string;
-  status: '' | 'opening' | 'closing' | 'building' | 'changing';
+  status: '' | 'opening' | 'closing' | 'building' | 'changing' | 'coming-soon';
   summary: string;
   eventDate?: string;
+  // Last day of a multi-day or running event (CMS "Event ends"). The event counts as upcoming until this day is over.
+  eventEnd?: string;
   instagram?: string;
   instagramAlso?: string;
   format: 'post' | 'reel';
@@ -152,6 +154,7 @@ export function getArticles(): Article[] {
       status: (data.status || '') as Article['status'],
       summary: cleanSummary(String(data.title || ''), String(data.summary || ''), text),
       eventDate: data.event_date ? String(data.event_date) : undefined,
+      eventEnd: data.event_end ? String(data.event_end instanceof Date ? data.event_end.toISOString() : data.event_end).slice(0, 10) : undefined,
       instagram: data.instagram || undefined,
       instagramAlso: data.instagram_also || undefined,
       format: data.format === 'reel' ? 'reel' : 'post',

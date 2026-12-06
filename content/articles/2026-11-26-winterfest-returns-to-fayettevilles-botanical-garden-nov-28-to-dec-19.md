@@ -4,6 +4,7 @@ date: '2026-11-26T14:12:38.000Z'
 city: Fayetteville
 category: Events
 event_date: '2026-11-28'
+event_end: '2026-12-19'
 summary: >-
   WinterFest brings holiday lights, food trucks and themed Saturdays to the
   Botanical Garden of the Ozarks in Fayetteville, Tuesdays and Saturdays Nov. 28

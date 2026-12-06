@@ -6,6 +6,7 @@ date: '2026-11-17T20:22:43.000Z'
 city: Fayetteville
 category: Events
 event_date: '2026-11-20'
+event_end: '2027-01-01'
 summary: >-
   More than 500,000 lights return to Fayetteville's Historic Downtown Square,
   starting with Light Night on Friday, Nov. 20 at 6 PM. Lights shine nightly

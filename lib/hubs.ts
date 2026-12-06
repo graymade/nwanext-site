@@ -3,7 +3,7 @@
 // Page bodies (lib/render/hubs.ts) and metadata and JSON-LD (app/**/page.tsx) both read from here,
 // so the answer sentence, the list and the structured data always agree.
 import { absoluteUrl, getCities, type City } from './content';
-import { items, openings, upcoming, inRange, weekendOf, type Item } from './data';
+import { dayFrom, items, openings, upcoming, inRange, weekendOf, type Item } from './data';
 import { eventLd } from './seo';
 import { TODAY, addDays } from './now';
 
@@ -27,7 +27,7 @@ export const things = (n: number) => `${n} ${n === 1 ? 'thing' : 'things'} to do
 // Friday to Sunday in Central time. Monday to Thursday look ahead to the coming weekend; on Saturday and Sunday it is the rest of it.
 export const weekendWindow = () => weekendOf(TODAY);
 // The day an event shows under on a weekend page: its start, or the first day of the window if it started earlier and still runs.
-export const dayIn = (i: Item, from: string) => (i.facts.start! < from ? from : i.facts.start!);
+export const dayIn = (i: Item, from: string) => dayFrom(i, from);
 
 export function weekendEvents(city?: string) {
   const { from, to } = weekendWindow();
@@ -106,63 +106,3 @@ export const HOLIDAY_PATH = '/guides/holidays-nwa/';
 // ---------------------------------------------------------------- openings by town
 export const openingsFor = (city: string) => openings(items()).filter((i) => i.city === city).sort((a, b) => (a.date < b.date ? 1 : -1));
 export const openingsTitle = (town: string) => `New restaurants and openings in ${town}, AR`;
-
-// ---------------------------------------------------------------- answer block on city pages
-// Two plain sentences and up to three questions, built from the stories. Every clause is optional, so a town with no openings
-// never says "0 openings". The FAQPage JSON-LD uses the same text as the page.
-export type QA = { q: string; html: string };
-export function cityAnswer(c: City) {
-  const mine = items().filter((i) => i.city === c.name);
-  const year = TODAY.slice(0, 4);
-  const thisYear = mine.filter((i) => i.date.startsWith(year));
-  const op = openingsFor(c.name);
-  const opYear = op.filter((i) => i.date.startsWith(year));
-  const next = upcoming(mine)[0];
-  const hub = isHubTown(c.name);
-  const wk = weekendEvents(c.name);
-  const { from, to } = weekendWindow();
-  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const link = (href: string, t: string) => `<a href="${href}">${esc(t)}</a>`;
-  const posted = (i: Item) => fmt(i.date.slice(0, 10), { month: 'short', day: 'numeric' });
-  const nextWhen = (i: Item) => (i.facts.start! < TODAY && i.facts.end ? `now through ${fmt(i.facts.end, { month: 'short', day: 'numeric' })}` : fmt(i.facts.start!, { weekday: 'long', month: 'short', day: 'numeric' }));
-  const list3 = (xs: string[]) => (xs.length < 3 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
-  const short = (t: string) => (t.length > 80 ? t.slice(0, t.lastIndexOf(' ', 80)).replace(/[,;:]$/, '') + '…' : t);
-
-  const n = thisYear.length || mine.length;
-  const s1 = `NWA Next has posted ${n} ${n === 1 ? 'story' : 'stories'} from ${c.name}${thisYear.length ? ` so far in ${year}` : ''}${opYear.length ? `, including ${opYear.length} new ${opYear.length === 1 ? 'opening' : 'openings'}` : ''}.`;
-  const s2 = next ? `Next on the calendar, ${nextWhen(next)}: ${short(next.title)}.` : `Nothing in ${c.name} is on the calendar right now. We add events as soon as we confirm them.`;
-  const s2html = next ? `Next on the calendar, ${nextWhen(next)}: ${link(next.href, short(next.title))}.` : esc(s2);
-
-  const qa: QA[] = [];
-  const latest = mine[0];
-  if (latest) {
-    const ops = op.slice(0, 3);
-    qa.push({
-      q: `What’s new in ${c.name}?`,
-      html: `The latest story from ${esc(c.name)} is ${link(latest.href, short(latest.title))} (${posted(latest)}).${ops.length ? ` Recent openings include ${list3(ops.map((i) => link(i.href, short(i.title))))}.` : ''}`,
-    });
-  }
-  const wkHref = hub ? `/cities/${c.slug}/this-weekend/` : '/this-weekend/';
-  const range = rangeLabel(from, to);
-  qa.push({
-    q: `What’s on in ${c.name} this weekend?`,
-    html: wk.length
-      ? `${things(wk.length)} in ${esc(c.name)} this weekend, ${range}, including ${list3(wk.slice(0, 2).map((i) => link(i.href, short(i.title))))}. ${link(wkHref, hub ? `See all ${wk.length} on the ${c.name} weekend page` : 'See everything on across Northwest Arkansas this weekend')}.`
-      : `Nothing is posted for ${esc(c.name)} this weekend, ${range}, yet. ${link('/this-weekend/', 'See what’s on across Northwest Arkansas this weekend')}.`,
-  });
-  if (op.length) {
-    const opHref = hub ? `/openings/${c.slug}/` : '/openings/';
-    qa.push({
-      q: `Where are the newest openings in ${c.name}?`,
-      html: `${list3(op.slice(0, 3).map((i) => `${link(i.href, short(i.title))}${i.facts.address ? ` (${esc(i.facts.address)})` : ''}`))}. ${link(opHref, hub ? `Every new opening in ${c.name}` : 'Every new opening across Northwest Arkansas')}.`,
-    });
-  }
-  return { s1, s2, s2html, qa, indexed: mine.length > 0 };
-}
-
-export const faqLd = (qa: QA[]) => ({
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  // Google allows links in answer text; make them absolute.
-  mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.html.replace(/href="\//g, `href="${absoluteUrl('/')}`) } })),
-});

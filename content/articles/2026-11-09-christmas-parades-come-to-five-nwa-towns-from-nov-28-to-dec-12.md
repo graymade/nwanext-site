@@ -29,6 +29,7 @@ synced_from: 'instagram:DfhZjsfj4-p'
 updates:
   - date: '2026-12-02'
     note: 'The Lights of the Ozarks Parade in Fayetteville moved from Dec. 3 to Thursday, Dec. 10 at 6:30 PM because of the forecast. The list below has the new date.'
+event_end: '2026-12-12'
 ---
 Parade season is officially here 🎄
 

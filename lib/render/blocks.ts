@@ -1,7 +1,7 @@
 // Blocks shared by several pages: the hero, the "Show me ... in ..." agenda, weekends, cards and the towns list.
 import { addDays } from '../now';
 import { subscribeLinks } from '../ics';
-import { B, CITIES, priceShort, I, WHAT, calMenu, cityUrl, data, esc, factsDl, img, label, lb, more, pick, pickMenu, save, short, showDay, split, today, townOpts, upcoming, when, wd, type V } from './kit';
+import { B, CITIES, priceShort, thru, I, WHAT, calMenu, cityUrl, data, esc, factsDl, img, label, lb, more, pick, pickMenu, save, short, showDay, split, today, townOpts, upcoming, when, wd, type V } from './kit';
 
 // ---------------------------------------------------------------- hero
 // Slides: stories marked featured in the CMS first, then the soonest upcoming events, then the newest stories. Four at most, photos only.
@@ -24,7 +24,7 @@ export const hero = (slides: V[]) => `<section class="hero" aria-roledescription
 
 // ---------------------------------------------------------------- the agenda
 const evRow = (v: V, dayOf: (v: V) => string = showDay) => `<details class="ev" data-city="${esc(v.city)}" data-c="${v.cat}" data-date="${dayOf(v)}">
-<summary><span class="t">${v.startT}</span><span class="m"><span class="n">${esc(v.name)}</span><span class="w">${esc(v.at)}${v.price ? ` · ${v.price === 'Free' ? '<span class="free">Free</span>' : esc(priceShort(v.price))}` : ''}</span></span>${img(v.image, '96px', 240)}<span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="t">${v.startT}</span><span class="m"><span class="n">${esc(v.name)}</span><span class="w">${esc(v.at)}${thru(v, dayOf(v)) ? ` · ${thru(v, dayOf(v))}` : ''}${v.price ? ` · ${v.price === 'Free' ? '<span class="free">Free</span>' : esc(priceShort(v.price))}` : ''}</span></span>${img(v.image, '96px', 240)}<span class="chev" aria-hidden="true"></span></summary>
 <div class="evx"><p class="sum">${esc(v.summary)}</p>${factsDl(v)}<div class="acts">${calMenu(v, 'clay')}${save(v)}${v.tickets ? B('Tickets', { cls: 'line', href: v.tickets, attrs: 'target="_blank" rel="noopener"' }) : ''}${more(v.href)}</div></div></details>`;
 // dayOf picks the day an event shows under (a weekend page uses the weekend's first day for events that started earlier).
 export const agendaRows = (list: V[], dayOf: (v: V) => string = showDay) => {

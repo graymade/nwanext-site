@@ -3,7 +3,7 @@ title: Rocket Fizz soda and candy shop coming to downtown Bentonville
 date: '2026-11-29T15:46:59.000Z'
 city: Bentonville
 category: Business
-status: opening
+status: coming-soon
 summary: >-
   Rocket Fizz Soda Pop and Candy Shop is coming to E Central Ave and SE B St in
   downtown Bentonville, next to Dave Peel Park. No opening date yet.

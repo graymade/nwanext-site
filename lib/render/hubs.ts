@@ -4,11 +4,12 @@ import type { City } from '../content';
 import type { Item } from '../data';
 import { TODAY } from '../now';
 import { PLACES } from '../taxonomy';
-import { B, all, esc, showDay, upcoming, type V } from './kit';
+import { B, all, comingSoon, dayFromV, esc, openings, showDay, upcoming, type V } from './kit';
 import { agendaRows, newsItem, pghead, secHead, spotCard, subButtons } from './blocks';
+import { addDays } from '../now';
 import { shell } from './shell';
 import {
-  HOLIDAY_PATH, holidayHub, hubTowns, longDate, openingsFor, rangeLabel, things,
+  HOLIDAY_PATH, holidayHub, hubTowns, isHubTown, longDate, openingsFor, rangeLabel, things,
   townWeekendHref, townWeekendIndexed, weekendByTown, weekendEvents, weekendSentence, weekendWindow,
 } from '../hubs';
 
@@ -16,7 +17,7 @@ const byslug = () => new Map(all().map((v) => [v.slug, v]));
 const views = (list: Item[]) => { const m = byslug(); return list.map((i) => m.get(i.slug)!).filter(Boolean); };
 const updated = () => `<span class="small">Updated <time datetime="${TODAY}">${longDate(TODAY)}</time></span>`;
 // On a weekend page an event that started earlier and still runs shows under the first day of the weekend.
-const weekendDay = (from: string) => (v: V) => (v.date < from ? from : v.date);
+const weekendDay = (from: string) => (v: V) => dayFromV(v, from);
 
 // Links between the hub pages, so each one leads to the others.
 function planLinks(skip: string) {
@@ -79,13 +80,10 @@ export function holidays() {
   const key = (v: V) => `${showDay(v)}${v.startRaw.slice(8)}`;
   const up = views(h.up).sort((a, b) => (key(a) < key(b) ? -1 : 1)), past = views(h.past), other = views(h.other);
   const n = up.length;
+  // One short factual line, no prose.
   const lede = h.current
-    ? n
-      ? `${n} holiday ${n === 1 ? 'event' : 'events'} still to come across Northwest Arkansas this season, from Christmas lights and parades to markets and Santa visits, grouped by town. ${past.length ? `Plus ${past.length} from earlier in the season.` : ''}`
-      : `The ${y} holiday season in Northwest Arkansas: ${past.length + other.length} parades, markets, lights and Santa visits we covered, grouped by town.`
-    : h.showingLast
-      ? `We add ${y} holiday events as they’re announced. Until then, here’s what we covered last season.`
-      : `We add holiday events here as they’re announced, every year at this address. Nothing is posted for ${y} yet.`;
+    ? n ? `${n} still to come, soonest first, by town.${past.length ? ` ${past.length} earlier this season.` : ''}` : `${past.length + other.length} from this season, by town.`
+    : h.showingLast ? `We add ${y} events as they’re announced. Below: last season.` : `Nothing posted for ${y} yet. We add events as they’re announced.`;
   // One h2 per town. Coming up lists days as h3 (as on /this-weekend/); earlier ones are cards with the story's own date.
   const earlier = h.showingLast ? 'Last season in' : 'Earlier in';
   const note = '<p class="small">Some of these run for weeks or repeat; open the story for every date.</p>';
@@ -103,7 +101,37 @@ export function townOpenings(c: City) {
   const list = views(openingsFor(c.name));
   const meta = (v: V) => `Posted ${v.posted}${v.address ? ` · ${esc(v.address)}` : ''}`;
   const others = hubTowns().filter((x) => x.slug !== c.slug && openingsFor(x.name).length);
-  return shell({ cur: '/openings/', body: `${pghead(`New in ${c.name}`, `${list.length ? `${list.length} new ${list.length === 1 ? 'restaurant, shop or place' : 'restaurants, shops and places'} in ${esc(c.name)}, newest first.` : `No openings posted from ${esc(c.name)} yet.`}<br>${updated()}`)}
+  return shell({ cur: '/openings/', body: `${pghead(`New in ${c.name}`, `${list.length ? `${list.length} ${list.length === 1 ? 'opening' : 'openings'}, newest first.` : `No openings posted from ${esc(c.name)} yet.`}<br>${updated()}`)}
 <section class="wrap newsgrid rv">${list.map((v, i) => newsItem(v, i === 0, meta(v))).join('')}${list.length ? '' : `<p class="nothing">We add new spots as soon as we confirm them. ${B('Tell us about one', { cls: 'line sm', attrs: 'data-open="tip" data-kind="opening"' })}</p>`}</section>
+${comingSoonBlock(comingSoon().filter((v) => v.city === c.name), `Coming soon to ${c.name}`)}
 <section class="sec wrap rv tight">${secHead('More new spots', ['/openings/', 'All of NWA'])}<p class="chips">${others.map((x) => `<a href="/openings/${x.slug}/">${esc(x.name)}</a>`).join('')}<a href="/cities/${c.slug}/">Everything in ${esc(c.name)}</a>${hubTowns().some((x) => x.slug === c.slug) ? `<a href="/cities/${c.slug}/this-weekend/">${esc(c.name)} this weekend</a>` : ''}</p></section>` });
 }
+
+// ---------------------------------------------------------------- coming soon (announced, not open yet)
+// Newest first, announcements from the last 180 days only, so a place that has since opened doesn't linger. Short list, no prose.
+export const COMING_DAYS = 180;
+export const recentComing = (list: V[]) => list.filter((v) => v.postedIso.slice(0, 10) >= addDays(TODAY, -COMING_DAYS)).sort((a, b) => (a.postedIso < b.postedIso ? 1 : -1));
+export function comingSoonBlock(list: V[], h = 'Coming soon', withTown = false, n = 6) {
+  const shown = recentComing(list).slice(0, n);
+  return shown.length ? `<section class="sec wrap rv tight">${secHead(h)}<div class="around">${shown.map((v) => `<a href="${v.href}"><h3>${esc(v.title)}</h3><span>${withTown ? esc(v.city) : v.posted}</span></a>`).join('')}</div></section>` : '';
+}
+
+// ---------------------------------------------------------------- town page snapshot
+// What's happening, at a glance: this weekend (or what's coming up), new spots that are open, and what's coming soon.
+export const SNAP_EVENTS = 4;
+export function townSnapshot(c: City) {
+  const hub = isHubTown(c.name);
+  const { from } = weekendWindow();
+  const wk = views(weekendEvents(c.name));
+  const next = upcoming().filter((v) => v.city === c.name).slice(0, SNAP_EVENTS);
+  const sp = openings().filter((v) => v.city === c.name);
+  const events = wk.length
+    ? `<section class="sec wrap rv">${secHead('This weekend', [hub ? `/cities/${c.slug}/this-weekend/` : '/this-weekend/', hub ? `All ${wk.length} this weekend` : 'All of NWA'])}<div class="agenda solo">${agendaRows(wk.slice(0, SNAP_EVENTS), weekendDay(from))}</div></section>`
+    : next.length
+      ? `<section class="sec wrap rv">${secHead('Coming up', ['/events/', 'All events'])}<div class="agenda solo">${agendaRows(next)}</div></section>`
+      : `<section class="sec wrap rv">${secHead('Coming up')}<p class="nothing">Nothing on the calendar in ${esc(c.name)} yet. We add events as soon as we confirm them. ${B('Tell us about one', { cls: 'line sm', attrs: 'data-open="tip" data-kind="event"' })}</p></section>`;
+  const spots = sp.length ? `<section class="sec wrap rv tight">${secHead('New spots', hub ? [`/openings/${c.slug}/`, `All ${sp.length}`] : ['/openings/', 'All of NWA'])}<div class="spots">${sp.slice(0, 3).map((v) => spotCard(v)).join('')}</div></section>` : '';
+  return `${events}${spots}${comingSoonBlock(comingSoon().filter((v) => v.city === c.name), 'Coming soon', false, 4)}`;
+}
+// The events the snapshot shows, for its ItemList (markup matches what's on the page).
+export const snapshotWeekend = (c: City) => weekendEvents(c.name).slice(0, SNAP_EVENTS);

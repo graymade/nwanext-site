@@ -3,7 +3,7 @@ title: Toot Beirut plans January opening on Dickson Street in Fayetteville
 date: '2026-12-02T13:19:04.000Z'
 city: Fayetteville
 category: Food & Drink
-status: opening
+status: coming-soon
 summary: >-
   Toot Beirut, the Lebanese restaurant in Rogers since 2022, plans to open a
   second spot on Dickson Street in Fayetteville in January.

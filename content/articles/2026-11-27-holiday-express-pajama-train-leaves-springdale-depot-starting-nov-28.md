@@ -4,6 +4,7 @@ date: '2026-11-27T14:34:38.000Z'
 city: Springdale
 category: Events
 event_date: '2026-11-28'
+event_end: '2026-12-19'
 summary: >-
   The Arkansas and Missouri Railroad's Holiday Express Pajama Train runs from
   the Springdale Depot on select dates Nov. 28 through Dec. 19.

@@ -6,6 +6,7 @@ date: '2026-11-14T13:46:16.000Z'
 city: Fayetteville
 category: Events
 event_date: '2026-11-14'
+event_end: '2027-01-02'
 summary: >-
   The walk-through display at 4279 E Wyman Rd, with over 7 million lights, opens
   Saturday, Nov. 14, and runs nightly through Jan. 2. Admission is $10.

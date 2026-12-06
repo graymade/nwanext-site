@@ -29,6 +29,7 @@ tags:
   - nwa
 featured: false
 synced_from: 'instagram:DgajRRBj_Rh'
+event_end: '2026-12-18'
 ---
 Santa is making three trips to the Square 🎅
 

@@ -2,11 +2,12 @@
 import { getArticle, getGuides, getPhotos, getResources, getSite, slugify, type City } from '../content';
 import { PLACES, TOPICS, placeBySlug, type Topic } from '../taxonomy';
 import { addDays } from '../now';
-import { B, CITIES, COUNTIES, I, all, badge, calMenu, cityUrl, countyOf, data, esc, ext, factsDl, img, label, lb, mark, INK, CLAY, more, news, openings, pastEvents, pick, pickMenu, save, short, showDay, split, today, townOpts, upcoming, wd, type V } from './kit';
+import { B, CITIES, COUNTIES, I, all, comingSoon, badge, calMenu, cityUrl, countyOf, data, esc, ext, factsDl, img, label, lb, mark, INK, CLAY, more, news, openings, pastEvents, pick, pickMenu, save, short, showDay, split, today, townOpts, upcoming, wd, type V } from './kit';
 import { subButtons, agendaRows, around, countsFor, hero, heroSlides, newsItem, onBlock, pghead, secHead, spotCard, townsBlock, weekendsBlock } from './blocks';
 import { EMAIL, SOURCING, TAG, newsletterForm, shell, tipForm, tipStones } from './shell';
 import { countsOf, townData, townMap } from './towns';
-import { HOLIDAY_PATH, cityAnswer, holidayHub, hubTowns, isHubTown, openingsFor } from '../hubs';
+import { HOLIDAY_PATH, holidayHub, hubTowns, openingsFor } from '../hubs';
+import { comingSoonBlock, townSnapshot } from './hubs';
 
 const latest = () => all().filter((v) => v.kind !== 'event');
 
@@ -33,6 +34,7 @@ export function openingsPage() {
   const list = openings();
   return shell({ cur: '/openings/', body: `${pghead(wd(['New', 'spots', 'in', pick('town', townOpts(list), 'Town')]), 'Restaurants, shops and places that just opened across Benton and Washington counties.', true, pickMenu('town', townOpts(list), 'Pick a town'))}
 <section class="wrap spotgrid filt rv">${list.map((v, i) => spotCard(v, i === 0 ? '(max-width:700px) 100vw, 60vw' : '(max-width:700px) 50vw, 30vw', i === 0 ? 'lead' : '')).join('')}<p class="empty" ${list.length ? 'hidden' : ''}>No new spots posted there yet.</p></section>
+${comingSoonBlock(comingSoon(), 'Coming soon across NWA', true)}
 ${byTownChips()}` });
 }
 // Openings by town: one page per featured town that has openings.
@@ -62,18 +64,14 @@ ${data('towns', T)}` });
 
 export function town(c: City) {
   const mine = all().filter((v) => v.city === c.name);
-  const ev = upcoming().filter((v) => v.city === c.name), sp = openings().filter((v) => v.city === c.name), nw = news().filter((v) => v.city === c.name);
+  // "Changing in" is the story list: news that isn't an announcement (those sit in the snapshot's Coming soon block).
+  const nw = news().filter((v) => v.city === c.name && !v.coming);
   const recent = pastEvents().filter((v) => v.city === c.name).slice(0, 3);
   const ph = getPhotos().find((p) => p.city === c.name);
   const base = ph?.src.replace(/\.[^.]+$/, '');
   const phImg = ph ? `<img src="${base}-1600.webp" srcset="${[480, 800, 1200, 1600].map((s) => `${base}-${s}.webp ${s}w`).join(', ')}" sizes="100vw" alt="${esc(ph.caption)}" fetchpriority="high">` : '';
-  // Answer first (SEO_AEO_PLAN 4): two sentences from the stories, then quick answers, at the top. Only on towns with stories.
-  const ans = mine.length ? cityAnswer(c) : undefined, hub = isHubTown(c.name), nOp = openingsFor(c.name).length;
   return shell({ cur: '/cities/', body: `<section class="thero ${ph ? 'photo' : 'plain'}">${phImg}<div class="copy wrap"><h1 class="split">${split(c.name)}</h1><p>${esc(c.intro)}</p><p class="cty">${esc(c.county)}</p></div></section>
-${ans ? `<section class="wrap rv"><p class="lede">${esc(ans.s1)} ${ans.s2html}</p></section>
-<section class="wrap rv qa"><h2 class="vh">Quick answers about ${esc(c.name)}</h2><div class="prose">${ans.qa.map((x) => `<h3>${esc(x.q)}</h3><p>${x.html}</p>`).join('')}</div></section>` : ''}
-${mine.length ? `<section class="sec wrap rv">${secHead(`What’s on in ${c.name}`, hub ? [`/cities/${c.slug}/this-weekend/`, 'This weekend'] : ['/this-weekend/', 'This weekend'])}${ev.length ? `<div class="agenda solo">${agendaRows(ev)}</div>` : `<p class="nothing">Nothing coming up in ${esc(c.name)} yet. We add events as soon as we confirm them. ${B('Tell us about one', { cls: 'line sm', attrs: 'data-open="tip" data-kind="event"' })}</p>`}</section>` : ''}
-${sp.length ? `<section class="sec wrap rv tight">${secHead(`New in ${c.name}`, hub && nOp ? [`/openings/${c.slug}/`, `All ${nOp} new spots`] : undefined)}<div class="spots">${sp.slice(0, 3).map((v) => spotCard(v)).join('')}</div></section>` : ''}
+${mine.length ? townSnapshot(c) : ''}
 ${nw.length ? `<section class="sec wrap rv tight">${secHead(`Changing in ${c.name}`)}<div class="around">${nw.map((v) => `<a href="${v.href}"><h3>${esc(v.title)}</h3><span>${v.posted}</span></a>`).join('')}</div></section>` : ''}
 ${recent.length ? `<section class="sec wrap rv tight">${secHead(`Recently in ${c.name}`)}<div class="spots">${recent.map((v) => spotCard(v, '30vw', '', '')).join('')}</div></section>` : ''}
 ${!mine.length ? `<section class="sec wrap rv tight"><p class="nothing">No stories from ${esc(c.name)} yet. Know something we should cover? ${B('Send a tip', { cls: 'clay sm', attrs: 'data-open="tip"' })}</p></section>` : ''}

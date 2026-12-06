@@ -31,6 +31,7 @@ tags:
   - NWA
 featured: false
 synced_from: 'instagram:DdtlbytD0q9'
+replaced_by: scott-family-amazeum-opens-the-hangout-wing-in-bentonville-on-nov-7
 ---
 [@amazeum](https://www.instagram.com/amazeum/) opens The Hangout on Saturday, Nov. 7.
 

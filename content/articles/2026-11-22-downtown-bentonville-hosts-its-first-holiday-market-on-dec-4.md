@@ -28,6 +28,7 @@ tags:
   - christmas
 featured: false
 synced_from: 'instagram:DgDIsF_jMPB'
+replaced_by: downtown-bentonville-holiday-market-brings-60-makers-to-a-street-dec-4
 ---
 Bentonville is getting a brand-new holiday market. 🎄
 

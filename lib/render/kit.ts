@@ -89,10 +89,10 @@ export function img(src: string | undefined, sizes: string, w = 800, eager = fal
 // ---------------------------------------------------------------- the view model
 export type V = {
   slug: string; href: string; title: string; name: string; city: string; topic: string; summary: string;
-  kind: 'event' | 'opening' | 'news'; upcoming: boolean; featured: boolean; free: boolean;
+  kind: 'event' | 'opening' | 'news'; coming: boolean; upcoming: boolean; featured: boolean; free: boolean;
   date: string; // YYYY-MM-DD: the event day, or the day it was posted
   posted: string; postedIso: string; day: string; dayLong: string; mon: string; dnum: number;
-  startRaw: string; endRaw: string; icsS: string; icsE: string; time: string; startT: string; multi: boolean; endDate: string;
+  startRaw: string; endRaw: string; icsS: string; icsE: string; time: string; startT: string; multi: boolean; endDate: string; dates: string[];
   venue: string; at: string; address: string; full: string; price: string; tickets: string; ages: string; hours: string;
   cat: string; image?: string; alt: string; credit: string; sources: { name: string; url?: string }[]; ics: string; gcal: string; maps: string;
   a: Article;
@@ -132,10 +132,10 @@ export function view(i: Item): V {
   const cat = [a.free && 'free', i.category === 'Arts & Music' && 'music', i.category === 'Outdoors' && 'outside'].filter(Boolean).join(' ');
   return {
     slug: i.slug, href: i.href, title: a.title, name: short(cleanTitle(a.title), 70), city: i.city, topic: i.category, summary: a.summary,
-    kind, upcoming: f.upcoming, featured: a.featured, free: a.free, date,
+    kind, coming: f.kind === 'coming', upcoming: f.upcoming, featured: a.featured, free: a.free, date,
     posted: new Date(a.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: TZ }), postedIso: a.date,
     day: fmt(date, { weekday: 'short' }), dayLong: fmt(date, { weekday: 'long' }), mon: fmt(date, { month: 'short' }), dnum: +fmt(date, { day: 'numeric' }),
-    startRaw, endRaw, icsS, icsE, time, startT: s ? `${s.t} ${s.ap}` : 'All day', multi: !!f.end, endDate: f.end || '',
+    startRaw, endRaw, icsS, icsE, time, startT: s ? `${s.t} ${s.ap}` : 'All day', multi: !!f.end, endDate: f.end || '', dates: f.dates || [],
     venue, at: where || i.city, address: f.address || '', full, price, tickets: url ? (url.startsWith('http') ? url : `https://${url}`) : '',
     ages: (a.text.match(/\b(?:Ages \d+\+|All ages|21\+|18\+)/i) || [])[0] || '', hours: line(a.text, '🕖'),
     cat, image: a.showImage ? a.image : undefined, alt: a.imageAlt || '', credit: a.showImage ? shortCredit(a.credits) || said || '' : '', sources,
@@ -156,13 +156,21 @@ export const cityUrl = (name: string) => { const c = CITIES().find((x) => x.name
 let cache: V[] | null = null;
 export const all = () => (cache ||= items().map(view));
 const byStart = (a: V, b: V) => (a.startRaw < b.startRaw ? -1 : 1);
-export const upcoming = () => all().filter((v) => v.kind === 'event' && v.upcoming).sort(byStart);
+// Soonest first by the day each shows under (a running event shows today, a run of dates on its next date), then by time.
+const nextKey = (v: V) => `${showDay(v)}${v.startRaw.slice(8)}`;
+export const upcoming = () => all().filter((v) => v.kind === 'event' && v.upcoming).sort((a, b) => (nextKey(a) < nextKey(b) ? -1 : 1));
 export const pastEvents = () => all().filter((v) => v.kind === 'event' && !v.upcoming).sort((a, b) => -byStart(a, b));
 export const openings = () => all().filter((v) => v.kind === 'opening');
 export const news = () => all().filter((v) => v.kind === 'news');
+// Announced but not open yet (CMS status coming-soon, or a headline like "coming to" / "plans a January opening"). Never counted as openings.
+export const comingSoon = () => all().filter((v) => v.coming);
 export const today = TODAY;
-// The day an event shows under: its start, or today if it started already and still runs.
-export const showDay = (v: V) => (v.date < TODAY && v.endDate && v.endDate >= TODAY ? TODAY : v.date);
+// The first day on or after `from` that an event happens (same rule as lib/data.ts dayFrom).
+export const dayFromV = (v: V, from: string) => (v.dates.length ? v.dates.find((d) => d >= from) || v.dates[v.dates.length - 1] : v.date < from && v.endDate && v.endDate >= from ? from : v.date);
+// The day an event shows under: its start, the next date of a run, or today if it started already and still runs.
+export const showDay = (v: V) => dayFromV(v, TODAY);
+// "through Dec 19" for a running event shown on a day before its last one (not for a run of separate dates).
+export const thru = (v: V, shown: string) => (v.multi && !v.dates.length && v.endDate > shown ? `through ${fmt(v.endDate, { month: 'short', day: 'numeric' })}` : '');
 
 // ---------------------------------------------------------------- shared small parts
 let calN = 0;

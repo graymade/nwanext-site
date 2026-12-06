@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { absoluteUrl, getArticles, getGuides } from '@/lib/content';
-import { cityStats, placeStats, topicStats } from '@/lib/data';
+import { cityStats, hiddenDuplicates, placeStats, topicStats } from '@/lib/data';
 import { HOLIDAY_PATH, holidayHub, hubTowns, openingsFor, townWeekendIndexed } from '@/lib/hubs';
 import { TODAY } from '@/lib/now';
 
@@ -9,6 +9,7 @@ export const dynamic = 'force-static';
 // Every hub page plus every story. Topic pages with fewer than three stories are noindex, so they stay out.
 export default function sitemap(): MetadataRoute.Sitemap {
   const articles = getArticles();
+  const dupes = hiddenDuplicates();
   const latest = articles[0]?.date;
   const page = (p: string, priority = 0.6) => ({ url: absoluteUrl(p), lastModified: latest, priority });
   return [
@@ -36,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/submit/', 0.4),
     page('/credits/', 0.2),
     page('/privacy/', 0.2),
-    ...articles.filter((a) => !a.replacedBy).map((a) => ({ url: absoluteUrl(`/news/${a.slug}/`), lastModified: a.modified, priority: 0.7 })),
+    // Replaced stories and duplicates the build guard hides stay out (their URLs still work).
+    ...articles.filter((a) => !a.replacedBy && !dupes.has(a.slug)).map((a) => ({ url: absoluteUrl(`/news/${a.slug}/`), lastModified: a.modified, priority: 0.7 })),
   ];
 }

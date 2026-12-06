@@ -27,6 +27,7 @@ tags:
   - holidaymarket
 featured: false
 synced_from: 'instagram:DfngAW6j8_T'
+replaced_by: the-momentary-hosts-winter-holiday-art-market-in-bentonville-on-nov-28
 ---
 Your holiday shopping can start with local makers.
 
