@@ -46,7 +46,7 @@ groups:
 lists:
   - tag: free
     title: Free things to do
-    intro: Free to visit.
+    intro: Free to get in. Special exhibitions can cost extra.
     art: t-free
     tint: moss
   - tag: rainy
@@ -297,7 +297,7 @@ places:
     kind: TouristAttraction
     type: Guided golf cart tours
     area: Downtown
-    why: 'Golf cart tours of town, holiday lights tours and a walking food tour.'
+    why: 'Golf cart tours of town, a walking food tour and holiday lights tours in season.'
     url: 'https://www.bigonbentonville.com/'
     story: big-on-bentonville-launches-a-99-walking-food-tour-in-downtown
   - group: Downtown and the square

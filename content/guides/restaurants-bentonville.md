@@ -292,7 +292,7 @@ places:
     type: Cafe
     area: Thaden Field
     address: '2205 SW I Street, Suite 100'
-    why: Breakfast and lunch next to the airstrip. Small planes take off while you eat.
+    why: Breakfast and lunch next to the Thaden Field airstrip, where small planes take off and land.
     url: 'https://www.louise.cafe/'
   - group: 'Coffee, breakfast and sweets'
     name: ButterScotch Bakery and Bar
