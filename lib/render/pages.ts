@@ -188,9 +188,17 @@ const directory = () => { const { groups } = getResources(); return `<section cl
 ${groups.map((g) => `<section class="dgroup" id="${slugify(g.title)}"><div><h3>${esc(g.title)}</h3><p>${esc(g.blurb)}</p></div><ul class="dlinks">${g.links.map((l) => `<li><a href="${esc(l.url)}" ${ext}><b>${esc(l.name)}</b>${l.note || l.city ? `<span>${esc(l.note || l.city || '')}</span>` : ''}</a></li>`).join('')}</ul></section>`).join('')}
 <p class="nothing">Missing something useful? ${B('Suggest a link', { cls: 'line sm', attrs: 'data-open="tip"' })}</p></section>`; };
 export const guides = () => shell({ body: `${pghead('Guides and resources', esc(getResources().intro))}<section class="wrap rv">${guideCards(guideList())}</section>${directory()}` });
+// A guide with listing rows: the answer first, then the rows by town (north to south), then the guide's own text.
+const longDay = (key: string) => new Date(`${key}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+function guideRows(g: ReturnType<typeof getGuides>[number]) {
+  if (!g.rows.length) return '';
+  const order = CITIES().map((c) => c.name), towns = [...new Set(g.rows.map((r) => r.town))].sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
+  return towns.map((t) => `<h2 id="${slugify(t)}">${esc(t)}</h2><ul>${g.rows.filter((r) => r.town === t).sort((a, b) => (a.date + (a.start || '') < b.date + (b.start || '') ? -1 : 1)).map((r) => `<li><b><a href="${esc(r.url)}" ${ext}>${esc(r.name)}</a></b>${r.story ? ` (<a href="/news/${esc(r.story)}/">our story</a>)` : ''}<br>${esc([r.venue, r.address].filter(Boolean).join(', '))}. ${esc(longDay(r.date))}, ${esc(r.time)}.${r.price ? ` ${esc(r.price)}.` : ''}${r.audience ? ` ${esc(r.audience)}.` : ''}</li>`).join('')}</ul>`).join('');
+}
 export function guide(slug: string) {
   const g = getGuides().find((x) => x.slug === slug)!;
-  return shell({ body: `${pghead(g.title, esc(g.summary))}<section class="wrap rv reading"><div class="prose">${g.html}</div><aside class="rail"><h2>More guides</h2>${guideCards(guideList().filter((x) => x.href !== `/guides/${slug}/`).slice(0, 3))}</aside></section>` });
+  const top = `${g.answer ? `<p>${esc(g.answer)}</p>` : ''}${g.lastChecked ? `<p><strong>Last checked:</strong> <time datetime="${g.lastChecked}">${esc(longDay(g.lastChecked).replace(/^\w+, /, ''))}</time></p>` : ''}`;
+  return shell({ body: `${pghead(g.title, esc(g.summary))}<section class="wrap rv reading"><div class="prose">${top}${guideRows(g)}${g.html}</div><aside class="rail"><h2>More guides</h2>${guideCards(guideList().filter((x) => x.href !== `/guides/${slug}/`).slice(0, 3))}</aside></section>` });
 }
 export function freeGuide() {
   const up = upcoming().filter((v) => v.free), past = pastEvents().filter((v) => v.free).slice(0, 9);

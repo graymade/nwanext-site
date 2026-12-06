@@ -36,7 +36,7 @@ collections:
       - name: city
         label: City
         widget: select
-        options: [Bentonville, Rogers, Springdale, Fayetteville, Farmington, Northwest Arkansas, Siloam Springs, Lowell, Bella Vista, Cave Springs, Prairie Grove, Eureka Springs]
+        options: [Bentonville, Rogers, Springdale, Fayetteville, Farmington, Northwest Arkansas, Siloam Springs, Lowell, Bella Vista, Cave Springs, Prairie Grove, West Fork, Eureka Springs]
       - name: category
         label: Topic
         widget: select
@@ -80,6 +80,7 @@ collections:
       - { name: tags, label: Hashtags, widget: list, required: false }
       - { name: story_id, label: Newsroom story ID, widget: hidden, required: false }
       - { name: synced_from, label: Synced from, widget: hidden, required: false }
+      - { name: origin, label: Written for, widget: select, options: [site], required: false, hint: "site = written for the website first, from published sources (no Instagram post yet). If Instagram later posts the same event, the sync links that post to this story instead of adding a second one. Leave blank for synced posts." }
 
   - name: guides
     label: Guides
@@ -90,6 +91,26 @@ collections:
       - { name: title, label: Title, widget: string }
       - { name: summary, label: Summary, widget: text }
       - { name: order, label: Order, widget: number, default: 10 }
+      - { name: answer, label: Answer first, widget: text, required: false, hint: One plain sentence that answers the question the guide is named for. Shown above everything else. }
+      - { name: last_checked, label: Last checked, widget: datetime, time_format: false, format: YYYY-MM-DD, required: false, hint: The day every row was last checked against its source. Shown on the page. }
+      - name: rows
+        label: Listings
+        widget: list
+        required: false
+        hint: "Shown by town above the guide text, and as event data for search. Every row needs a source link. Refresh at the same address each year."
+        summary: "{{date}} · {{town}} · {{name}}"
+        fields:
+          - { name: town, label: Town, widget: string }
+          - { name: name, label: Event, widget: string }
+          - { name: venue, label: Venue, widget: string }
+          - { name: address, label: Address, widget: string, required: false }
+          - { name: date, label: Date, widget: datetime, time_format: false, format: YYYY-MM-DD }
+          - { name: start, label: Start time (24-hour, for search data), widget: string, required: false, hint: "e.g. 21:00" }
+          - { name: time, label: Time as shown, widget: string, hint: "e.g. 9 PM to 1 AM" }
+          - { name: price, label: Price, widget: string, required: false }
+          - { name: audience, label: Who it's for, widget: string, required: false, hint: "e.g. Family-friendly, 21+, All ages" }
+          - { name: url, label: Source link, widget: string }
+          - { name: story, label: Our story (slug), widget: string, required: false }
       - { name: body, label: Guide, widget: markdown }
 
   - name: settings

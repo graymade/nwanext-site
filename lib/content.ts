@@ -42,7 +42,9 @@ export type Article = {
 export type Update = { date: string; note: string };
 
 export type City = { slug: string; name: string; county: string; intro: string; lat: number; lon: number; featured: boolean };
-export type Guide = { slug: string; title: string; summary: string; order: number; html: string };
+export type Guide = { slug: string; title: string; summary: string; order: number; html: string; answer?: string; lastChecked?: string; rows: GuideRow[] };
+// A guide's listing rows (e.g. New Year's Eve by town): rendered as the list and as ItemList data, so the two never drift.
+export type GuideRow = { town: string; name: string; venue: string; address?: string; date: string; start?: string; time: string; price?: string; audience?: string; url: string; story?: string };
 export type ResourceLink = { name: string; url: string; city?: string; note?: string };
 export type ResourceGroup = { title: string; blurb: string; links: ResourceLink[] };
 
@@ -201,6 +203,11 @@ export function getGuides(): Guide[] {
         summary: String(data.summary || ''),
         order: Number(data.order || 99),
         html: marked.parse(content, { async: false }) as string,
+        answer: data.answer ? String(data.answer).trim() : undefined,
+        lastChecked: data.last_checked ? String(data.last_checked instanceof Date ? data.last_checked.toISOString() : data.last_checked).slice(0, 10) : undefined,
+        rows: (Array.isArray(data.rows) ? data.rows : [])
+          .filter((r: any) => r && r.name && r.town && r.url && r.date)
+          .map((r: any) => ({ ...r, date: String(r.date instanceof Date ? r.date.toISOString() : r.date).slice(0, 10), start: r.start ? String(r.start) : undefined })) as GuideRow[],
       };
     })
     .sort((a, b) => a.order - b.order);
