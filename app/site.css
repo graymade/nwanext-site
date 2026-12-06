@@ -741,7 +741,7 @@ html.js .rv.in{opacity:1;translate:0 0}
  .chead .subs{margin-inline-start:0}
  .ways,.dlinks,.spots.grid3{grid-template-columns:minmax(0,1fr)}
  .sres li a{grid-template-columns:4rem 1fr;gap:.9rem}.sres img,.sres .sk{inline-size:4rem}
- .top{gap:1rem}
+ .top{gap:clamp(.25rem,30vw - 5.75rem,1rem)} /* 1rem from 360px up, tighter below so the four header controls fit at 320 */
  .top .logo .lt{display:none}.top .logo .ls{display:block;block-size:1.35rem}
  .plans span{display:none}
  /* phone tap targets: header controls, hero tabs and pause, small buttons and chips reach 44px */
