@@ -218,6 +218,8 @@ h1.askh{font-size:clamp(2.4rem,6.2vw,6rem)}
 .ev .t{font-weight:650;font-size:1.05rem}
 .ev .n{display:block;font-size:clamp(1.25rem,2vw,1.65rem);letter-spacing:-.01em;line-height:1.15;font-weight:650;transition:color .2s var(--ease-out)}
 .ev .w{display:block;color:var(--muted);margin-block-start:.2rem}
+/* one unbreakable word (a URL, an unmapped @handle) must wrap, not widen the page */
+.ev .n,.ev .w,.spot h3,.nw h2,.wkc li b,.stph figcaption span{overflow-wrap:anywhere}
 .ev>summary img{inline-size:5.5rem;aspect-ratio:1;object-fit:cover;border-radius:6px;transition:scale .4s var(--ease-out),rotate .4s var(--ease-out)}
 .chev{inline-size:2rem;block-size:2rem;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);position:relative;transition:rotate .3s var(--ease-out),background-color .2s var(--ease-out)}
 .chev::before,.chev::after{content:"";position:absolute;inset:50% 30%;block-size:1.5px;background:var(--ink);translate:0 -50%;transition:background-color .2s var(--ease-out)}
@@ -719,7 +721,7 @@ html.js .rv.in{opacity:1;translate:0 0}
  .nav,.top .cta{display:none}
  .menu-btn{display:inline-block;margin-inline-start:.5rem}
  .plans{margin-inline-start:.25rem}
- .layout{grid-template-columns:1fr}
+ .layout{grid-template-columns:minmax(0,1fr)}
  .side{position:static;grid-template-columns:1fr 1fr;align-items:start}
  .factbar{grid-template-columns:1fr 1fr}.factbar .acts{justify-self:start;grid-column:1/-1}
  .around{grid-template-columns:1fr}
@@ -774,7 +776,7 @@ html.js .rv.in{opacity:1;translate:0 0}
  .tipstones{grid-template-columns:1fr;row-gap:0}
  .tst{inline-size:82%;font-size:1.4rem}.tipstones .tst:is(.t0,.t1){--sx:0rem;--sy:0rem}.tst.t0{justify-self:start}.tst.t1{justify-self:end;margin-block-start:-.5rem}.tst.t2{grid-column:auto;justify-self:start;inline-size:82%;margin-block-start:-.5rem;margin-inline-start:6%}
  .two{grid-template-columns:1fr}
- .spotgrid{grid-template-columns:1fr 1fr}.spotgrid .spot.lead{grid-row:auto}
+ .spotgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.spotgrid .spot.lead{grid-row:auto}
  .nw{grid-template-columns:6.5rem 1fr;gap:1rem}.nw .sum{display:none}.nw.lead{grid-template-columns:1fr}.nw.lead .sum{display:block}
  .credl li{grid-template-columns:1fr;gap:.2rem}
  .fine{flex-direction:column}
