@@ -1,5 +1,5 @@
 // Every page body as HTML. app/**/page.tsx files call these and wrap them in the shell.
-import { getArticle, getGuides, getPhotos, getResources, getSite, slugify, type City } from '../content';
+import { deHandle, getArticle, getGuides, getPhotos, getResources, getSite, slugify, type City } from '../content';
 import { PLACES, TOPICS, placeBySlug, type Topic } from '../taxonomy';
 import { addDays } from '../now';
 import { B, CITIES, COUNTIES, I, all, comingSoon, badge, calMenu, cityUrl, countyOf, data, esc, ext, factsDl, img, label, lb, mark, INK, CLAY, more, news, openings, pastEvents, pick, pickMenu, save, short, showDay, split, today, townOpts, upcoming, wd, type V } from './kit';
@@ -8,6 +8,7 @@ import { EMAIL, SOURCING, TAG, newsletterForm, shell, tipForm, tipStones } from 
 import { countsOf, townData, townMap } from './towns';
 import { HOLIDAY_PATH, holidayHub, hubTowns, openingsFor } from '../hubs';
 import { comingSoonBlock, townSnapshot } from './hubs';
+import { creditLink } from './credit';
 
 const latest = () => all().filter((v) => v.kind !== 'event');
 
@@ -116,10 +117,10 @@ export function story(v: V) {
   const side = v.kind === 'event'
     ? `${!v.upcoming ? `<p class="past">This was on ${v.dayLong}, ${v.mon} ${v.dnum}. <a href="/events/">See what’s coming up</a></p>` : ''}${factsDl(v)}<div class="acts">${v.upcoming ? calMenu(v, 'clay') + save(v) : ''}${v.tickets ? B('Tickets', { cls: 'line', href: v.tickets, attrs: ext }) : ''}</div>`
     : `<dl class="facts">${v.address || v.venue || v.city ? `<div><dt>Where</dt><dd>${esc(v.address || v.at)}<br><a href="${esc(v.maps)}" ${ext}>Directions</a></dd></div>` : ''}${v.hours ? `<div><dt>Hours</dt><dd>${esc(v.hours)}</dd></div>` : ''}<div><dt>Posted</dt><dd>${v.posted}</dd></div></dl>${links[0] ? `<div class="acts">${B('Visit their site', { cls: 'ink', href: links[0], attrs: ext, icon: I.arrow })}</div>` : ''}`;
-  const srcUrl = src.find((x) => x.url)?.url;
-  const fig = v.image ? `<figure class="stph">${label(kind)}${img(v.image, '(max-width:1000px) 100vw, 28rem', 1600, true, v.alt)}${v.credit || a.instagram ? `<figcaption>${v.credit ? `<span>Photo: ${srcUrl ? `<a href="${esc(srcUrl)}" ${ext}>${esc(v.credit)}</a>` : esc(v.credit)}</span>` : ''}${a.instagram ? `<a class="orig" href="${esc(a.instagram)}" ${ext}>Original post${I.arrow}</a>` : ''}</figcaption>` : ''}</figure>` : `<div class="stph none">${label(kind)}</div>`;
+  const cr = creditLink(v.credit, src);
+  const fig = v.image ? `<figure class="stph">${label(kind)}${img(v.image, '(max-width:1000px) 100vw, 28rem', 1600, true, v.alt)}${cr || a.instagram ? `<figcaption>${cr ? `<span>Photo: ${cr.url ? `<a href="${esc(cr.url)}" ${ext}>${esc(cr.label)}</a>` : esc(cr.label)}</span>` : ''}${a.instagram ? `<a class="orig" href="${esc(a.instagram)}" ${ext}>Original post${I.arrow}</a>` : ''}</figcaption>` : ''}</figure>` : `<div class="stph none">${label(kind)}</div>`;
   return shell({ cur, body: `<article class="story wrap">
-<div class="stmain"><header class="sthead rv"><h1>${esc(a.title)}</h1>${dekCovered ? '' : `<p class="dek">${esc(v.summary)}</p>`}<p class="meta"><a href="${cityUrl(v.city)}">${esc(v.city)}</a> · Posted ${v.posted}</p>${notes(a)}</header>
+<div class="stmain"><header class="sthead rv"><h1>${esc(deHandle(a.title))}</h1>${dekCovered ? '' : `<p class="dek">${esc(v.summary)}</p>`}<p class="meta"><a href="${cityUrl(v.city)}">${esc(v.city)}</a> · Posted ${v.posted}</p>${notes(a)}</header>
 <div class="prose rv">${body.map((p) => `<p>${md(p)}</p>`).join('')}
 ${links.length && v.kind === 'event' ? `<p><a href="${esc(links[0])}" ${ext}>Event details from the organizer</a></p>` : ''}
 ${src.length ? `<div class="srcs"><h2>Sources</h2><ul>${src.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" ${ext}>${esc(s.name)}</a>` : esc(s.name)}</li>`).join('')}</ul></div>` : ''}
