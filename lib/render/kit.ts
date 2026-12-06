@@ -106,7 +106,7 @@ const line = (body: string, emoji: string) => (body.split('\n').find((l) => l.tr
 // The short price for list rows: the dollar amount when there is one ("Tickets from $46" -> "$46"), else the first word.
 export const priceShort = (p: string) => (p.match(/\$\d+(?:[.,]\d+)*/) || [p.split(' ')[0]])[0];
 // Titles sometimes end with the date ("... on Saturday, Oct. 3"); the date shows beside it anyway.
-const cleanTitle = (t: string) => t.replace(/ (on|this) (Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day,? ((Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.? \d+)?$/i, '').replace(/ tomorrow,? [A-Z][a-z]+ \d+$/, '');
+export const cleanTitle = (t: string) => t.replace(/ (on|this) (Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day,? ((Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.? \d+)?$/i, '').replace(/ tomorrow,? [A-Z][a-z]+ \d+$/, '');
 
 export function view(i: Item): V {
   const a = getArticle(i.slug)!;

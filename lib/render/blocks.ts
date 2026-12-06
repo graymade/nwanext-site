@@ -1,7 +1,7 @@
 // Blocks shared by several pages: the hero, the "Show me ... in ..." agenda, weekends, cards and the towns list.
 import { addDays } from '../now';
 import { subscribeLinks } from '../ics';
-import { B, CITIES, priceShort, thru, I, WHAT, calMenu, cityUrl, data, esc, factsDl, img, label, lb, more, pick, pickMenu, save, short, showDay, split, today, townOpts, upcoming, when, wd, type V } from './kit';
+import { B, CITIES, cleanTitle, priceShort, thru, I, WHAT, calMenu, cityUrl, data, esc, factsDl, img, label, lb, more, pick, pickMenu, save, short, showDay, split, today, townOpts, upcoming, when, wd, type V } from './kit';
 
 // ---------------------------------------------------------------- hero
 // Slides: stories marked featured in the CMS first, then the soonest upcoming events, then the newest stories. Four at most, photos only.
@@ -52,7 +52,12 @@ ${pickMenu('what', WHAT, 'Pick what')}${pickMenu('town', townOpts(up), 'Pick a t
 ${evData(up)}`; };
 
 // ---------------------------------------------------------------- weekends (the next five, from today)
-const wkRow = (v: V) => `<li><a href="${v.href}">${img(v.image, '56px', 240)}<span><b>${esc(v.name)}</b><span>${v.day} · ${v.startT} · ${esc(v.city)}${v.free ? ' · <span class="free">Free</span>' : ''}</span></span></a></li>`;
+// Weekend cards show the day and town on their own line, so the name drops a trailing date and "in <town>".
+const MO = '(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\\.?';
+const TAIL_DATE = new RegExp(`\\s+(?:on |from |through |until |starting )?(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\\.?,?\\s+)?${MO}\\s+\\d{1,2}(?:st|nd|rd|th)?(?:\\s*(?:and|to|through|-|–)\\s*(?:${MO}\\s+)?\\d{1,2})?(?:,?\\s+\\d{4})?$`, 'i');
+const cardName = (v: V) => { let t = cleanTitle(v.title).replace(TAIL_DATE, ''); t = t.replace(new RegExp(`\\s+(?:in|near) (?:downtown )?${v.city}$`, 'i'), '').replace(TAIL_DATE, '').replace(/\s+(?:runs|continues|is on)$/i, ''); return t || v.name; };
+const wkThumb = (v: V) => v.image ? img(v.image, '56px', 240) : `<span class="dt" aria-hidden="true"><small>${v.day}</small>${v.dnum}</span>`;
+const wkRow = (v: V) => `<li><a href="${v.href}">${wkThumb(v)}<span><b>${esc(cardName(v))}</b><span><span class="nb">${v.day} · ${v.startT}</span> <span class="nb">· ${esc(v.city)}</span>${v.free ? ' <span class="nb">· <span class="free">Free</span></span>' : ''}</span></span></a></li>`;
 export function weekendsBlock() {
   const up = upcoming(); if (!up.length) return '';
   const d = new Date(`${today}T12:00:00Z`).getUTCDay(), fri = d === 0 ? addDays(today, -2) : d === 6 ? addDays(today, -1) : addDays(today, 5 - d);
