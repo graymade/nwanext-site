@@ -10,11 +10,13 @@ export const item = (a: Article): Item => ({ ...story(a), href: `/news/${a.slug}
 
 // Duplicate guard: two event stories on the same day in the same town with near-identical headlines are one event.
 // The newest stays in lists; the older one keeps its URL. The fix that sticks is `replaced_by` on the older story (IG_SYNC_LOOP.md 4b).
-const STOP = new Set(['the', 'a', 'an', 'in', 'on', 'at', 'to', 'of', 'and', 'its', 'for', 'with', 'returns', 'return', 'hosts', 'host', 'holds', 'comes', 'brings', 'dec', 'nov', 'oct', 'sept', 'jan']);
-const words = (t: string) => new Set(t.toLowerCase().replace(/['’]s\b/g, '').replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w && !STOP.has(w) && !/^\d+$/.test(w)));
+// The town and the day's own words ("New Year's Eve", "downtown") say nothing about which event it is: two NYE parties in Bentonville are not one event.
+const STOP = new Set(['the', 'a', 'an', 'in', 'on', 'at', 'to', 'of', 'and', 'its', 'for', 'with', 'returns', 'return', 'hosts', 'host', 'holds', 'comes', 'brings', 'dec', 'nov', 'oct', 'sept', 'jan', 'new', 'year', 'years', 'eve', 'downtown']);
+const words = (t: string, town = '') => { const T = new Set(town.toLowerCase().split(/\s+/)); return new Set(t.toLowerCase().replace(/['’]s\b/g, '').replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w && !STOP.has(w) && !T.has(w) && !/^\d+$/.test(w))); };
 export function sameEvent(a: Item, b: Item) {
   if (a.facts.kind !== 'event' || b.facts.kind !== 'event' || a.city !== b.city || a.facts.start !== b.facts.start) return false;
-  const x = words(a.title), y = words(b.title), both = [...x].filter((w) => y.has(w)).length;
+  const x = words(a.title, a.city), y = words(b.title, b.city), both = [...x].filter((w) => y.has(w)).length;
+  if (!x.size || !y.size) return false;
   return both / Math.min(x.size, y.size) >= 0.6;
 }
 export function dropDuplicates(list: Item[]) {
