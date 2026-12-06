@@ -1,5 +1,6 @@
 // Makes phone-sized copies of the story and place photos from media/ (the originals).
 // WebP at several widths plus one 1200px JPEG for Open Graph, the feed and JSON-LD.
+// Guide illustrations (media/guides, transparent PNG) get WebP only, at small widths, so their alpha survives.
 // Idempotent: skips outputs newer than their source and never deletes anything.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,7 +15,8 @@ const fresh = (out, src) => fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs
 const manifest = {};
 let made = 0;
 
-for (const folder of ['posts', 'places']) {
+for (const folder of ['posts', 'places', 'guides']) {
+  const art = folder === 'guides';
   const inDir = path.join(SRC, 'media', folder);
   const outDir = path.join(OUT, 'media', folder);
   fs.mkdirSync(outDir, { recursive: true });
@@ -25,7 +27,7 @@ for (const folder of ['posts', 'places']) {
     const meta = await sharp(src).rotate().metadata();
     const w = meta.autoOrient?.width ?? meta.width;
     const h = meta.autoOrient?.height ?? meta.height;
-    const widths = WIDTHS.filter((x) => x <= w);
+    const widths = (art ? [240, 480] : WIDTHS).filter((x) => x <= w);
     if (!widths.length) widths.push(w);
     for (const width of widths) {
       const out = path.join(outDir, `${name}-${width}.webp`);
@@ -34,7 +36,7 @@ for (const folder of ['posts', 'places']) {
       made++;
     }
     const jpg = path.join(outDir, `${name}.jpg`);
-    if (!fresh(jpg, src)) {
+    if (!art && !fresh(jpg, src)) {
       await sharp(src).rotate().resize({ width: Math.min(1200, w) }).jpeg({ quality: 78, mozjpeg: true }).toFile(jpg);
       made++;
     }
