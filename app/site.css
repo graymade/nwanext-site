@@ -725,7 +725,7 @@ html.js .rv.in{opacity:1;translate:0 0}
  .spots{grid-template-columns:1fr 1fr}.spots>.spot:first-child{grid-column:1/-1}.spots>.spot:first-child img{aspect-ratio:4/3}
  .spots.rel>.spot:first-child{grid-column:auto}
  .car{grid-auto-columns:minmax(17rem,44%)}
- .story{grid-template-columns:minmax(0,1fr)}.stmain,.strail{display:contents}.sthead{order:0}.stph{order:1}.prose{order:2;padding-block-start:1.75rem}.stside{order:3;margin-block-start:1rem}
+ .story{grid-template-columns:minmax(0,1fr)}.stmain,.strail{display:contents}.sthead{order:0}.stph{order:1}.story .prose{order:2;padding-block-start:1.75rem}.stside{order:3;margin-block-start:1rem}
  .lrow{grid-template-columns:1fr}.letter .ok{grid-column:auto}
  .tips{grid-template-columns:1fr}.tiphead h2{max-inline-size:none}
  .about{grid-template-columns:1fr}
