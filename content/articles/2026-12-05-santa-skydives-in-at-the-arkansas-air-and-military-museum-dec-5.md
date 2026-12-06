@@ -27,11 +27,16 @@ tags:
   - northwestarkansas
   - nwa
 featured: false
+updates:
+  - date: '2026-12-05'
+    note: >-
+      Santa's drop moved from noon to 1 PM because of the cloud ceiling, and he
+      landed safely.
 synced_from: 'instagram:Dgkm-HCj-E6'
 ---
 Santa is skydiving into Fayetteville.
 
-The Arkansas Air and Military Museum is hosting Santa Drop and Holly Fest this Saturday, with a vintage Christmas market, the Hollyfest Parade at 10, pictures with Santa from 11 to 1, and the big moment at noon when Santa drops in, weather and ceiling permitting.
+The Arkansas Air and Military Museum is hosting Santa Drop and Holly Fest this Saturday, with a vintage Christmas market, the Hollyfest Parade at 10, pictures with Santa from 11 to 1, and the big moment at 1 PM when Santa drops in, weather and ceiling permitting.
 
 📍 Arkansas Air and Military Museum, 4290 S School Ave, Fayetteville
 🕐 Sat Dec 5, 9 AM-4 PM
