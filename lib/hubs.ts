@@ -84,7 +84,7 @@ export function holidaySeason(day = TODAY) {
 }
 // Matched on the headline only, with whole words, so "self-pour" or "lights" in a caption don't count.
 const HOLIDAY_RE =
-  /\b(christmas|xmas|holiday|holidays|holidaze|santa|jingle|tree lighting|nutcracker|grinch|hanukkah|menorah|kwanzaa|la posada|gingerbread|hot cocoa|cocoa crawl|carriage rides?|candy cane|winterfest|winter wonderland|winter (?:art |makers |holiday )?market|smells like snow|lights of the ozarks|giving machine|reindeer|pajama train|polar express|nativity|carols?|caroling|frozen movie)\b/i;
+  /\b(christmas|xmas|holiday|holidays|holidaze|santa|jingle|tree lighting|nutcracker|grinch|hanukkah|menorah|kwanzaa|la posada|gingerbread|hot cocoa|cocoa crawl|carriage rides?|candy cane|winterfest|winter wonderland|winter (?:holiday )?(?:arts? |makers |holiday )?market|smells like snow|lights of the ozarks|giving machine|festival of trees|reindeer|pajama train|polar express|nativity|carols?|caroling|frozen movie)\b/i;
 const seasonDay = (i: Item) => (i.facts.kind === 'event' ? i.facts.start! : i.date.slice(0, 10));
 const inSeason = (i: Item, s: { from: string; to: string }) => seasonDay(i) >= s.from && seasonDay(i) <= s.to;
 const holidayIn = (s: { from: string; to: string }) => items().filter((i) => i.facts.kind !== 'coming' && HOLIDAY_RE.test(i.title) && inSeason(i, s));
