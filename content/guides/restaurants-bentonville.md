@@ -1,6 +1,6 @@
 ---
 title: 'Bentonville restaurants: where to eat'
-summary: 'About 40 Bentonville restaurants, each checked against its own site: downtown and the square, 8th Street Market, date night, coffee, with kids and new openings.'
+summary: 'About 40 Bentonville restaurants, each checked against its own site or official listing: downtown and the square, 8th Street Market, date night, coffee, with kids and new openings.'
 order: 0.6
 city: Bentonville
 answer: 'Many of Bentonville''s restaurants sit around the downtown square and along SE 8th Street near 8th Street Market. For dinner downtown, start with The Preacher''s Son, Tusk and Trotter or Oven & Tap; for date night, Conifer or Sestina; for something quick, Casa Doner or CO-OP Ramen. New this year: Flyway Brewing, Yokozuna and Written by the Seasons.'
