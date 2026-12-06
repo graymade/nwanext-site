@@ -1,5 +1,6 @@
 import { absoluteUrl, getGuides, getSite } from '@/lib/content';
 import { cityStats, items, topicStats, upcoming } from '@/lib/data';
+import { HOLIDAY_PATH, holidayHub, holidayTitle, hubTowns, openingsFor, openingsTitle, townWeekendIndexed, weekendEvents, weekendSentence } from '@/lib/hubs';
 
 export const dynamic = 'force-static';
 
@@ -27,6 +28,13 @@ ${line('Towns', '/cities/', 'Bentonville, Rogers, Springdale, Fayetteville and t
 ${line('Guides', '/guides/', 'evergreen local guides')}
 ${line('About', '/about/', 'who runs NWA Next and how stories are sourced')}
 ${line('Send a tip', '/submit/')}
+
+## Answer pages (rebuilt daily)
+
+${line('Things to do in Northwest Arkansas this weekend', '/this-weekend/', weekendSentence(weekendEvents().length, 'Northwest Arkansas'))}
+${hubTowns().filter((c) => townWeekendIndexed(c.name)).map((c) => line(`Things to do in ${c.name} this weekend`, `/cities/${c.slug}/this-weekend/`, weekendSentence(weekendEvents(c.name).length, c.name))).join('\n')}
+${hubTowns().filter((c) => openingsFor(c.name).length).map((c) => line(openingsTitle(c.name), `/openings/${c.slug}/`, `${openingsFor(c.name).length} ${openingsFor(c.name).length === 1 ? 'opening' : 'openings'}, newest first`)).join('\n')}
+${holidayHub().indexed ? line(holidayTitle(holidayHub().season.year), HOLIDAY_PATH, 'Christmas lights, parades, holiday markets and Santa visits by town') : ''}
 
 ## Towns
 

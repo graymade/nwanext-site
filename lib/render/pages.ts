@@ -6,6 +6,7 @@ import { B, CITIES, COUNTIES, I, all, badge, calMenu, cityUrl, countyOf, data, e
 import { subButtons, agendaRows, around, countsFor, hero, heroSlides, newsItem, onBlock, pghead, secHead, spotCard, townsBlock, weekendsBlock } from './blocks';
 import { EMAIL, SOURCING, TAG, newsletterForm, shell, tipForm, tipStones } from './shell';
 import { countsOf, townData, townMap } from './towns';
+import { HOLIDAY_PATH, cityAnswer, holidayHub, hubTowns, isHubTown, openingsFor } from '../hubs';
 
 const latest = () => all().filter((v) => v.kind !== 'event');
 
@@ -31,8 +32,12 @@ ${!upcoming().length && past.length ? `<section class="sec wrap rv">${secHead('R
 export function openingsPage() {
   const list = openings();
   return shell({ cur: '/openings/', body: `${pghead(wd(['New', 'spots', 'in', pick('town', townOpts(list), 'Town')]), 'Restaurants, shops and places that just opened across Benton and Washington counties.', true, pickMenu('town', townOpts(list), 'Pick a town'))}
-<section class="wrap spotgrid filt rv">${list.map((v, i) => spotCard(v, i === 0 ? '(max-width:700px) 100vw, 60vw' : '(max-width:700px) 50vw, 30vw', i === 0 ? 'lead' : '')).join('')}<p class="empty" ${list.length ? 'hidden' : ''}>No new spots posted there yet.</p></section>` });
+<section class="wrap spotgrid filt rv">${list.map((v, i) => spotCard(v, i === 0 ? '(max-width:700px) 100vw, 60vw' : '(max-width:700px) 50vw, 30vw', i === 0 ? 'lead' : '')).join('')}<p class="empty" ${list.length ? 'hidden' : ''}>No new spots posted there yet.</p></section>
+${byTownChips()}` });
 }
+// Openings by town: one page per featured town that has openings.
+const byTownChips = () => { const T = hubTowns().map((c) => ({ c, n: openingsFor(c.name).length })).filter((t) => t.n);
+  return T.length ? `<section class="sec wrap rv tight">${secHead('New spots by town')}<p class="chips">${T.map((t) => `<a href="/openings/${t.c.slug}/">${esc(t.c.name)} · ${t.n}</a>`).join('')}</p></section>` : ''; };
 export function newsPage() {
   const list = news();
   return shell({ cur: '/news/', body: `${pghead(wd(['News', 'from', pick('town', townOpts(list), 'Town')]), 'What’s being built, proposed and changed across Benton and Washington counties, with the source on every story.', true, pickMenu('town', townOpts(list), 'Pick a town'))}
@@ -62,11 +67,15 @@ export function town(c: City) {
   const ph = getPhotos().find((p) => p.city === c.name);
   const base = ph?.src.replace(/\.[^.]+$/, '');
   const phImg = ph ? `<img src="${base}-1600.webp" srcset="${[480, 800, 1200, 1600].map((s) => `${base}-${s}.webp ${s}w`).join(', ')}" sizes="100vw" alt="${esc(ph.caption)}" fetchpriority="high">` : '';
+  // Answer first (SEO_AEO_PLAN 4): two sentences from the stories up top, quick answers further down. Only on towns with stories.
+  const ans = mine.length ? cityAnswer(c) : undefined, hub = isHubTown(c.name), nOp = openingsFor(c.name).length;
   return shell({ cur: '/cities/', body: `<section class="thero ${ph ? 'photo' : 'plain'}">${phImg}<div class="copy wrap"><h1 class="split">${split(c.name)}</h1><p>${esc(c.intro)}</p><p class="cty">${esc(c.county)}</p></div></section>
-${mine.length ? `<section class="sec wrap rv">${secHead(`What’s on in ${c.name}`, ['/events/', 'All events'])}${ev.length ? `<div class="agenda solo">${agendaRows(ev)}</div>` : `<p class="nothing">Nothing coming up in ${esc(c.name)} yet. We add events as soon as we confirm them. ${B('Tell us about one', { cls: 'line sm', attrs: 'data-open="tip" data-kind="event"' })}</p>`}</section>` : ''}
-${sp.length ? `<section class="sec wrap rv tight">${secHead(`New in ${c.name}`)}<div class="spots">${sp.slice(0, 3).map((v) => spotCard(v)).join('')}</div></section>` : ''}
+${ans ? `<section class="wrap rv"><p class="lede">${esc(ans.s1)} ${ans.s2html}</p></section>` : ''}
+${mine.length ? `<section class="sec wrap rv">${secHead(`What’s on in ${c.name}`, hub ? [`/cities/${c.slug}/this-weekend/`, 'This weekend'] : ['/this-weekend/', 'This weekend'])}${ev.length ? `<div class="agenda solo">${agendaRows(ev)}</div>` : `<p class="nothing">Nothing coming up in ${esc(c.name)} yet. We add events as soon as we confirm them. ${B('Tell us about one', { cls: 'line sm', attrs: 'data-open="tip" data-kind="event"' })}</p>`}</section>` : ''}
+${sp.length ? `<section class="sec wrap rv tight">${secHead(`New in ${c.name}`, hub && nOp ? [`/openings/${c.slug}/`, `All ${nOp} new spots`] : undefined)}<div class="spots">${sp.slice(0, 3).map((v) => spotCard(v)).join('')}</div></section>` : ''}
 ${nw.length ? `<section class="sec wrap rv tight">${secHead(`Changing in ${c.name}`)}<div class="around">${nw.map((v) => `<a href="${v.href}"><h3>${esc(v.title)}</h3><span>${v.posted}</span></a>`).join('')}</div></section>` : ''}
 ${recent.length ? `<section class="sec wrap rv tight">${secHead(`Recently in ${c.name}`)}<div class="spots">${recent.map((v) => spotCard(v, '30vw', '', '')).join('')}</div></section>` : ''}
+${ans ? `<section class="sec wrap rv tight">${secHead(`Quick answers about ${c.name}`)}<div class="prose">${ans.qa.map((x) => `<h3>${esc(x.q)}</h3><p>${x.html}</p>`).join('')}</div></section>` : ''}
 ${!mine.length ? `<section class="sec wrap rv tight"><p class="nothing">No stories from ${esc(c.name)} yet. Know something we should cover? ${B('Send a tip', { cls: 'clay sm', attrs: 'data-open="tip"' })}</p></section>` : ''}
 ${townsBlock(all(), 'More towns', 'h3')}${ph ? `<p class="wrap pcred">Top photo: ${esc(ph.caption)}. ${esc(ph.author)}, <a href="${esc(ph.license_url || ph.source)}" ${ext}>${esc(ph.license)}</a>. <a href="${esc(ph.source)}" ${ext}>Original</a></p>` : ''}` });
 }
@@ -181,7 +190,8 @@ ${months.map(grid).join('')}${data('months', months.map((m) => [m, mlabel(m)]))}
 }
 
 // ---------------------------------------------------------------- guides
-const guideList = () => [...getGuides().map((g) => ({ href: `/guides/${g.slug}/`, t: g.title, s: g.summary })), { href: '/guides/free-things-to-do/', t: 'Free things to do', s: 'Free outings and events we’ve covered across the area.' }, { href: '/calendar/', t: 'Events calendar', s: 'Every event by month. Subscribe in Apple, Google or Outlook.' }];
+const holidayCard = () => { const h = holidayHub(); return h.indexed ? [{ href: HOLIDAY_PATH, t: `Christmas in NWA ${h.season.year}`, s: 'Christmas lights, parades, holiday markets and Santa visits, grouped by town.' }] : []; };
+const guideList = () => [{ href: '/this-weekend/', t: 'This weekend', s: 'Things to do across Northwest Arkansas this weekend, town by town.' }, ...holidayCard(), ...getGuides().map((g) => ({ href: `/guides/${g.slug}/`, t: g.title, s: g.summary })), { href: '/guides/free-things-to-do/', t: 'Free things to do', s: 'Free outings and events we’ve covered across the area.' }, { href: '/calendar/', t: 'Events calendar', s: 'Every event by month. Subscribe in Apple, Google or Outlook.' }];
 const COLORS = ['clay', 'ink', 'moss', 'paper'];
 const guideCards = (list: { href: string; t: string; s: string }[]) => `<div class="gcards">${list.map((g, i) => `<a class="gcard ${COLORS[i % 4]}" href="${g.href}"><h3>${esc(g.t)}</h3><p>${esc(g.s)}</p>${I.tar}</a>`).join('')}</div>`;
 const directory = () => { const { groups } = getResources(); return `<section class="sec wrap rv dir" id="directory">${secHead('Local directory')}<nav class="anchors" aria-label="Directory sections">${groups.map((g) => `<a href="#${slugify(g.title)}">${esc(g.title)}</a>`).join('')}</nav>

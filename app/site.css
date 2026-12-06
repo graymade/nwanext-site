@@ -550,6 +550,8 @@ html.js .big:not(.in) .bigsvg{translate:0 112%}
 .tipform .alt{font-size:.95rem;color:var(--muted)}.tipform .alt a,.tiphead a{border-block-end:1.5px solid var(--clay);font-weight:650;color:var(--ink)}
 .tipform .err{color:var(--clay);font-weight:650}.tipform .err a{border-block-end:1px solid}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+/* town jump links under a hub page header (this weekend) */
+.jump{padding-block-end:clamp(1.5rem,4vw,3rem)}
 .chips a{padding:.5rem 1rem;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:650;transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}
 .lede a{color:var(--ink);border-block-end:1.5px solid var(--clay);font-weight:650}
 

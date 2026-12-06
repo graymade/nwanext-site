@@ -1,6 +1,9 @@
 import Html from '@/components/Html';
 import { getCities, photo } from '@/lib/content';
-import { pageMeta } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbLd, pageMeta } from '@/lib/seo';
+import { items } from '@/lib/data';
+import { cityAnswer, faqLd } from '@/lib/hubs';
 import { inArea } from '@/lib/render/kit';
 import * as P from '@/lib/render/pages';
 import { getPhotos } from '@/lib/content';
@@ -9,18 +12,23 @@ export const dynamicParams = false;
 // Every town keeps its address. Towns outside Benton and Washington counties point people to /cities/ (noindex, out of the sitemap).
 export const generateStaticParams = () => getCities().map((c) => ({ city: c.slug }));
 
+// A town with no stories yet is noindex and out of the sitemap (AGENTS.md, cities scale).
+const hasStories = (name: string) => items().some((i) => i.city === name);
+
 export async function generateMetadata({ params }: { params: Promise<{ city: string }> }) {
   const { city } = await params;
   const c = getCities().find((x) => x.slug === city);
   if (!c) return {};
   if (!inArea(c)) return { ...pageMeta({ title: c.name, description: 'NWA Next covers Benton and Washington counties.', path: '/cities/', noindex: true }) };
   const ph = getPhotos().find((p) => p.city === c.name);
-  return pageMeta({ title: `Things to do and what’s new in ${c.name}, AR`, description: `Events, new restaurants and shops, and what’s changing in ${c.name}, Arkansas. ${c.intro}`, path: `/cities/${c.slug}/`, image: ph ? photo(ph.slug)?.src : undefined });
+  return pageMeta({ title: `Things to do and what’s new in ${c.name}, AR`, description: `Events, new restaurants and shops, and what’s changing in ${c.name}, Arkansas. ${c.intro}`, path: `/cities/${c.slug}/`, image: ph ? photo(ph.slug)?.src : undefined, noindex: !hasStories(c.name) });
 }
 
 export default async function Page({ params }: { params: Promise<{ city: string }> }) {
   const { city } = await params;
   const c = getCities().find((x) => x.slug === city)!;
   if (!inArea(c)) return <><meta httpEquiv="refresh" content="0; url=/cities/" /><Html html={P.outOfArea(c)} /></>;
-  return <Html html={P.town(c)} />;
+  // Quick answers (FAQPage) only on towns with stories, built from the same text the page shows.
+  const ans = hasStories(c.name) ? cityAnswer(c) : undefined;
+  return <>{ans && <JsonLd data={faqLd(ans.qa)} />}<JsonLd data={breadcrumbLd([{ name: 'Home', href: '/' }, { name: 'Towns', href: '/cities/' }, { name: c.name, href: `/cities/${c.slug}/` }])} /><Html html={P.town(c)} /></>;
 }

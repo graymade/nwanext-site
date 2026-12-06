@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { absoluteUrl, getArticles, getGuides } from '@/lib/content';
 import { cityStats, placeStats, topicStats } from '@/lib/data';
+import { HOLIDAY_PATH, holidayHub, hubTowns, openingsFor, townWeekendIndexed } from '@/lib/hubs';
+import { TODAY } from '@/lib/now';
 
 export const dynamic = 'force-static';
 
@@ -12,8 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page('/', 1),
     page('/events/', 0.9),
+    // Weekend pages change every day; their lastmod is the build day.
+    { url: absoluteUrl('/this-weekend/'), lastModified: TODAY, priority: 0.9 },
+    ...hubTowns().filter((c) => townWeekendIndexed(c.name)).map((c) => ({ url: absoluteUrl(`/cities/${c.slug}/this-weekend/`), lastModified: TODAY, priority: 0.8 })),
     page('/calendar/', 0.8),
     page('/openings/', 0.9),
+    ...hubTowns().filter((c) => openingsFor(c.name).length).map((c) => ({ url: absoluteUrl(`/openings/${c.slug}/`), lastModified: openingsFor(c.name)[0].date, priority: 0.8 })),
     page('/news/', 0.8),
     page('/cities/', 0.7),
     // Towns with no stories yet are noindex, so they stay out until the first story lands.
@@ -22,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...placeStats().map((p) => page(p.href, 0.7)),
     page('/guides/', 0.7),
     page('/guides/free-things-to-do/', 0.8),
+    ...(holidayHub().indexed ? [{ url: absoluteUrl(HOLIDAY_PATH), lastModified: holidayHub().all.map((i) => i.date).sort().pop(), priority: 0.8 }] : []),
     ...getGuides().map((g) => page(`/guides/${g.slug}/`, 0.6)),
     page('/connect/', 0.5),
     page('/newsletter/', 0.5),
