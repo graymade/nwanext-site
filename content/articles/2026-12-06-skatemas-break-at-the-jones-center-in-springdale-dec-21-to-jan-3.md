@@ -12,7 +12,7 @@ sources:
 origin: site
 featured: false
 ---
-The Jones Center runs Skatemas Break from Dec. 21 to Jan. 3, with holiday public skating, crafts, family movies and hot chocolate. Public skate is noon to 4 PM on Dec. 21 and 22, and 11 AM to 2:30 PM and 7 to 8:30 PM on Saturday, Dec. 26. The center lists other days and holiday closures on its schedule.
+The Jones Center runs Skatemas Break from Dec. 21 to Jan. 3, with holiday public skating, crafts, family movies and hot chocolate. Public skate is noon to 4 PM on Dec. 21 and 22, and 11 AM to 2:30 PM and 7 to 8:30 PM on Saturday, Dec. 26. The center is closed Dec. 24, 25 and 31 and Jan. 1, and lists other days on its schedule.
 
 📍 The Jones Center, 922 E Emma Ave, Springdale
 🕖 Mon Dec 21, 12 to 4 PM, through Sun Jan 3
