@@ -1,7 +1,7 @@
 ---
 title: 'Bentonville restaurants: where to eat'
-summary: 'About 40 Bentonville restaurants, each checked against its own site or official listing: downtown and the square, 8th Street Market, date night, coffee, with kids and new openings.'
-order: 0.6
+summary: 'About 40 Bentonville restaurants checked against their own sites or listings: the square, 8th Street Market, date night, coffee, kids and new openings.'
+order: 3
 city: Bentonville
 answer: 'Many of Bentonville''s restaurants sit around the downtown square and along SE 8th Street near 8th Street Market. For dinner downtown, start with The Preacher''s Son, Tusk and Trotter or Oven & Tap; for date night, Conifer or Sestina; for something quick, Casa Doner or CO-OP Ramen. New this year: Flyway Brewing, Yokozuna and Written by the Seasons.'
 last_checked: '2026-12-06'
@@ -240,7 +240,7 @@ places:
     type: Southern breakfast
     area: Moberly Lane
     address: 1403 Moberly Lane
-    why: 'Scratch-made Southern breakfast, brunch and lunch, known for biscuits and gravy and beignets made to order. A second Bentonville location is at 1001 SW Regional Airport Blvd.'
+    why: 'Scratch-made Southern breakfast, brunch and lunch, with biscuits and gravy and beignets made to order on the menu. A second Bentonville location is at 1001 SW Regional Airport Blvd.'
     url: 'https://thebutteredbiscuit.com/'
   - group: 'Coffee, breakfast and sweets'
     name: Louise at Thaden Field

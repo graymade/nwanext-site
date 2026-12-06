@@ -71,15 +71,14 @@ export function town(c: City) {
   const base = ph?.src.replace(/\.[^.]+$/, '');
   const phImg = ph ? `<img src="${base}-1600.webp" srcset="${[480, 800, 1200, 1600].map((s) => `${base}-${s}.webp ${s}w`).join(', ')}" sizes="100vw" alt="${esc(ph.caption)}" fetchpriority="high">` : '';
   return shell({ cur: '/cities/', body: `<section class="thero ${ph ? 'photo' : 'plain'}">${phImg}<div class="copy wrap"><h1 class="split">${split(c.name)}</h1><p>${esc(c.intro)}</p><p class="cty">${esc(c.county)}</p></div></section>
-${mine.length ? townSnapshot(c) : ''}
-${townGuides(c)}
+${mine.length ? townSnapshot(c) : ''}${townGuides(c, '\n')}
 ${nw.length ? `<section class="sec wrap rv tight">${secHead(`Changing in ${c.name}`)}<div class="around">${nw.map((v) => `<a href="${v.href}"><h3>${esc(v.title)}</h3><span>${v.posted}</span></a>`).join('')}</div></section>` : ''}
 ${recent.length ? `<section class="sec wrap rv tight">${secHead(`Recently in ${c.name}`)}<div class="spots">${recent.map((v) => spotCard(v, '30vw', '', '')).join('')}</div></section>` : ''}
 ${!mine.length ? `<section class="sec wrap rv tight"><p class="nothing">No stories from ${esc(c.name)} yet. Know something we should cover? ${B('Send a tip', { cls: 'clay sm', attrs: 'data-open="tip"' })}</p></section>` : ''}
 ${townsBlock(all(), 'More towns', 'h3')}${ph ? `<p class="wrap pcred">Top photo: ${esc(ph.caption)}. ${esc(ph.author)}, <a href="${esc(ph.license_url || ph.source)}" ${ext}>${esc(ph.license)}</a>. <a href="${esc(ph.source)}" ${ext}>Original</a></p>` : ''}` });
 }
 // The town's own evergreen guides (where to eat, things to do), as cards.
-const townGuides = (c: City) => { const list = getGuides().filter((g) => g.city === c.name); return list.length ? `<section class="sec wrap rv tight">${secHead(`${c.name} guides`, ['/guides/', 'All guides'])}${guideCards(list.map((g) => ({ href: `/guides/${g.slug}/`, t: g.title, s: g.summary })))}</section>` : ''; };
+const townGuides = (c: City, pre = '') => { const list = getGuides().filter((g) => g.city === c.name); return list.length ? `${pre}<section class="sec wrap rv tight">${secHead(`${c.name} guides`, ['/guides/', 'All guides'])}${guideCards(list.map((g) => ({ href: `/guides/${g.slug}/`, t: g.title, s: g.summary })))}</section>` : ''; };
 // Towns outside Benton and Washington counties: the old address points people to the towns page.
 export const outOfArea = (c: City) => shell({ cur: '/cities/', body: `${pghead(c.name, `NWA Next covers Benton and Washington counties now, so ${esc(c.name)} doesn’t have its own page anymore.`)}<section class="wrap rv"><p class="nothing">${B('See the towns we cover', { cls: 'clay', href: '/cities/', icon: I.arrow })}</p></section>`, tipsBand: false });
 

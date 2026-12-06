@@ -1,7 +1,7 @@
 ---
 title: Things to do in Bentonville
-summary: 'Things to do in Bentonville, AR: free art museums, mountain bike trails, parks and playgrounds, the downtown square, rainy-day ideas and seasonal picks.'
-order: 0.7
+summary: 'Free art museums, mountain bike trails, parks and playgrounds, the downtown square, rainy-day ideas and seasonal picks in Bentonville, AR.'
+order: 3.1
 city: Bentonville
 answer: 'Start with Crystal Bridges and the Momentary, two art museums with free general admission, then walk or ride the trails at Slaughter Pen, Coler or the Razorback Greenway. With kids, add the Amazeum and the playgrounds at Memorial Park or Creekside Park. Downtown, the square has the free Walmart Museum, and the Rink at Lawrence Plaza runs from November to February.'
 last_checked: '2026-12-06'
@@ -235,14 +235,14 @@ places:
     type: Archery range
     area: SW F Street
     address: 1701 SW F St
-    why: An archery range with lessons and programs for all ages and skill levels. Winter hours run Wednesday to Sunday.
+    why: An archery range with lessons and programs for all ages and skill levels.
     url: 'https://peelcompton.org/the-quiver/'
   - group: Downtown and the square
     name: The Bentonville Square
     kind: TouristAttraction
     type: Historic square
     area: Downtown
-    why: 'The heart of downtown, ringed by restaurants and shops. Downtown Bentonville Inc. posts parades, markets and events on its calendar.'
+    why: 'The center of downtown, ringed by restaurants and shops. Downtown Bentonville Inc. posts parades, markets and events on its calendar.'
     url: 'https://downtownbentonville.org/'
     tags:
       - free
