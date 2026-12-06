@@ -266,11 +266,12 @@ function placeGuide(g: G) {
   const credit = ph ? `<p class="wrap pcred">Top photo: ${esc(ph.caption)}. ${esc(ph.author)}, <a href="${esc(ph.license_url || ph.source)}" ${ext}>${esc(ph.license)}</a>. <a href="${esc(ph.source)}" ${ext}>Original</a></p>` : '';
   return shell({ body: `${hero}${railPage({ main, sections, links: links.map((l) => ({ href: l.href, text: l.text })) })}${credit}` });
 }
+const guideLinks = (g: G) => { const list = g.seeAlso.filter((l) => !l.season || inSeason(l.season)); return list.length ? `<h2 id="more">More for your plans</h2><ul>${list.map((l) => `<li><a href="${esc(l.href)}">${esc(l.text)}</a>${l.note ? `: ${esc(l.note)}` : ''}</li>`).join('')}</ul>` : ''; };
 export function guide(slug: string) {
   const g = getGuides().find((x) => x.slug === slug)!;
   if (g.places.length) return placeGuide(g);
   const top = `${g.answer ? `<p>${esc(g.answer)}</p>` : ''}${g.lastChecked ? `<p><strong>Last checked:</strong> <time datetime="${g.lastChecked}">${esc(longDay(g.lastChecked).replace(/^\w+, /, ''))}</time></p>` : ''}${g.intro ? `<p>${md1(g.intro)}</p>` : ''}`;
-  return shell({ body: `${pghead(g.title, esc(g.summary))}<section class="wrap rv reading"><div class="prose">${top}${guideRows(g)}${g.html}</div><aside class="rail"><h2>More guides</h2>${guideCards(guideList().filter((x) => x.href !== `/guides/${slug}/`).slice(0, 3))}</aside></section>` });
+  return shell({ body: `${pghead(g.title, esc(g.summary))}<section class="wrap rv reading"><div class="prose">${top}${guideRows(g)}${guideLinks(g)}${g.html}</div><aside class="rail"><h2>More guides</h2>${guideCards(guideList().filter((x) => x.href !== `/guides/${slug}/`).slice(0, 3))}</aside></section>` });
 }
 export function freeGuide() {
   const up = upcoming().filter((v) => v.free), past = pastEvents().filter((v) => v.free).slice(0, 9);

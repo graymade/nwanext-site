@@ -5,8 +5,8 @@ summary: 'Where to eat in Bentonville, from dinner on the square to coffee befor
 order: 3
 city: Bentonville
 hero_photo: bentonville-downtown
-intro: 'Dinner on the square, sushi on 8th Street, a good coffee before the trails. Our favorites, sorted by what you''re in the mood for.'
-answer: 'Many of Bentonville''s restaurants are on or near the downtown square and along SE 8th Street. For dinner downtown, try The Preacher''s Son, Tusk and Trotter or Oven & Tap. For date night, Conifer or Sestina. For something quick, Casa Doner or CO-OP Ramen. New this year: Flyway Brewing, Yokozuna and Written by the Seasons.'
+intro: 'Dinner on the square, sushi on 8th Street, a good coffee before the trails. Our favorites, sorted by what you are in the mood for.'
+answer: 'Many of Bentonville''s restaurants are on or near the downtown square and along SE 8th Street. For dinner downtown, try The Preacher''s Son, Tusk and Trotter or Oven & Tap. For date night, Conifer or Sestina. For something quick, Casa Doner or CO-OP Ramen.'
 last_checked: '2026-12-06'
 picks_title: If you only have one night
 picks:
@@ -58,11 +58,20 @@ see_also:
   - href: /guides/things-to-do-bentonville/
     text: Things to do in Bentonville
     note: 'museums, trails, parks and the square'
+  - href: /cities/bentonville/this-weekend/
+    text: Bentonville this weekend
+    note: events on now
+  - href: /guides/holidays-nwa/
+    text: Christmas lights and holiday events in NWA
+    note: 'parades, lights and Santa visits'
+    season: 11-01..01-06
+  - href: /guides/new-years-eve-nwa/
+    text: New Year's Eve in Northwest Arkansas
+    note: 'countdowns, parties and New Year''s Day hikes'
+    season: 12-01..01-01
   - href: /openings/bentonville/
     text: New in Bentonville
     note: 'every opening we have covered, newest first'
-  - href: /cities/bentonville/this-weekend/
-    text: Bentonville this weekend
   - href: /cities/bentonville/
     text: The Bentonville town page
 places:
@@ -80,7 +89,7 @@ places:
     type: American
     area: Downtown
     address: 110 SE A Street
-    why: 'Casual American plates and cocktails at a downtown favorite, open more than 10 years.'
+    why: 'Casual American plates and cocktails, open downtown for more than 10 years.'
     url: 'https://www.tuskandtrotter.com/'
   - group: Downtown and the square
     name: Oven & Tap
@@ -169,7 +178,7 @@ places:
     type: Steakhouse
     area: The Compton hotel
     address: 200 E Central Ave
-    why: 'Wood-grilled steaks, 45-day dry-aged cuts and handmade pasta inside The Compton.'
+    why: 'Wood-grilled steaks, 45-day dry-aged cuts and handmade pasta.'
     url: 'https://www.sestinabentonville.com/'
     story: sestina-serves-tuscan-steaks-and-pasta-inside-the-compton-in-bentonville
   - group: Date night
@@ -202,7 +211,7 @@ places:
     type: Champagne bar
     area: Market District
     address: '406 SE 5th St, Suite 4'
-    why: 'Champagne with oysters, caviar and fried chicken. Brunch on weekends.'
+    why: 'Champagne with oysters, caviar and fried chicken.'
     url: 'https://www.museletchampagnebar.com/'
   - group: 8th Street and the Market District
     name: CO-OP Ramen
@@ -267,7 +276,7 @@ places:
     type: Coffee
     area: SW 8th Street
     address: 124 SW 8th Street
-    why: 'Coffee roasted on site, with a window into the roastery.'
+    why: 'Roasted on site, with a window into the roastery.'
     url: 'https://www.heroescoffeecompany.com/'
   - group: 'Coffee, breakfast and sweets'
     name: The Buttered Biscuit
@@ -275,7 +284,7 @@ places:
     type: Southern breakfast
     area: Moberly Lane
     address: 1403 Moberly Lane
-    why: 'Scratch-made Southern breakfast: biscuits and gravy, and beignets made to order.'
+    why: 'Biscuits and gravy, and beignets made to order.'
     url: 'https://thebutteredbiscuit.com/'
   - group: 'Coffee, breakfast and sweets'
     name: Louise at Thaden Field
@@ -291,7 +300,7 @@ places:
     type: Patisserie and cocktail bar
     area: Downtown
     address: 104 E Central Ave
-    why: 'French and Italian-style pastries and cakes, with cocktails too.'
+    why: 'Pastries and cakes, cocktails too.'
     url: 'https://www.butterscotchnwa.com/'
   - group: With kids
     name: Eleven at Crystal Bridges

@@ -12,7 +12,7 @@ picks_title: If you only have a day
 picks:
   - situation: Start at the museum
     name: Crystal Bridges Museum of American Art
-    line: 'American art, a Frank Lloyd Wright house and trails on the grounds. Free to get in.'
+    line: 'American art, a Frank Lloyd Wright house and trails on the grounds. Free general admission.'
   - situation: Ride after lunch
     name: Slaughter Pen Mountain Bike Park
     line: 'Mountain bike trails and features for every level, close to downtown.'
@@ -31,12 +31,12 @@ groups:
     art: t-trails
     tint: moss
   - name: Parks and kids
-    intro: 'Playgrounds, splash pads and a few ideas for a cold day.'
+    intro: 'Playgrounds, a splash pad and a few ideas for a cold day.'
     art: t-parks
     tint: card
   - name: Downtown and the square
     short: Downtown
-    intro: On the square and a short walk from it.
+    intro: 'Shops, markets and tours in and around downtown.'
     art: t-downtown
     tint: ink
   - name: Seasonal
@@ -46,7 +46,7 @@ groups:
 lists:
   - tag: free
     title: Free things to do
-    intro: No ticket needed.
+    intro: Free to visit.
     art: t-free
     tint: moss
   - tag: rainy
@@ -103,7 +103,7 @@ places:
     type: Hands-on science museum
     area: Museum Way
     address: 1009 Museum Way
-    why: 'Hands-on science for all ages, plus The Hangout, a new wing that opened in November.'
+    why: 'Hands-on science for all ages, plus The Hangout, a new wing that opened in November 2026.'
     price: '$17 for adults and kids 2 and up, under 2 free'
     url: 'https://www.amazeum.org/visit'
     story: scott-family-amazeum-opens-the-hangout-wing-in-bentonville-on-nov-7
@@ -297,7 +297,7 @@ places:
     kind: TouristAttraction
     type: Guided golf cart tours
     area: Downtown
-    why: 'Golf cart tours of town, holiday lights tours this time of year and a walking food tour.'
+    why: 'Golf cart tours of town, holiday lights tours and a walking food tour.'
     url: 'https://www.bigonbentonville.com/'
     story: big-on-bentonville-launches-a-99-walking-food-tour-in-downtown
   - group: Downtown and the square

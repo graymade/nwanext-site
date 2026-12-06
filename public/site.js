@@ -425,7 +425,8 @@
       if (!t) return;
       ev.preventDefault();
       if (pop && pop.contains(a) && pop.hidePopover) { try { pop.hidePopover(); } catch {} }
-      t.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' });
+      const behavior = RM.matches ? 'auto' : 'smooth';
+      if (t.id === 'top') window.scrollTo({ top: 0, behavior }); else t.scrollIntoView({ behavior, block: 'start' });
       const h = t.querySelector(t.id === 'top' ? 'h1' : 'h2');
       if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
       if (t.id !== 'top') mark(t.id);
