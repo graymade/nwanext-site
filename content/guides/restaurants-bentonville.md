@@ -288,7 +288,7 @@ places:
     type: Pool hall with a kitchen
     area: SE Eagle Way
     address: 1601 SE Eagle Way
-    why: 'Opened in November with 38 pool tables, darts and arcade games, plus burgers, tacos and pizza. Our story says it is family friendly.'
+    why: 'Opened in November 2026 with 38 pool tables, darts and arcade games, plus burgers, tacos and pizza. Our story says it is family friendly.'
     url: 'https://www.lot9billiards.com/'
     story: lot-9-billiards-opens-with-38-pool-tables-on-se-eagle-way-in-bentonville
   - group: Quick and casual
@@ -357,7 +357,7 @@ places:
     type: Seasonal American
     area: Downtown
     address: '215 NW A Street #150'
-    why: 'Seasonal dinners downtown, open since April. Dinner Tuesday to Saturday, booked on Resy. Our story suggests saving room for the ice cream sundae.'
+    why: 'Seasonal dinners downtown, open since April 2026. Dinner Tuesday to Saturday, booked on Resy. Our story suggests saving room for the ice cream sundae.'
     url: 'https://www.writtenbytheseasons.com/'
     story: written-by-the-seasons-serves-seasonal-dinners-in-downtown-bentonville
   - group: Coming soon

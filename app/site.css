@@ -535,6 +535,7 @@ html.js .big:not(.in) .bigsvg{translate:0 112%}
 .sheet .sheet-more a{font-size:1.15rem;font-weight:650;letter-spacing:0;opacity:.8}
 .flinks a[href^="mailto"]{color:var(--clay)}
 .small{font-size:.95rem;color:var(--muted)}
+.small.nowrap{white-space:nowrap}
 .sec.tight{padding-block-start:0}
 .noph{display:grid;place-items:center;aspect-ratio:4/5;background:var(--clay);color:#fff;font-weight:800;font-size:clamp(1.3rem,2vw,1.8rem);letter-spacing:-.02em;padding:1rem;text-align:center}
 .nw .noph,.spots.rel .noph{aspect-ratio:4/3;font-size:1.1rem}

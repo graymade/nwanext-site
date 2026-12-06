@@ -69,7 +69,7 @@ places:
     type: Hands-on science museum
     area: Museum Way
     address: 1009 Museum Way
-    why: 'Hands-on exhibits for all ages, plus The Hangout, a new wing that opened in November.'
+    why: 'Hands-on exhibits for all ages, plus The Hangout, a wing that opened in November 2026.'
     price: '$17 for adults and kids 2 and up, under 2 free'
     url: 'https://www.amazeum.org/visit'
     story: scott-family-amazeum-opens-the-hangout-wing-in-bentonville-on-nov-7
@@ -291,7 +291,7 @@ places:
     kind: SportsActivityLocation
     type: Outdoor ice rink
     area: Downtown
-    why: 'A 7,000-square-foot outdoor ice rink downtown, November to February. This season opened Nov. 21.'
+    why: 'A 7,000-square-foot outdoor ice rink downtown, November to February. The 2026 to 2027 season opened Nov. 21.'
     price: '$7 a session, skate rental included'
     url: 'https://www.bentonville.ar.gov/887/The-Rink-at-Lawrence-Plaza'
 ---

@@ -220,7 +220,7 @@ function placeRow(g: G, p: G['places'][number]) {
   const line1 = [p.type, area].filter(Boolean).join(' · ');
   const extra = [p.price, p.hours].filter(Boolean).map((x) => `${esc(x!)}${/[.!?]$/.test(x!) ? '' : '.'}`).join(' ');
   const stop = (x: string) => (/[.!?]$/.test(x) ? x : `${x}.`);
-  return `<li id="${slugify(p.name)}"><b><a href="${esc(p.url)}" ${ext}>${esc(p.name)}</a></b>${p.story ? ` (<a href="/news/${esc(p.story)}/">our story</a>)` : ''}${p.coming ? ' <span class="small">Not open yet</span>' : ''}<br>${line1 ? `${esc(line1)}${where ? '. ' : '.'}` : ''}${where ? esc(stop(where)) : ''}${p.why ? `<br>${md1(p.why)}` : ''}${extra ? ` ${extra}` : ''}</li>`;
+  return `<li id="${slugify(p.name)}"><b><a href="${esc(p.url)}" ${ext}>${esc(p.name)}</a></b>${p.story ? ` (<a href="/news/${esc(p.story)}/">our story</a>)` : ''}${p.coming ? ' <span class="small nowrap">Not open yet</span>' : ''}<br>${line1 ? `${esc(line1)}${where ? '. ' : '.'}` : ''}${where ? esc(stop(where)) : ''}${p.why ? `<br>${md1(p.why)}` : ''}${extra ? ` ${extra}` : ''}</li>`;
 }
 function guidePlaces(g: G) {
   if (!g.places.length) return '';

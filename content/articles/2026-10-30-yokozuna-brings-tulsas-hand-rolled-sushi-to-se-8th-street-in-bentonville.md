@@ -3,7 +3,7 @@ title: Yokozuna brings Tulsa's hand-rolled sushi to SE 8th Street in Bentonville
 date: '2026-10-30T22:27:37.000Z'
 city: Bentonville
 category: Food & Drink
-status: building
+status: opening
 summary: >-
   Tulsa sushi favorite Yokozuna is opening its first Northwest Arkansas location
   at 1701 SE 8th St on the Walmart Home Office campus in Bentonville. No opening
@@ -16,6 +16,9 @@ graphic: >-
   /media/posts/yokozuna-brings-tulsas-hand-rolled-sushi-to-se-8th-street-in-bentonville.jpg
 image_alt: 'NWA Next Instagram post: Bentonville''s sushi scene is about to level up'
 show_image: true
+updates:
+  - date: '2026-12-06'
+    note: Yokozuna is now open daily, according to its Bentonville location page.
 credits:
   - 'Photo: Yokozuna'
 sources:
