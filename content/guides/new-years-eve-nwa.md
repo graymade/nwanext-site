@@ -31,12 +31,12 @@ rows:
     url: https://amazeum.org/events/zing-in-the-new-year
     story: zing-in-the-new-year-at-the-amazeum-in-bentonville-dec-31
   - town: Bentonville
-    name: Winter Lights and Market
+    name: Winter Lights
     venue: Crystal Bridges, Ozark Discovery Canopy
     address: 600 Museum Way
     date: '2026-12-31'
     start: '17:00'
-    time: 5 to 9 PM (the lights run Thursdays to Saturdays through Jan. 2)
+    time: 5 to 9 PM (the lights run Thursdays to Saturdays through Jan. 2; the Winter Market part runs only through Dec. 19)
     price: Free
     url: https://crystalbridges.org/events/winter-lights-and-market
   - town: Bentonville

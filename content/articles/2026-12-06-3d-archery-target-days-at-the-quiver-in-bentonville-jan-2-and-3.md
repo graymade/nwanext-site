@@ -12,7 +12,7 @@ sources:
 origin: site
 featured: false
 ---
-The Quiver Archery Range opens the new year with 3D target days on Saturday and Sunday, Jan. 2 and 3, with life-size animal-style targets (one of them a velociraptor). It is listed for all levels and as family friendly.
+The Quiver Archery Range opens the new year with 3D target days on Saturday and Sunday, Jan. 2 and 3, with 3D animal-style targets (the range asks if you have ever taken aim at a velociraptor). It is listed for all levels and as family friendly.
 
 📍 The Quiver Archery Range, 1701 SW F St, Bentonville
 🕖 Sat Jan 2 and Sun Jan 3, 10 AM to 5 PM
