@@ -15,9 +15,8 @@ graphic: /media/posts/bearberry-donut-co-plans-a-november-opening-on-s-walton-bl
 image_alt: >-
   NWA Next Instagram post: Donut worry, Bentonville — a new donut shop is on the
   way
-show_image: true
-credits:
-  - 'Photo: donut box via image search (no org product photo obtainable yet)'
+show_image: false
+media_locked: true
 sources:
   - name: Bearberry Donut Co.
     url: 'https://bearberrydonuts.com/'

@@ -15,11 +15,8 @@ image: >-
 graphic: >-
   /media/posts/once-were-young-plays-georges-majestic-lounge-in-fayetteville-on-oct-11.jpg
 image_alt: 'NWA Next Instagram post: Sunday night plans, sorted'
-show_image: true
-credits:
-  - >-
-    Photo: club show photo via thespot.yurbban.com (image search — no band photo
-    obtainable)
+show_image: false
+media_locked: true
 sources:
   - name: George's Majestic Lounge
     url: 'https://georgesmajesticlounge.com/'
