@@ -25,7 +25,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#F2EDE3', viewportFit: 'cover', width: 'device-width', initialScale: 1 };
 
 // Before first paint: JavaScript is on (reveal animations wait for it) and buttons use the creek stone shape.
-const BOOT = `document.documentElement.classList.add('js');document.documentElement.dataset.btn='stone';`;
+// Fallback: if site.js hasn't started its reveals 8s in (blocked, failed, or a hydration error kept it out), drop
+// html.js so nothing stays hidden. Slow 4G phones start site.js about 4s in, so 8s leaves room.
+const BOOT = `document.documentElement.classList.add('js');document.documentElement.dataset.btn='stone';setTimeout(function(){if(!window.__nwa)document.documentElement.classList.remove('js')},8000);`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

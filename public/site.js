@@ -21,6 +21,7 @@
     $$('.rv').forEach((el) => io.observe(el));
     setTimeout(() => $$('.rv:not(.in)').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); }), 2500);
   } else showAll();
+  window.__nwa = 1; // reveals are running: tells the boot fallback in layout.tsx to stand down
 
   // ---------- dialogs (menu, tip) and the forms (they post to the Google Apps Script set in the CMS, like the old site)
   document.addEventListener('click', (e) => {
