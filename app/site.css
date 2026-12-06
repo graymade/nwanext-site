@@ -236,6 +236,7 @@ h1.askh{font-size:clamp(2.4rem,6.2vw,6rem)}
 .empty{padding-block:1.75rem;border-block-start:1px solid var(--ink);display:grid;gap:1rem;justify-items:start}
 .empty p{color:var(--muted)}
 .agenda.solo{max-inline-size:72rem}
+.sec-head:has(+ .agenda.solo){max-inline-size:72rem} /* the head's link ends where the agenda's rule ends */
 .nothing{color:var(--muted);font-size:1.15rem;padding-block:1.25rem;border-block-start:1px solid var(--ink)}
 
 /* side panels: My plans is the primary panel (ink), the calendar feed is secondary (no card) */
