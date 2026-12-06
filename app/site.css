@@ -184,7 +184,7 @@ h1.askh{font-size:clamp(2.4rem,6.2vw,6rem)}
 .wkl small{font-size:.92rem;font-weight:650;color:var(--muted)}
 .wkl b{font-size:1.5rem;letter-spacing:-.01em;font-weight:750;font-variant-numeric:tabular-nums}
 .clear{margin-inline-start:auto;background:none;border:0;padding:0;font-weight:650;border-block-end:1.5px solid;cursor:pointer}
-.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-block:1px solid var(--ink)}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-block:1px solid var(--ink);overflow:clip} /* the week slide-in moves days 2rem sideways: keep them inside the strip so the page never widens */
 .strip button{position:relative;background:none;border:0;border-inline-start:1px solid var(--rule);padding:.9rem .8rem 1rem;display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;cursor:pointer;text-align:start;transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}
 .strip button:first-child{border-inline-start:0}
 .strip .we{background:color-mix(in srgb,var(--ink) 3.5%,transparent)}
