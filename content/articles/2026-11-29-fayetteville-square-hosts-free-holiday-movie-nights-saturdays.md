@@ -30,7 +30,10 @@ tags:
   - nwa
 featured: false
 synced_from: 'instagram:DgVHqCbjw-K'
+replaced_by: frozen-movie-night-on-the-fayetteville-square-moves-to-dec-12
 updates:
+  - date: '2026-12-06'
+    note: 'The original Instagram post was taken down and replaced by the Dec. 4 update. The schedule is now Frozen at 5:30 PM and The Grinch at 7:15 PM on Saturday, Dec. 12, then The Polar Express on Dec. 19 at 6 PM.'
   - date: '2026-12-04'
     note: 'There is no movie on Saturday, Dec. 5 because of the weather forecast. Frozen moved to Saturday, Dec. 12 at 5:30 PM, a double feature with The Grinch at 7:15 PM.'
 ---
