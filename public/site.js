@@ -333,7 +333,8 @@
     };
     tsvg.addEventListener('pointerover', (ev) => { const a = ev.target.closest('.mc'); if (a && FINE.matches) to(a); });
     tsvg.addEventListener('pointerleave', () => { if (FINE.matches) to(null); });
-    tsvg.addEventListener('focusin', (ev) => { const a = ev.target.closest('.mc'); if (a) to(a, true); });
+    // keyboard focus only: Android Chrome focuses a tapped link before click, which made the first tap open the town
+    tsvg.addEventListener('focusin', (ev) => { const a = ev.target.closest('.mc'); if (a && ev.target.matches(':focus-visible')) to(a, true); });
     tsvg.addEventListener('click', (ev) => { const a = ev.target.closest('.mc'); if (a && !FINE.matches && a !== hot) { ev.preventDefault(); to(a); } });
     const fit = () => { setVB(small() ? V.core : V.nwa); sizeStates(); layout(); };
     new ResizeObserver(fit).observe(tsvg); fit();
