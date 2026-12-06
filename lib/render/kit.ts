@@ -101,7 +101,10 @@ const TZ = 'America/Chicago';
 const dayOf = (key: string) => new Date(`${key}T12:00:00Z`);
 const fmt = (key: string, o: Intl.DateTimeFormatOptions) => dayOf(key).toLocaleDateString('en-US', { timeZone: 'UTC', ...o });
 const clock = (hm?: string) => { if (!hm) return null; let h = +hm.slice(0, 2); const m = hm.slice(3, 5), ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return { t: m === '00' ? `${h}` : `${h}:${m}`, ap }; };
-const line = (body: string, emoji: string) => (body.split('\n').find((l) => l.trim().startsWith(emoji)) || '').trim().slice(emoji.length).trim();
+// Emoji lines often carry a variation selector (U+FE0F) after the emoji; drop it with the emoji.
+const line = (body: string, emoji: string) => (body.split('\n').find((l) => l.trim().startsWith(emoji)) || '').trim().slice(emoji.length).replace(/^\uFE0F/, '').trim();
+// The short price for list rows: the dollar amount when there is one ("Tickets from $46" -> "$46"), else the first word.
+export const priceShort = (p: string) => (p.match(/\$\d+(?:[.,]\d+)*/) || [p.split(' ')[0]])[0];
 // Titles sometimes end with the date ("... on Saturday, Oct. 3"); the date shows beside it anyway.
 const cleanTitle = (t: string) => t.replace(/ (on|this) (Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day,? ((Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.? \d+)?$/i, '').replace(/ tomorrow,? [A-Z][a-z]+ \d+$/, '');
 

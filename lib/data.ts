@@ -32,12 +32,16 @@ export function byDay(list: Item[]) {
   return [...map.entries()].sort(([a], [b]) => (a < b ? -1 : 1)).map(([day, items]) => ({ day, items }));
 }
 
-// This Friday to Sunday (or the rest of it, when today is already the weekend).
-export function weekend() {
-  const dow = new Date(`${TODAY}T12:00:00Z`).getUTCDay(); // 0 Sun .. 6 Sat
-  const fri = dow === 0 ? addDays(TODAY, -2) : addDays(TODAY, (5 - dow + 7) % 7);
-  return { from: dow === 0 || dow === 6 ? TODAY : fri, to: dow === 0 ? TODAY : addDays(fri, 2) };
+// This Friday to Sunday in Central time. Monday to Thursday look ahead to the coming weekend;
+// on Saturday it is Saturday and Sunday, on Sunday just Sunday.
+export function weekendOf(day: string) {
+  const dow = new Date(`${day}T12:00:00Z`).getUTCDay(); // 0 Sun .. 6 Sat
+  if (dow === 0) return { from: day, to: day };
+  if (dow === 6) return { from: day, to: addDays(day, 1) };
+  const fri = addDays(day, 5 - dow);
+  return { from: fri, to: addDays(fri, 2) };
 }
+export const weekend = () => weekendOf(TODAY);
 export const inRange = (i: Item, from: string, to: string) => i.facts.start! <= to && (i.facts.end || i.facts.start!) >= from;
 
 export function cityStats() {
@@ -104,6 +108,11 @@ export function searchEntries(): SearchEntry[] {
     ...cityStats().map((c) => ({ t: c.name, u: c.href, k: 'city' as const, s: c.intro, m: `${c.county} · ${c.count} stories` })),
     ...topicStats().filter((t) => t.count).map((t) => ({ t: t.h1, u: t.href, k: 'topic' as const, s: t.blurb, m: `${t.count} stories` })),
     ...getGuides().map((g) => ({ t: g.title, u: `/guides/${g.slug}/`, k: 'guide' as const, s: g.summary })),
+    { t: 'Things to do this weekend', u: '/this-weekend/', k: 'guide' as const, s: 'Everything on across Northwest Arkansas this weekend, town by town.' },
+    ...getCities().filter((c) => c.featured && /Benton|Washington/.test(c.county)).flatMap((c) => [
+      { t: `${c.name} this weekend`, u: `/cities/${c.slug}/this-weekend/`, k: 'guide' as const, s: `Things to do in ${c.name} this weekend.` },
+      ...(openings(list).some((i) => i.city === c.name) ? [{ t: `New in ${c.name}`, u: `/openings/${c.slug}/`, k: 'guide' as const, s: `New restaurants and openings in ${c.name}, newest first.` }] : []),
+    ]),
     { t: 'Free things to do', u: '/guides/free-things-to-do/', k: 'guide' as const, s: 'Free outings and events we have covered.' },
     { t: 'Events calendar', u: '/calendar/', k: 'guide' as const, s: 'Every event by month. Subscribe in Apple, Google or Outlook.' },
   ];

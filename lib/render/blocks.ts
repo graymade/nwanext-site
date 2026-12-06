@@ -1,7 +1,7 @@
 // Blocks shared by several pages: the hero, the "Show me ... in ..." agenda, weekends, cards and the towns list.
 import { addDays } from '../now';
 import { subscribeLinks } from '../ics';
-import { B, CITIES, I, WHAT, calMenu, cityUrl, data, esc, factsDl, img, label, lb, more, pick, pickMenu, save, short, showDay, split, today, townOpts, upcoming, when, wd, type V } from './kit';
+import { B, CITIES, priceShort, I, WHAT, calMenu, cityUrl, data, esc, factsDl, img, label, lb, more, pick, pickMenu, save, short, showDay, split, today, townOpts, upcoming, when, wd, type V } from './kit';
 
 // ---------------------------------------------------------------- hero
 // Slides: stories marked featured in the CMS first, then the soonest upcoming events, then the newest stories. Four at most, photos only.
@@ -16,21 +16,22 @@ export const hero = (slides: V[]) => `<section class="hero" aria-roledescription
 <div class="slides">${slides.map((v, i) => `<article class="slide ${i === 0 ? 'on' : ''}" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}" ${i ? 'aria-hidden="true" inert' : ''}>
 <div class="sph">${i === 0 ? img(v.image, '100vw', 1600, true, v.alt) : img(v.image, '100vw', 1600, false, v.alt).replace('loading="lazy"', 'loading="lazy" fetchpriority="low"')}</div><div class="copy">${label(kindLabel(v))}<h2 class="${v.title.length > 44 ? 'long' : ''}"><a href="${v.href}">${esc(v.title)}</a></h2>
 <div class="factbar">${v.kind === 'event' && v.upcoming
-  ? `<dl><dt>When</dt><dd>${when(v)}</dd></dl><dl><dt>Where</dt><dd>${esc(v.at)}</dd></dl>${v.price ? `<dl><dt>Cost</dt><dd>${esc(v.price.split(' ')[0])}${v.ages ? ` · ${esc(v.ages)}` : ''}</dd></dl>` : ''}
+  ? `<dl><dt>When</dt><dd>${when(v)}</dd></dl><dl><dt>Where</dt><dd>${esc(v.at)}</dd></dl>${v.price ? `<dl><dt>Cost</dt><dd>${esc(priceShort(v.price))}${v.ages ? ` · ${esc(v.ages)}` : ''}</dd></dl>` : ''}
 <div class="acts">${calMenu(v, 'clay')}${save(v, 'photo')}${B('Details', { cls: 'photo', href: v.href })}</div>`
   : `<dl><dt>Where</dt><dd>${esc(v.at)}</dd></dl><dl><dt>Posted</dt><dd>${v.posted}</dd></dl><div class="acts">${B('Read the story', { cls: 'clay', href: v.href, icon: I.arrow })}</div>`}</div></div></article>`).join('')}</div>
 <div class="hctl wrap"><div class="tabs" role="tablist" aria-label="Pick a story">${slides.map((v, i) => `<button type="button" role="tab" class="tab" aria-selected="${i === 0}" data-i="${i}" aria-label="${v.kind === 'event' && v.upcoming ? `${v.day} · ` : ''}${esc(v.name)}"><span class="bar"><i></i></span><span class="tt">${v.kind === 'event' && v.upcoming ? `${v.day} · ` : ''}${esc(v.name)}</span></button>`).join('')}</div>
 <button type="button" class="arw pause" aria-label="Pause the slideshow" aria-pressed="false">${I.pause}</button></div></section>`;
 
 // ---------------------------------------------------------------- the agenda
-const evRow = (v: V) => `<details class="ev" data-city="${esc(v.city)}" data-c="${v.cat}" data-date="${showDay(v)}">
-<summary><span class="t">${v.startT}</span><span class="m"><span class="n">${esc(v.name)}</span><span class="w">${esc(v.at)}${v.price ? ` · ${v.price === 'Free' ? '<span class="free">Free</span>' : esc(v.price.split(' ')[0])}` : ''}</span></span>${img(v.image, '96px', 240)}<span class="chev" aria-hidden="true"></span></summary>
+const evRow = (v: V, dayOf: (v: V) => string = showDay) => `<details class="ev" data-city="${esc(v.city)}" data-c="${v.cat}" data-date="${dayOf(v)}">
+<summary><span class="t">${v.startT}</span><span class="m"><span class="n">${esc(v.name)}</span><span class="w">${esc(v.at)}${v.price ? ` · ${v.price === 'Free' ? '<span class="free">Free</span>' : esc(priceShort(v.price))}` : ''}</span></span>${img(v.image, '96px', 240)}<span class="chev" aria-hidden="true"></span></summary>
 <div class="evx"><p class="sum">${esc(v.summary)}</p>${factsDl(v)}<div class="acts">${calMenu(v, 'clay')}${save(v)}${v.tickets ? B('Tickets', { cls: 'line', href: v.tickets, attrs: 'target="_blank" rel="noopener"' }) : ''}${more(v.href)}</div></div></details>`;
-export const agendaRows = (list: V[]) => {
+// dayOf picks the day an event shows under (a weekend page uses the weekend's first day for events that started earlier).
+export const agendaRows = (list: V[], dayOf: (v: V) => string = showDay) => {
   const groups: { k: string; v: V; items: V[] }[] = [];
-  for (const v of list) { const k = showDay(v); const g = groups.find((x) => x.k === k); if (g) g.items.push(v); else groups.push({ k, v, items: [v] }); }
+  for (const v of list) { const k = dayOf(v); const g = groups.find((x) => x.k === k); if (g) g.items.push(v); else groups.push({ k, v, items: [v] }); }
   return groups.map((g) => { const d = new Date(`${g.k}T12:00:00Z`), o = (x: Intl.DateTimeFormatOptions) => d.toLocaleDateString('en-US', { timeZone: 'UTC', ...x });
-    return `<section class="day" data-date="${g.k}"><h3 class="dayh"><b>${o({ day: 'numeric' })}</b> ${o({ weekday: 'long' })}, ${o({ month: 'short' })}</h3>${g.items.map(evRow).join('')}</section>`; }).join('');
+    return `<section class="day" data-date="${g.k}"><h3 class="dayh"><b>${o({ day: 'numeric' })}</b> ${o({ weekday: 'long' })}, ${o({ month: 'short' })}</h3>${g.items.map((v) => evRow(v, dayOf)).join('')}</section>`; }).join('');
 };
 // Subscribe to every event: Apple (webcal), Google and Outlook web, from lib/ics.ts.
 export const subButtons = (cls = 'acts') => { const L = subscribeLinks('/calendar.ics'); return `<div class="${cls}">${B('Apple', { cls: 'line sm', href: L.apple, icon: I.cal })}${B('Google', { cls: 'line sm', href: L.google, attrs: 'target="_blank" rel="noopener"' })}${B('Outlook', { cls: 'line sm', href: L.outlook, attrs: 'target="_blank" rel="noopener"' })}</div>`; };
@@ -60,12 +61,12 @@ export function weekendsBlock() {
 <div class="car">${W.map((w, i) => { const ev = up.filter((v) => showDay(v) >= w.a && showDay(v) <= w.c);
   return `<article class="wkc ${i === 0 ? 'now' : ''}" data-n="${ev.length}"><h3>${w.h}</h3><p class="wks">${w.sub ? w.sub + ' · ' : ''}<span class="cnt">${ev.length ? `${ev.length} worth going to` : 'Nothing posted yet'}</span></p>
 <ul>${ev.slice(0, 4).map(wkRow).join('')}</ul>${ev.length ? '' : '<p class="none">We add events as soon as we confirm them.</p>'}
-${more(`/events/?from=${w.a}&to=${w.c}`, ev.length > 4 ? `See all ${ev.length}` : 'Open the weekend')}</article>`; }).join('')}</div></section>`;
+${more(i === 0 ? '/this-weekend/' : `/events/?from=${w.a}&to=${w.c}`, ev.length > 4 ? `See all ${ev.length}` : 'Open the weekend')}</article>`; }).join('')}</div></section>`;
 }
 
 // ---------------------------------------------------------------- cards
 export const spotCard = (v: V, sizes = '30vw', cls = '', tag = 'New spot') => `<article class="spot ${cls}" data-city="${esc(v.city)}"><div class="ph">${tag ? label(tag) : ''}${img(v.image, sizes, 1200, false, v.alt)}${v.image ? '' : `<span class="noph">${esc(v.city)}</span>`}</div><h3><a href="${v.href}">${esc(short(v.title, 80))}</a></h3><p>${esc(v.city)} · ${v.kind === 'event' ? `${v.day}, ${v.mon} ${v.dnum}` : v.posted}</p></article>`;
-export const newsItem = (v: V, lead = false) => `<article class="nw ${lead ? 'lead' : ''}" data-city="${esc(v.city)}"><div class="ph">${img(v.image, lead ? '(max-width:800px) 100vw, 55vw' : '160px', lead ? 1200 : 480, false, v.alt)}${v.image ? '' : `<span class="noph">${esc(v.city)}</span>`}</div><div><h2><a href="${v.href}">${esc(v.title)}</a></h2>${v.summary ? `<p class="sum">${esc(v.summary)}</p>` : ''}<p class="meta">${esc(v.city)} · ${v.kind === 'event' ? `${v.dayLong}, ${v.mon} ${v.dnum}` : v.posted}</p></div></article>`;
+export const newsItem = (v: V, lead = false, meta = '') => `<article class="nw ${lead ? 'lead' : ''}" data-city="${esc(v.city)}"><div class="ph">${img(v.image, lead ? '(max-width:800px) 100vw, 55vw' : '160px', lead ? 1200 : 480, false, v.alt)}${v.image ? '' : `<span class="noph">${esc(v.city)}</span>`}</div><div><h2><a href="${v.href}">${esc(v.title)}</a></h2>${v.summary ? `<p class="sum">${esc(v.summary)}</p>` : ''}<p class="meta">${meta || `${esc(v.city)} · ${v.kind === 'event' ? `${v.dayLong}, ${v.mon} ${v.dnum}` : v.posted}`}</p></div></article>`;
 export const around = (list: V[]) => `<div class="around">${list.map((v) => `<a href="${v.href}"><h3>${esc(short(v.title, 72))}</h3><span>${esc(v.city)}</span></a>`).join('')}</div>`;
 export const secHead = (h: string, link?: [string, string], tag = 'h2') => `<div class="sec-head"><${tag}>${esc(h)}</${tag}>${link ? `<a href="${link[0]}">${lb(link[1])}</a>` : ''}</div>`;
 
