@@ -28,8 +28,9 @@ const DATE_RE =
 const MER = '(a\\.?m\\.?|p\\.?m\\.?)';
 const RANGE_RE = new RegExp(`\\b(\\d{1,2})(?::(\\d{2}))?\\s*${MER}?\\s*(?:-|–|to)\\s*(\\d{1,2})(?::(\\d{2}))?\\s*${MER}`, 'i');
 const ONE_RE = new RegExp(`\\b(\\d{1,2})(?::(\\d{2}))?\\s*${MER}`, 'i');
+// A street address ("1600 S 52nd St, Suite 4"), or a numbered highway ("20201 E Hwy 12", "11333 W Arkansas Hwy 74", "123 US Highway 412, Suite B").
 const ADDRESS_RE =
-  /\b\d{2,5}\s+(?:(?:N|S|E|W|NE|NW|SE|SW)\.?\s+)?(?:[A-Z0-9][A-Za-z0-9]*\.?\s+){0,3}(?:St|Street|Rd|Road|Dr|Drive|Blvd|Boulevard|Ave|Avenue|Ln|Lane|Pkwy|Parkway|Way)\b\.?(?:,?\s+Suite\s+\d+)?/;
+  /\b\d{2,5}\s+(?:(?:N|S|E|W|NE|NW|SE|SW)\.?\s+)?(?:(?:[A-Z0-9][A-Za-z0-9]*\.?\s+){0,3}(?:St|Street|Rd|Road|Dr|Drive|Blvd|Boulevard|Ave|Avenue|Ln|Lane|Pkwy|Parkway|Way)\b\.?|(?:(?:Arkansas|Ark\.|AR|US|U\.S\.|State)\s+)?(?:Hwy|Highway)\.?\s+\d{1,3}[A-Z]?\b)(?:,?\s+Suite\s+(?:\d+|[A-Z]\b))?/;
 
 // Events and arts stories with a date are events even if the CMS gave them a status ("opening its doors").
 // News and outdoors stories need no status as well, so a road closing date does not count.
