@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Towns with no stories yet are noindex, so they stay out until the first story lands.
     ...cityStats().filter((c) => c.count > 0).map((c) => page(c.href, 0.8)),
     ...topicStats().filter((t) => t.slug !== 'events' && t.count >= 3).map((t) => page(t.href, 0.7)),
+    page('/places/', 0.6),
     ...placeStats().map((p) => page(p.href, 0.7)),
     page('/guides/', 0.7),
     page('/guides/free-things-to-do/', 0.8),
