@@ -687,7 +687,7 @@ html.js .rv.in{opacity:1;translate:0 0}
  .tab:hover{opacity:1}
  .calm a:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
  .pm [role=option]:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
- .pick:hover::after{scale:1 1;transform-origin:left}
+ .pick:hover::after{scale:1 1;transform-origin:left;opacity:1}
  .pick:hover:not([aria-expanded="true"]) .caret{translate:0 .06em}
  .logo:hover .w2{translate:0 -118%}.logo:hover .w3{translate:0 0}
  .tipstones:hover .tst.t0{--hx:-1rem;--hy:-.5rem}.tipstones:hover .tst.t1{--hx:1rem;--hy:-.3rem}.tipstones:hover .tst.t2{--hy:1.1rem}
@@ -794,9 +794,11 @@ html.js .rv.in{opacity:1;translate:0 0}
  @starting-style{.sheet[open],.calm:popover-open,.pm:popover-open,.dlg[open]{translate:none;scale:none}}
  .sph img,.slide.on .sph img{scale:1}
  .strip.fwd button,.strip.back button,.big.in .bigsvg,.split .wd,.split .wd.acc{animation-name:fade}
- .tsvg .mc text,.tcard.swap .tci{animation:none}
+ .tcard.swap .tci{animation-name:fade}
+ .tsvg .mc text{animation-play-state:paused}
  .tsvg .mc{transition-delay:0s}
- .pick::after{transition:none}
+ .pick::after{scale:1 1;opacity:0;transition:opacity .2s var(--ease-out)}
+ .pick[aria-expanded="true"]::after{opacity:1}
  .logo .w3{display:none}.logo:hover .w2{translate:none}
  :root .tipstones .tst.tst:is(.t0,.t1,.t2){--hx:0rem;--hy:0rem;--lift:0rem}
  .tst{animation-name:fade}.tst:hover .tar{translate:none;rotate:none}
