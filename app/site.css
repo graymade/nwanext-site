@@ -70,6 +70,7 @@ html[data-btn="stone"] .btn{--br:26% 34% 24% 32% / 56% 44% 54% 44%;padding-inlin
 .split .wd.acc{transform-origin:50% 92%;animation-name:wdpop;animation-duration:1.25s;animation-timing-function:var(--ease-out)}
 html.js .rv:not(.in) .split .wd{animation-play-state:paused}
 .pd{margin-inline-start:.06em}
+@keyframes sheetup{from{translate:0 calc(100% + 1rem)}}
 @keyframes wd{from{opacity:0;translate:0 .45em;rotate:4deg}to{opacity:1;translate:0 0;rotate:0deg}}
 @keyframes wdpop{0%{opacity:0;translate:0 .55em;scale:1 1}34%{opacity:1;translate:0 -.1em;scale:.97 1.05}54%{translate:0 0;scale:1.06 .91}72%{scale:.985 1.02}88%{scale:1.005 .995}100%{opacity:1;translate:0 0;scale:1 1}}
 
@@ -218,6 +219,7 @@ h1.askh{font-size:clamp(2.4rem,6.2vw,6rem)}
 .ev .t{font-weight:650;font-size:1.05rem}
 .ev .n{display:block;font-size:clamp(1.25rem,2vw,1.65rem);letter-spacing:-.01em;line-height:1.15;font-weight:650;transition:color .2s var(--ease-out)}
 .ev .w{display:block;color:var(--muted);margin-block-start:.2rem}
+.ev .wt{display:none}
 /* one unbreakable word (a URL, an unmapped @handle) must wrap, not widen the page */
 .ev .n,.ev .w,.spot h3,.nw h2,.wkc li b,.stph figcaption span{overflow-wrap:anywhere}
 .ev>summary img{inline-size:5.5rem;aspect-ratio:1;object-fit:cover;border-radius:6px;transition:scale .4s var(--ease-out),rotate .4s var(--ease-out)}
@@ -290,7 +292,7 @@ h1.askh{font-size:clamp(2.4rem,6.2vw,6rem)}
 .spot h3 a::after{content:"";position:absolute;inset:0}
 .spot h3 a:focus-visible{outline:2px solid transparent}
 .spot:has(h3 a:focus-visible){outline:2px solid var(--clay);outline-offset:6px;border-radius:8px}
-.spot p{color:var(--muted);margin-block-start:.3rem}
+.spot p{color:var(--muted);margin-block-start:.3rem;font-size:.9rem}
 .around{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,5vw,5rem);border-block-start:1px solid var(--ink)}
 .around a{display:grid;grid-template-columns:1fr auto;gap:1rem;padding-block:1.2rem;border-block-end:1px solid var(--rule)}
 .around h3{font-size:1.25rem;letter-spacing:-.005em;line-height:1.2;font-weight:600;transition:color .2s var(--ease-out)}
@@ -320,6 +322,7 @@ h1.askh{font-size:clamp(2.4rem,6.2vw,6rem)}
 .tcn{display:flex;flex-wrap:wrap;gap:.4rem;margin-block:.3rem .4rem}
 .tcn li{padding:.35rem .75rem;border-radius:999px;box-shadow:inset 0 0 0 1px rgb(242 237 227/.22);font-size:.92rem;color:rgb(242 237 227/.75)}
 .tcn b{color:var(--paper);font-weight:750}
+.tcx{display:none}
 .tmapbox{position:relative;block-size:min(calc(100svh - 7rem),56rem);min-block-size:30rem}
 .tsvg{display:block;inline-size:100%;block-size:100%;overflow:clip}
 .tsvg .near path{fill:color-mix(in srgb,var(--ink) 5%,var(--paper));stroke:var(--paper);stroke-width:3;vector-effect:non-scaling-stroke}
@@ -475,7 +478,8 @@ html.js .big:not(.in) .bigsvg{translate:0 112%}
 .thero.photo{min-block-size:min(72svh,700px);color:#fff;--focus:#fff}
 .thero.photo>img{position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:cover}
 .thero.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(10 9 7/.85),rgb(10 9 7/.1) 60%)}
-.thero.plain{background:var(--clay);color:#fff;min-block-size:min(52svh,520px)}
+.thero.plain{background:var(--clay);color:#fff} /* no photo: the band is only as tall as its words (Sam, 2026-12-06) */
+.thero.plain .copy{padding-block-start:clamp(2.75rem,8vw,5.5rem)}
 .thero .copy{position:relative;z-index:1;padding-block:clamp(2rem,5vw,3.5rem)}
 .thero h1{font-size:clamp(3.2rem,12vw,12rem);letter-spacing:-.035em;line-height:.9;font-weight:800}
 .thero p{font-size:clamp(1.1rem,1.6vw,1.35rem);max-inline-size:44ch;margin-block-start:1rem}
@@ -765,7 +769,10 @@ html.js .rv.in{opacity:1;translate:0 0}
  .wknav{margin-block-start:1.75rem}.wkl{min-inline-size:8.25rem;margin-inline-end:.2rem}.wkl b{font-size:1.25rem}.wkl small{font-size:.85rem}
  .strip button{padding:.65rem .1rem;align-items:center;text-align:center}
  .strip small{font-size:.78rem}.strip b{font-size:1.45rem}
- .ev>summary{grid-template-columns:3.6rem 1fr 4rem;gap:.8rem}.ev>summary img{inline-size:4rem}.chev{display:none}
+ .ev>summary{grid-template-columns:minmax(0,1fr) 4rem;gap:.9rem}.ev>summary img{inline-size:4rem}.chev{display:none}
+ /* phones: time sits under the name in the faded line, which stays to one line (the full details open below) */
+ .ev .t{display:none}.ev .wt{display:inline}
+ .ev .w{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:clip;overflow-wrap:break-word;font-size:.95rem}
  .evx{padding-inline-start:0}
  .evx .acts .more{margin-inline-start:0}
  .side{grid-template-columns:1fr}
@@ -776,7 +783,7 @@ html.js .rv.in{opacity:1;translate:0 0}
  .tipstones{grid-template-columns:1fr;row-gap:0}
  .tst{inline-size:82%;font-size:1.4rem}.tipstones .tst:is(.t0,.t1){--sx:0rem;--sy:0rem}.tst.t0{justify-self:start}.tst.t1{justify-self:end;margin-block-start:-.5rem}.tst.t2{grid-column:auto;justify-self:start;inline-size:82%;margin-block-start:-.5rem;margin-inline-start:6%}
  .two{grid-template-columns:1fr}
- .spotgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.spotgrid .spot.lead{grid-row:auto}
+ .spotgrid{grid-template-columns:minmax(0,1fr)}.spotgrid .spot.lead{grid-row:auto;grid-column:auto}.spotgrid .spot img,.spotgrid .spot.lead img{aspect-ratio:4/5} /* whole Instagram graphic, its headline is baked in at the bottom */
  .nw{grid-template-columns:6.5rem 1fr;gap:1rem}.nw .sum{display:none}.nw.lead{grid-template-columns:1fr}.nw.lead .sum{display:block}
  .credl li{grid-template-columns:1fr;gap:.2rem}
  .fine{flex-direction:column}
@@ -785,6 +792,12 @@ html.js .rv.in{opacity:1;translate:0 0}
  @starting-style{.pm:popover-open{translate:0 100%}}
  .pm::backdrop{background:rgb(22 20 15/.4)}
  .pm .mh{font-size:1rem;color:var(--ink);font-weight:700}.pm [role=option]{padding-block:.95rem}
+ /* a tapped town's card comes up over the map; html.js gates it so the boot fallback still shows the card in place */
+ html.js .tcard.up{position:fixed;z-index:40;inset:auto .6rem calc(.6rem + env(safe-area-inset-bottom,0px));max-block-size:72svh;overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 50px rgb(22 20 15/.35);animation:sheetup .4s var(--ease-out)}
+ .tcard.up .tci img{aspect-ratio:4/1}.tcard.up .tcp{display:none}.tcard.up .tci h2{font-size:2rem}
+ .tcard.up .tcx{display:grid;place-items:center;position:absolute;z-index:1;inset-block-start:.45rem;inset-inline-end:.45rem;inline-size:2.75rem;block-size:2.75rem;border-radius:50%;background:rgb(22 20 15/.6);color:var(--paper);transition:scale .16s var(--ease-out)}
+ .tcx svg{inline-size:1rem;block-size:1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+ .tcx:active{scale:.94}
 }
 
 /* ---------- reduced motion: movement goes, fades stay */
@@ -795,6 +808,7 @@ html.js .rv.in{opacity:1;translate:0 0}
  .sph img,.slide.on .sph img{scale:1}
  .strip.fwd button,.strip.back button,.big.in .bigsvg,.split .wd,.split .wd.acc{animation-name:fade}
  .tcard.swap .tci{animation-name:fade}
+ html.js .tcard.up{animation-name:fade;animation-duration:.2s} /* quick, so it is barely see-through on the way in */
  .tsvg .mc text{animation-play-state:paused}
  .tsvg .mc{transition-delay:0s}
  .pick::after{scale:1 1;opacity:0;transition:opacity .2s var(--ease-out)}
