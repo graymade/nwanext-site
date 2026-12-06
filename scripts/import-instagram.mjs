@@ -112,11 +112,65 @@ async function embed(code) {
 // Posts set aside as not news (content/instagram-skip.json) count as handled, so they are never imported again.
 export const existingCodes = () => new Set([...readJson(path.join(ROOT, 'content/instagram-skip.json'), []).map((x) => x.code), ...fs.readdirSync(ARTICLES).flatMap((f) => { const d = matter(fs.readFileSync(path.join(ARTICLES, f), 'utf8')).data; return [d.instagram, d.instagram_also].filter(Boolean).map((u) => (String(u).match(/\/(?:p|reel)\/([\w-]+)/) || [])[1]); })]);
 
+// ---------- site-first entries (Sam, 2026-12-06: the website may post an event before Instagram does)
+// A story written for the site first has `origin: site` and no `instagram` link. When Instagram later posts the same event,
+// the post is linked to that story instead of becoming a second one. A match needs all of: the caption's first date falls on
+// the story's event_date (or within event_end), the same town, and the event's name words in the caption. Exactly one story
+// must match; anything less certain imports as a new story as before (a duplicate is easy to fix, a swallowed post is not).
+const MONTH = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+const DATE_RE = /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(20\d\d))?/i;
+export function captionDate(text, postIso) {
+  const m = text.slice(0, 900).match(DATE_RE);
+  if (!m) return undefined;
+  const month = MONTH[m[1].slice(0, 3).toLowerCase()], day = Number(m[2]);
+  if (!month || day < 1 || day > 31) return undefined;
+  const post = new Date(postIso), y = post.getUTCFullYear();
+  const year = m[3] ? Number(m[3]) : month < post.getUTCMonth() + 1 - 3 ? y + 1 : y;
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+// Words that say nothing about which event it is.
+const GENERIC = new Set('the and for with from this that its at in on of to a an by live music show shows concert night nights day party event events annual holiday holidays christmas new year years eve celebration family kids market festival fest returns hosts brings presents special free tickets arkansas northwest nwa downtown dec jan'.split(' '));
+const words = (s) => plainHandles(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '').split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !/^\d+$/.test(w) && !GENERIC.has(w) && !CITIES.some((c) => c.toLowerCase() === w));
+// House titles read "<Event> at <Venue> in <Town> <Date>": the event's name is before " at ", the venue after it.
+function nameParts(title) {
+  const t = String(title).replace(/\s+(on\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d.*$/i, '');
+  const [name, rest = ''] = t.split(/\s+at\s+/i);
+  return { name: words(name), venue: words(rest.replace(/\s+in\s+[^,]+$/i, '')) };
+}
+export function siteEntries() {
+  return fs.readdirSync(ARTICLES).filter((f) => f.endsWith('.md')).flatMap((f) => {
+    const g = matter(fs.readFileSync(path.join(ARTICLES, f), 'utf8'));
+    return g.data.origin === 'site' && !g.data.instagram && g.data.event_date && !g.data.replaced_by ? [{ file: f, data: g.data, content: g.content }] : [];
+  });
+}
+export function matchSiteEntry(post, entries = siteEntries()) {
+  const { text } = parseCaption(post.caption || '');
+  const day = captionDate(text, post.date), city = findCity(text);
+  if (!day) return { match: undefined, why: 'no date in caption' };
+  const have = new Set(words(text));
+  const hits = entries.filter((e) => {
+    const start = String(e.data.event_date).slice(0, 10), end = e.data.event_end ? String(e.data.event_end).slice(0, 10) : start;
+    if (day < start || day > end || e.data.city !== city) return false;
+    const { name, venue } = nameParts(e.data.title);
+    const got = (list) => list.filter((w) => have.has(w)).length;
+    // Most of the name's words (at least two when it has two or more), or two of them plus the venue; a one-word name
+    // always needs the venue named too.
+    const atVenue = venue.length > 0 && got(venue) / venue.length >= 0.5;
+    if (name.length > 1) return got(name) >= Math.max(2, Math.ceil(name.length * 0.6)) || (got(name) >= 2 && atVenue);
+    if (name.length === 1) return got(name) === 1 && (!venue.length || got(venue) / venue.length >= 0.5);
+    return venue.length > 0 && got(venue) / venue.length >= 0.67;
+  });
+  if (hits.length === 1) return { match: hits[0] };
+  return { match: undefined, why: hits.length ? `ambiguous: ${hits.map((h) => h.file).join(', ')}` : 'no site story matches' };
+}
+
 // Imports the posts that aren't on the site yet. Returns the article file names it wrote. New stories get needs_edit: true,
-// so the editing step (headline, summary, source links) knows what to pick up.
+// so the editing step (headline, summary, source links) knows what to pick up. Posts linked to a site-first story are listed
+// on the returned array's `matched` property (those files changed, nothing new was written, and they must not be retitled).
 export async function importPosts(posts, { dry = false, log = console.log } = {}) {
   const DRY = dry;
 const existing = existingCodes();
+  const site = siteEntries(), matched = [];
   const names = new Set(fs.readdirSync(ARTICLES));
   const added = [], skipped = [], failed = [];
   for (const p of [...posts].reverse()) { // oldest first, so a later post with the same headline gets the suffix
@@ -127,6 +181,20 @@ const existing = existingCodes();
     if (!caption) { failed.push(`${p.code} (no caption)`); continue; }
     caption = caption.replace(/[<>]/g, ''); // captions are text: no raw HTML can reach the Markdown (or the RSS feed built from it)
     const { text, tags, sourceNames, credits } = parseCaption(caption);
+    const found = site.length ? matchSiteEntry({ caption, date: p.date }, site) : {};
+    if (found.match) {
+      // Link the post to the story the site already has. The story's words stay; it gains the post link (and the post's
+      // picture with its credit, only if the story had none).
+      const e = found.match, d = { ...e.data, instagram: `https://www.instagram.com/p/${p.code}/`, synced_from: `instagram:${p.code}` };
+      if (!d.image && img && !DRY) {
+        const stem = e.file.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+        try { const r = await fetch(img); if (r.ok) { fs.writeFileSync(path.join(MEDIA, `${stem}.jpg`), Buffer.from(await r.arrayBuffer())); Object.assign(d, { image: `/media/posts/${stem}.jpg`, graphic: `/media/posts/${stem}.jpg`, image_alt: p.alt || `NWA Next Instagram post: ${d.title}`, show_image: true }); const c = credits.map(creditText).filter((l) => !/^(Music|Audio)\b/i.test(l)); if (c.length && !(d.credits || []).length) d.credits = c; } } catch { /* the link still attaches */ }
+      }
+      if (!DRY) { fs.writeFileSync(path.join(ARTICLES, e.file), matter.stringify(e.content, d)); remember(p.code, caption); }
+      site.splice(site.indexOf(e), 1); existing.add(p.code); matched.push(e.file);
+      continue;
+    }
+    if (found.why?.startsWith('ambiguous')) log(`  ? ${p.code} could be one of several site stories (${found.why.slice(11)}); imported as new`);
     const title = trimTitle(plainHandles(firstSentence(text) || 'NWA Next update'));
     const date = new Date(p.date).toISOString();
     let slug = slugify(title) || p.code.toLowerCase();
@@ -148,10 +216,11 @@ const existing = existingCodes();
     if (!DRY) remember(p.code, caption); // baseline for check-updates.mjs, so an edit right after posting isn't missed
     names.add(name); existing.add(p.code); added.push(`${name}${image ? '' : ' (no picture)'}`);
   }
-    log(`Instagram import: ${added.length} new, ${skipped.length} already on site, ${failed.length} failed.`);
+    log(`Instagram import: ${added.length} new, ${matched.length} linked to site stories, ${skipped.length} already on site, ${failed.length} failed.`);
   for (const a of added) log(`  + ${a}`);
+  for (const m of matched) log(`  = ${m}`);
   for (const f of failed) log(`  ! ${f}`);
-  return added.map((a) => a.replace(/ \(no picture\)$/, ''));
+  return Object.assign(added.map((a) => a.replace(/ \(no picture\)$/, '')), { matched });
 }
 
 if (CLI) {

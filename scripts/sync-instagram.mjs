@@ -2,7 +2,8 @@
 // published it (Muse, Sam in the app, anything else). Reads Instagram's public profile embed (the six newest posts, no login,
 // no token), imports any post not on the site yet (scripts/import-instagram.mjs), then the editing step and the deploy follow.
 // Run from _Pocket:  node scripts/sync-instagram.mjs [--dry-run | --check]     (npm run ig:sync)
-// Prints the new article files, one per line after "NEW:", so a wrapper can hand them to the editing step.
+// Prints the new article files, one per line after "NEW:", so a wrapper can hand them to the editing step, and site-first
+// stories the feed just linked to after "MATCHED:" (changed files to commit, never to edit or retitle).
 import { importPosts } from './import-instagram.mjs';
 
 const DRY = process.argv.includes('--dry-run');
@@ -49,3 +50,5 @@ if (process.argv.includes('--check')) {
 console.log(`Instagram feed: ${posts.length} newest posts read (${posts[0]?.date || 'none'} newest).`);
 const added = await importPosts(posts, { dry: DRY });
 if (added.length) console.log(`NEW:\n${added.join('\n')}`);
+// Site-first stories that just gained their Instagram link: commit them, but don't edit or retitle them (they're live).
+if (added.matched?.length) console.log(`MATCHED:\n${added.matched.join('\n')}`);

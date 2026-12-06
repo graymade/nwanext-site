@@ -1,6 +1,6 @@
 // Page metadata and structured data, so every page has a clear title, a canonical URL and the right schema.
 import type { Metadata } from 'next';
-import { absoluteUrl, getSite, mediaInfo, type Article } from './content';
+import { absoluteUrl, getSite, mediaInfo, type Article, type Guide } from './content';
 import type { Facts } from './facts';
 import type { Item } from './data';
 
@@ -104,3 +104,27 @@ export const itemListLd = (name: string, list: Item[]) => ({
   name,
   itemListElement: list.slice(0, 30).map((i, n) => ({ '@type': 'ListItem', position: n + 1, url: absoluteUrl(i.href), name: i.title })),
 });
+
+// A guide's listing rows as an ItemList of Events (the same rows the page shows). Each links to our story when there is one.
+export function guideItemListLd(g: Guide) {
+  if (!g.rows.length) return undefined;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: g.title,
+    itemListElement: g.rows.map((r, n) => ({
+      '@type': 'ListItem',
+      position: n + 1,
+      item: {
+        '@type': 'Event',
+        name: r.name,
+        startDate: iso(r.date, r.start),
+        eventStatus: 'https://schema.org/EventScheduled',
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        location: { '@type': 'Place', name: r.venue, address: { '@type': 'PostalAddress', ...(r.address ? { streetAddress: r.address } : {}), addressLocality: r.town, addressRegion: 'AR', addressCountry: 'US' } },
+        ...(r.price === 'Free' ? { isAccessibleForFree: true } : {}),
+        url: r.story ? absoluteUrl(`/news/${r.story}/`) : r.url,
+      },
+    })),
+  };
+}
