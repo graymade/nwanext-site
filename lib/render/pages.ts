@@ -170,7 +170,8 @@ ${h('contact', 'Contact')}<p>Questions about this page: <a href="mailto:${EMAIL}
 export function calendar() {
   const ev = all().filter((v) => v.kind === 'event' && v.startRaw);
   const month = today.slice(0, 7);
-  const span = (v: V) => { const out: string[] = []; for (let k = v.date; k <= (v.endDate || v.date) && out.length < 62; k = addDays(k, 1)) out.push(k); return out; };
+  // The days an event fills: a run's own dates, a "select dates" season's first and last day, else every day of the span.
+  const span = (v: V) => { if (v.dates.length) return v.dates; if (v.select) return [v.date, v.endDate]; const out: string[] = []; for (let k = v.date; k <= (v.endDate || v.date) && out.length < 62; k = addDays(k, 1)) out.push(k); return out; };
   const months = [...new Set([month, ...ev.flatMap((v) => span(v).map((k) => k.slice(0, 7)))])].sort();
   const mlabel = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' });
   const grid = (m: string) => {
@@ -178,7 +179,7 @@ export function calendar() {
     const cells = Array.from({ length: 42 }, (_, i) => addDays(start, i)).filter((k, i) => i < 35 || k.slice(0, 7) === m);
     const mine = ev.filter((v) => span(v).some((k) => k.slice(0, 7) === m)).sort((a, b) => (a.startRaw < b.startRaw ? -1 : 1));
     return `<section class="cmonth" data-m="${m}" ${m === month ? '' : 'hidden'} aria-label="${mlabel(m)}"><div class="cgrid" role="table"><div class="cwk" role="row">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `<span role="columnheader">${d}</span>`).join('')}</div>
-<div class="cdays">${cells.map((k) => { const es = mine.filter((v) => v.date <= k && (v.endDate || v.date) >= k); return `<div class="cday ${k.slice(0, 7) !== m ? 'out' : ''} ${k === today ? 'now' : ''} ${es.length ? 'has' : ''}" role="cell"><b>${+k.slice(8)}</b>${es.map((v) => `<a href="${v.href}" class="${v.free ? 'free' : ''}">${esc(v.name)}</a>`).join('')}</div>`; }).join('')}</div></div>
+<div class="cdays">${cells.map((k) => { const es = mine.filter((v) => span(v).includes(k)); return `<div class="cday ${k.slice(0, 7) !== m ? 'out' : ''} ${k === today ? 'now' : ''} ${es.length ? 'has' : ''}" role="cell"><b>${+k.slice(8)}</b>${es.map((v) => `<a href="${v.href}" class="${v.free ? 'free' : ''}">${esc(v.name)}</a>`).join('')}</div>`; }).join('')}</div></div>
 <div class="clist">${mine.length ? agendaRows(mine) : `<p class="nothing">Nothing on the calendar for ${mlabel(m)} yet.</p>`}</div></section>`;
   };
   return shell({ body: `${pghead('Events calendar', 'Every event we’ve covered across Benton and Washington counties, a month at a time. Subscribe once and new events show up in your calendar on their own.')}

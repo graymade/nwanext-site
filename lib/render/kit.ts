@@ -3,9 +3,9 @@
 import MARKS from '../brand/marks.json';
 import media from '../media.json';
 import { getArticle, getCities, shortCredit, type Article, type City } from '../content';
-import { items, type Item } from '../data';
+import { hasOpened, items, type Item } from '../data';
 import { TODAY, addDays } from '../now';
-import { googleCalendarUrl } from '../when';
+import { googleCalendarUrl, runLabel } from '../when';
 
 type Mark = { vb: number[]; nwa: string; next: string; all?: string; stone?: string; letters?: string };
 const M = MARKS as unknown as Record<string, Mark>;
@@ -92,7 +92,7 @@ export type V = {
   kind: 'event' | 'opening' | 'news'; coming: boolean; upcoming: boolean; featured: boolean; free: boolean;
   date: string; // YYYY-MM-DD: the event day, or the day it was posted
   posted: string; postedIso: string; day: string; dayLong: string; mon: string; dnum: number;
-  startRaw: string; endRaw: string; icsS: string; icsE: string; time: string; startT: string; multi: boolean; endDate: string; dates: string[];
+  startRaw: string; endRaw: string; icsS: string; icsE: string; time: string; startT: string; multi: boolean; endDate: string; dates: string[]; select: boolean;
   venue: string; at: string; address: string; full: string; price: string; tickets: string; ages: string; hours: string;
   cat: string; image?: string; alt: string; credit: string; sources: { name: string; url?: string }[]; ics: string; gcal: string; maps: string;
   a: Article;
@@ -118,8 +118,9 @@ export function view(i: Item): V {
   const raw = (k: string, hm?: string) => k.replace(/-/g, '') + (hm ? `T${hm.replace(':', '')}00` : '');
   const startRaw = f.start ? raw(f.start, f.startTime) : '';
   const endRaw = f.start ? (f.end ? raw(f.end) : f.endTime ? raw(f.start, f.endTime) : '') : '';
-  const timed = !!f.startTime && !f.end, endT = f.endTime || (f.startTime ? `${String(Math.min(23, +f.startTime.slice(0, 2) + 2)).padStart(2, '0')}:${f.startTime.slice(3)}` : '');
-  const icsS = f.start ? (timed ? raw(f.start, f.startTime) : raw(f.start)) : '', icsE = f.start ? (timed ? raw(f.start, endT) : raw(addDays(f.end || f.start, 1))) : '';
+  const occ = f.dates ? f.next || f.start : f.start, single = !f.end || !!f.dates; // a run of days: calendar buttons add its next date
+  const timed = !!f.startTime && single, endT = f.endTime || (f.startTime ? `${String(Math.min(23, +f.startTime.slice(0, 2) + 2)).padStart(2, '0')}:${f.startTime.slice(3)}` : '');
+  const icsS = occ ? (timed ? raw(occ, f.startTime) : raw(occ)) : '', icsE = occ ? (timed ? raw(occ, endT) : raw(addDays(single ? occ : f.end!, 1))) : '';
   const venue = f.place && f.place.name !== i.city ? f.place.name : '';
   const where = [venue, f.place?.city || i.city].filter(Boolean).join(', ');
   const full = f.address ? [venue, f.address, `${f.place?.city || i.city}, AR`].filter(Boolean).join(', ') : where ? `${where}, AR` : `${i.city}, AR`;
@@ -135,7 +136,7 @@ export function view(i: Item): V {
     kind, coming: f.kind === 'coming', upcoming: f.upcoming, featured: a.featured, free: a.free, date,
     posted: new Date(a.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: TZ }), postedIso: a.date,
     day: fmt(date, { weekday: 'short' }), dayLong: fmt(date, { weekday: 'long' }), mon: fmt(date, { month: 'short' }), dnum: +fmt(date, { day: 'numeric' }),
-    startRaw, endRaw, icsS, icsE, time, startT: s ? `${s.t} ${s.ap}` : 'All day', multi: !!f.end, endDate: f.end || '', dates: f.dates || [],
+    startRaw, endRaw, icsS, icsE, time, startT: s ? `${s.t} ${s.ap}` : 'All day', multi: !!f.end && !f.dates, endDate: f.end || '', dates: f.dates || [], select: !!f.select,
     venue, at: where || i.city, address: f.address || '', full, price, tickets: url ? (url.startsWith('http') ? url : `https://${url}`) : '',
     ages: (a.text.match(/\b(?:Ages \d+\+|All ages|21\+|18\+)/i) || [])[0] || '', hours: line(a.text, '🕖'),
     cat, image: a.showImage ? a.image : undefined, alt: a.imageAlt || '', credit: a.showImage ? shortCredit(a.credits) || said || '' : '', sources,
@@ -163,24 +164,24 @@ export const pastEvents = () => all().filter((v) => v.kind === 'event' && !v.upc
 export const openings = () => all().filter((v) => v.kind === 'opening');
 export const news = () => all().filter((v) => v.kind === 'news');
 // Announced but not open yet (CMS status coming-soon, or a headline like "coming to" / "plans a January opening"). Never counted as openings.
-export const comingSoon = () => all().filter((v) => v.coming);
+export const comingSoon = () => { const a = all(), flat = a.map((v) => ({ title: v.title, city: v.city, date: v.postedIso, coming: v.coming })); return a.filter((v) => v.coming && !hasOpened({ title: v.title, city: v.city, date: v.postedIso }, flat)); };
 export const today = TODAY;
 // The first day on or after `from` that an event happens (same rule as lib/data.ts dayFrom).
-export const dayFromV = (v: V, from: string) => (v.dates.length ? v.dates.find((d) => d >= from) || v.dates[v.dates.length - 1] : v.date < from && v.endDate && v.endDate >= from ? from : v.date);
+export const dayFromV = (v: V, from: string) => (v.dates.length ? v.dates.find((d) => d >= from) || v.dates[v.dates.length - 1] : v.select ? (v.date >= from ? v.date : v.endDate) : v.date < from && v.endDate && v.endDate >= from ? from : v.date);
 // The day an event shows under: its start, the next date of a run, or today if it started already and still runs.
 export const showDay = (v: V) => dayFromV(v, TODAY);
 // "through Dec 19" for a running event shown on a day before its last one (not for a run of separate dates).
-export const thru = (v: V, shown: string) => (v.multi && !v.dates.length && v.endDate > shown ? `through ${fmt(v.endDate, { month: 'short', day: 'numeric' })}` : '');
+export const thru = (v: V, shown: string) => (v.select ? `select dates${v.endDate > shown ? ` through ${fmt(v.endDate, { month: 'short', day: 'numeric' })}` : ''}` : v.multi && !v.dates.length && v.endDate > shown ? `through ${fmt(v.endDate, { month: 'short', day: 'numeric' })}` : '');
 
 // ---------------------------------------------------------------- shared small parts
 let calN = 0;
 export const calMenu = (v: V, cls = '') => { const id = `cal${++calN}`; return `<button type="button" class="btn ${cls} calb" popovertarget="${id}" aria-haspopup="menu" aria-expanded="false">${I.cal}${lb('Add to calendar')}</button><div class="calm" id="${id}" popover role="menu">
 <a role="menuitem" href="${esc(v.gcal)}" ${ext}>Google Calendar</a><a role="menuitem" href="${v.ics}">Apple Calendar</a><a role="menuitem" href="${v.ics}">Outlook</a></div>`; };
 export const save = (v: V, cls = 'line') => B('Save', { cls: `${cls} save`, attrs: `data-id="${v.slug}" aria-pressed="false"`, icon: I.heart });
-export const when = (v: V) => (v.multi ? `${v.mon} ${v.dnum}–${fmt(v.endDate, { month: v.endDate.slice(5, 7) === v.date.slice(5, 7) ? undefined : 'short', day: 'numeric' })}` : `${v.day}, ${v.mon} ${v.dnum}, ${v.time}`);
+export const when = (v: V) => (v.dates.length ? `${runLabel(v.dates)}${v.time ? `, ${v.time}` : ''}` : v.multi ? `${v.mon} ${v.dnum}–${fmt(v.endDate, { month: v.endDate.slice(5, 7) === v.date.slice(5, 7) ? undefined : 'short', day: 'numeric' })}` : `${v.day}, ${v.mon} ${v.dnum}, ${v.time}`);
 export const dateLong = (v: V) => `${v.dayLong}, ${v.mon} ${v.dnum}`;
 export const factsDl = (v: V) => `<dl class="facts">
-<div><dt>When</dt><dd>${v.multi ? when(v) : `${dateLong(v)}<br>${v.time}`}</dd></div>
+<div><dt>When</dt><dd>${v.dates.length ? `${runLabel(v.dates)}<br>${v.time}` : v.multi ? `${when(v)}${v.select ? ', select dates' : ''}` : `${dateLong(v)}<br>${v.time}`}</dd></div>
 <div><dt>Where</dt><dd>${esc(v.venue || v.city)}${v.address ? `<br>${esc(v.address)}` : ''}<br><a href="${esc(v.maps)}" ${ext}>Directions</a></dd></div>
 ${v.price ? `<div><dt>Cost</dt><dd>${v.price === 'Free' ? '<span class="free">Free</span>' : esc(v.price)}</dd></div>` : v.tickets ? `<div><dt>Cost</dt><dd><a href="${esc(v.tickets)}" ${ext}>See tickets</a></dd></div>` : ''}
 ${v.ages ? `<div><dt>Ages</dt><dd>${esc(v.ages)}</dd></div>` : ''}</dl>`;

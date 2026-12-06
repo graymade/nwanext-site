@@ -61,8 +61,9 @@ export function eventLd(a: Pick<Article, 'title' | 'summary' | 'city' | 'image' 
     '@type': 'Event',
     name: a.title,
     description: a.summary || undefined,
-    startDate: iso(f.start, f.startTime),
-    endDate: f.end ? iso(f.end, f.endTime) : f.endTime ? iso(f.start, f.endTime) : undefined,
+    // A run of separate days: the next one (a span would claim every day in between).
+    startDate: iso(f.dates ? f.next || f.start : f.start, f.startTime),
+    endDate: f.dates ? (f.endTime ? iso(f.next || f.start, f.endTime) : undefined) : f.end ? iso(f.end, f.endTime) : f.endTime ? iso(f.start, f.endTime) : undefined,
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: {

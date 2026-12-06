@@ -10,6 +10,7 @@ export type Facts = {
   kind: Kind;
   start?: string; // YYYY-MM-DD
   end?: string; // YYYY-MM-DD, multi-day and running events: the last day
+  next?: string; // a run's next date (today or later, else its last): the one date used for calendar links and Event schema
   select?: boolean; // runs on unstated "select dates" between start and end
   dates?: string[]; // YYYY-MM-DD, a run of separate days ("Fridays, Dec. 4, 11 and 18"); start and end are the first and last
   time?: string; // "3–9 PM", for display
@@ -207,7 +208,8 @@ export function factsFor(a: Article): Facts {
     const last = found.end || found.start;
     const runDates = (found as { dates?: string[] }).dates;
     const select = (found as { select?: boolean }).select;
-    return { kind: 'event', start: found.start, end: found.end, ...(runDates ? { dates: runDates } : {}), ...(select ? { select } : {}), ...t, price, upcoming: last >= TODAY, ...base };
+    const next = runDates ? runDates.find((d) => d >= TODAY) || runDates[runDates.length - 1] : undefined;
+    return { kind: 'event', start: found.start, end: found.end, ...(runDates ? { dates: runDates, next } : {}), ...(select ? { select } : {}), ...t, price, upcoming: last >= TODAY, ...base };
   }
   if (a.status === 'coming-soon' || (a.status !== 'closing' && a.status !== 'changing' && COMING_RE.test(a.title)) || (a.status === 'building' && a.category !== 'Development')) return { kind: 'coming', upcoming: false, ...base };
   if (a.status === 'opening') return { kind: 'opening', upcoming: false, ...base };

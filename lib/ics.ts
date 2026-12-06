@@ -47,9 +47,14 @@ const VTIMEZONE = [
 ];
 
 // One VEVENT. Timed events use local Chicago time; untimed ones are all-day (end date is exclusive).
-export function vevent(i: Item) {
+export function vevent(i: Item): string[] {
   const f = i.facts;
   if (f.kind !== 'event' || !f.start) return [];
+  // A run of separate days ("Dec. 6, 13 and 20") is one VEVENT per day; the first keeps the plain UID.
+  if (f.dates) return f.dates.flatMap((d, n) => one(i, { ...f, start: d, end: undefined, dates: undefined }, n ? `${i.slug}-${d}` : i.slug));
+  return one(i, f, i.slug);
+}
+function one(i: Item, f: Item['facts'], uid: string) {
   const a = getArticle(i.slug)!;
   const url = absoluteUrl(i.href);
   const where = [f.place?.name, f.address, `${f.place?.city || i.city}, AR`].filter(Boolean).join(', ');
@@ -57,13 +62,13 @@ export function vevent(i: Item) {
   const timed = !!f.startTime && !f.end;
   return [
     'BEGIN:VEVENT',
-    `UID:${i.slug}@nwanext.com`,
+    `UID:${uid}@nwanext.com`,
     `DTSTAMP:${stamp(a.date)}`,
-    timed ? `DTSTART;TZID=America/Chicago:${day(f.start)}T${f.startTime!.replace(':', '')}00` : `DTSTART;VALUE=DATE:${day(f.start)}`,
-    timed ? `DTEND;TZID=America/Chicago:${day(f.start)}T${endTime.replace(':', '')}00` : `DTEND;VALUE=DATE:${nextDay(f.end || f.start)}`,
+    timed ? `DTSTART;TZID=America/Chicago:${day(f.start!)}T${f.startTime!.replace(':', '')}00` : `DTSTART;VALUE=DATE:${day(f.start!)}`,
+    timed ? `DTEND;TZID=America/Chicago:${day(f.start!)}T${endTime.replace(':', '')}00` : `DTEND;VALUE=DATE:${nextDay(f.end || f.start!)}`,
     `SUMMARY:${esc(i.title)}`,
     `LOCATION:${esc(where)}`,
-    `DESCRIPTION:${esc(`${i.summary}${f.end && f.time ? `\n\nDaily, ${f.time}.` : ''}\n\n${url}`)}`,
+    `DESCRIPTION:${esc(`${i.summary}${f.end && f.time ? `\n\n${f.select ? 'Select dates' : 'Daily'}, ${f.time}.` : ''}\n\n${url}`)}`,
     `URL:${url}`,
     'END:VEVENT',
   ];

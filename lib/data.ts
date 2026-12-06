@@ -38,12 +38,25 @@ export const upcoming = (list = items()) =>
 // Events that are over, most recent first.
 export const pastEvents = (list = items()) => list.filter((i) => i.facts.kind === 'event' && !i.facts.upcoming).sort((a, b) => -byStart(a, b));
 export const openings = (list = items()) => list.filter((i) => i.facts.kind === 'opening');
-export const comingSoon = (list = items()) => list.filter((i) => i.facts.kind === 'coming');
+// The place an announcement names: the headline up to "is coming", "plans", "brings" and so on.
+export const placeOf = (title: string) =>
+  title.replace(/[’‘]/g, "'").split(/\s+(?:is |are )?(?:coming|plans?|brings|could|is building|is proposed|soda and)\b/i)[0].replace(/'s$/i, '').trim().toLowerCase();
+// Announced, then a later story in the same town leads with the same place (it opened, reopened or is hosting events): no longer coming.
+export const hasOpened = (c: { title: string; city: string; date: string }, list: { title: string; city: string; date: string; coming: boolean }[]) => {
+  const name = placeOf(c.title);
+  return name.length >= 4 && list.some((o) => !o.coming && o.city === c.city && o.date > c.date && o.title.replace(/[’‘]/g, "'").toLowerCase().startsWith(name));
+};
+export const comingSoon = (list = items()) => {
+  const flat = list.map((i) => ({ title: i.title, city: i.city, date: i.date, coming: i.facts.kind === 'coming' }));
+  return list.filter((i) => i.facts.kind === 'coming' && !hasOpened(i, flat));
+};
 
 // The first day on or after `from` that an event happens: the next date of a run ("Fridays, Dec. 4, 11 and 18"),
 // or `from` itself for a running event that started earlier.
 export const dayFrom = (i: Item, from: string) =>
-  i.facts.dates ? i.facts.dates.find((d) => d >= from) || i.facts.dates[i.facts.dates.length - 1] : i.facts.start! < from && i.facts.end ? from : i.facts.start!;
+  i.facts.dates ? i.facts.dates.find((d) => d >= from) || i.facts.dates[i.facts.dates.length - 1]
+  : i.facts.select ? (i.facts.start! >= from ? i.facts.start! : i.facts.end!) // unstated dates: only the first and last are known
+  : i.facts.start! < from && i.facts.end ? from : i.facts.start!;
 // The day an event shows under in a calendar: its start, the next date of a run, or today if it started already and still runs.
 export const showDay = (i: Item) => dayFrom(i, TODAY);
 
