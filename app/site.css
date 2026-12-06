@@ -113,7 +113,8 @@ html.js .rv:not(.in) .split .wd{animation-play-state:paused}
 .sph{position:absolute;inset:0;overflow:clip}
 .sph img{inline-size:100%;block-size:100%;object-fit:cover;scale:1.07;transition:scale 9s linear}
 .slide.on .sph img{scale:1}
-.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(10 9 7/.92),rgb(10 9 7/.15) 58%,rgb(10 9 7/.5))}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(10 9 7/.94),rgb(10 9 7/.74) 40%,rgb(10 9 7/.46) 62%,rgb(10 9 7/.18) 80%,rgb(10 9 7/.5))} /* dark enough behind the copy for light flyers and posters */
+.slide h2,.factbar{text-shadow:0 1px 18px rgb(10 9 7/.45)}
 .slide .copy{position:relative;z-index:1;padding:7rem var(--pad) clamp(6.5rem,10vw,7.5rem)}
 .slide h2.long{font-size:clamp(2.3rem,4.9vw,5.2rem);max-inline-size:19ch}
 .slide .copy>*{opacity:0;translate:0 1.25rem;transition:opacity .5s var(--ease-out),translate .7s var(--ease-out)}
@@ -742,6 +743,14 @@ html.js .rv.in{opacity:1;translate:0 0}
  .top{gap:1rem}
  .top .logo .lt{display:none}.top .logo .ls{display:block;block-size:1.35rem}
  .plans span{display:none}
+ /* phone tap targets: header controls, hero tabs and pause, small buttons and chips reach 44px */
+ .top .logo,.plans,.menu-btn{display:inline-flex;align-items:center;min-block-size:2.75rem}
+ .plans{justify-content:center;min-inline-size:2.75rem}
+ .srch,.pause{inline-size:2.75rem;block-size:2.75rem}
+ .tab{min-block-size:2.75rem;display:flex;flex-direction:column;justify-content:flex-end}
+ .btn.sm{min-block-size:2.75rem}
+ .chips a{display:inline-flex;align-items:center;min-block-size:2.75rem}
+ .pick::before{content:"";position:absolute;inset:-.25rem -.1rem}
  .slide{min-block-size:88svh}
  .slide h2{font-size:clamp(2.3rem,10.5vw,3rem)}
  .slide .copy{padding-block-end:5.5rem}
