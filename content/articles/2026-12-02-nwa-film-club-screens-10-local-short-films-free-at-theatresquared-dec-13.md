@@ -1,12 +1,17 @@
 ---
-title: NWA Film Club screens 10 local short films free at TheatreSquared Dec. 13
+title: NWA Film Club screens 11 local short films free at TheatreSquared Dec. 13
 date: '2026-12-02T13:21:01.000Z'
 city: Fayetteville
 category: Arts & Music
 event_date: '2026-12-13'
 summary: >-
-  NWA Film Club's free winter showcase of 10 local short films is Sunday, Dec.
+  NWA Film Club's free winter showcase of 11 local short films is Sunday, Dec.
   13 at TheatreSquared in Fayetteville, doors at 6 PM, films at 7 PM.
+updates:
+  - date: '2026-12-05'
+    note: >-
+      The lineup grew to eleven local short films, up from the ten first
+      announced.
 sources:
   - name: NWA Film Club on Instagram
     url: 'https://www.instagram.com/nwafilmclub/'
@@ -28,7 +33,7 @@ tags:
 featured: false
 synced_from: 'instagram:Dgcph08j4x9'
 ---
-Ten local short films, one night, zero dollars. 🎬
+Eleven local short films, one night, zero dollars. 🎬
 
 NWA Film Club's winter showcase takes over the third floor at TheatreSquared on Sunday, Dec 13. Doors and social hour at 6 PM, films roll at 7 PM, with a pop-up bar right outside the screening room.
 
