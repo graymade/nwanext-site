@@ -46,9 +46,20 @@ export type Article = {
 export type Update = { date: string; note: string };
 
 export type City = { slug: string; name: string; county: string; intro: string; lat: number; lon: number; featured: boolean };
-export type Guide = { slug: string; title: string; summary: string; order: number; html: string; answer?: string; lastChecked?: string; rows: GuideRow[] };
+export type Guide = {
+  slug: string; title: string; summary: string; order: number; html: string; answer?: string; lastChecked?: string; rows: GuideRow[];
+  // Place guides (where to eat, things to do): one town, an intro, buckets in order, one row per place, short picks lists and seasonal links.
+  city?: string; intro?: string; groups: GuideGroup[]; places: GuidePlace[]; picks: GuidePick[]; seeAlso: GuideLink[];
+};
 // A guide's listing rows (e.g. New Year's Eve by town): rendered as the list and as ItemList data, so the two never drift.
 export type GuideRow = { town: string; name: string; venue: string; address?: string; date: string; start?: string; time: string; price?: string; audience?: string; url: string; story?: string };
+// A place guide's row: one place in one bucket (group). `kind` is its schema.org type; `coming` places are not open yet and stay out of the search data.
+export type GuidePlace = { group: string; name: string; kind?: string; type?: string; area?: string; address?: string; town?: string; why?: string; price?: string; hours?: string; url: string; story?: string; coming?: boolean; tags: string[] };
+export type GuideGroup = { name: string; note?: string };
+// A short list built from the rows that carry a tag (Free, Rainy day), linking to each row on the page.
+export type GuidePick = { tag: string; title: string; note?: string };
+// A related link. `season` (MM-DD..MM-DD, may wrap the new year) shows it only inside that window each year.
+export type GuideLink = { href: string; text: string; note?: string; season?: string };
 export type ResourceLink = { name: string; url: string; city?: string; note?: string };
 export type ResourceGroup = { title: string; blurb: string; links: ResourceLink[] };
 
@@ -218,6 +229,14 @@ export function getGuides(): Guide[] {
         rows: (Array.isArray(data.rows) ? data.rows : [])
           .filter((r: any) => r && r.name && r.town && r.url && r.date)
           .map((r: any) => ({ ...r, date: String(r.date instanceof Date ? r.date.toISOString() : r.date).slice(0, 10), start: r.start ? String(r.start) : undefined })) as GuideRow[],
+        city: data.city ? String(data.city) : undefined,
+        intro: data.intro ? String(data.intro).trim() : undefined,
+        groups: (Array.isArray(data.groups) ? data.groups : []).filter((x: any) => x && x.name).map((x: any) => ({ name: String(x.name), note: x.note ? String(x.note) : undefined })),
+        places: (Array.isArray(data.places) ? data.places : [])
+          .filter((r: any) => r && r.name && r.group && r.url)
+          .map((r: any) => ({ ...r, coming: !!r.coming, tags: Array.isArray(r.tags) ? r.tags.map(String) : [] })) as GuidePlace[],
+        picks: (Array.isArray(data.picks) ? data.picks : []).filter((x: any) => x && x.tag && x.title) as GuidePick[],
+        seeAlso: (Array.isArray(data.see_also) ? data.see_also : []).filter((x: any) => x && x.href && x.text) as GuideLink[],
       };
     })
     .sort((a, b) => a.order - b.order);

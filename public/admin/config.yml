@@ -113,6 +113,57 @@ collections:
           - { name: audience, label: Who it's for, widget: string, required: false, hint: "e.g. Family-friendly, 21+, All ages" }
           - { name: url, label: Source link, widget: string }
           - { name: story, label: Our story (slug), widget: string, required: false }
+      - { name: city, label: Town (place guides), widget: string, required: false, hint: "e.g. Bentonville. Links the guide from that town's page and fills in the town in search data." }
+      - { name: intro, label: Intro (place guides), widget: text, required: false, hint: A short paragraph shown under the answer. }
+      - name: groups
+        label: Sections (place guides)
+        widget: list
+        required: false
+        hint: "The order the sections show in. Each place picks one."
+        summary: "{{name}}"
+        fields:
+          - { name: name, label: Section, widget: string }
+          - { name: note, label: Note, widget: string, required: false }
+      - name: places
+        label: Places
+        widget: list
+        required: false
+        hint: "One row per place, in one section. Every row needs the place's own link. Facts only from the place's own site or an official listing."
+        summary: "{{group}} · {{name}}"
+        fields:
+          - { name: group, label: Section, widget: string }
+          - { name: name, label: Name, widget: string }
+          - { name: kind, label: Search type, widget: select, required: false, options: [Restaurant, CafeOrCoffeeShop, BarOrPub, Brewery, Bakery, IceCreamShop, FoodEstablishment, Museum, Park, TouristAttraction, Library, BookStore, SportsActivityLocation, LandmarksOrHistoricalBuildings, PlaceOfWorship] }
+          - { name: type, label: What it is, widget: string, required: false, hint: "e.g. Ramen, Art museum" }
+          - { name: area, label: Area, widget: string, required: false, hint: "e.g. Downtown, 8th Street Market" }
+          - { name: address, label: Address as printed by the source, widget: string, required: false }
+          - { name: town, label: Town if not the guide's town, widget: string, required: false }
+          - { name: why, label: Why go or what to order, widget: text, required: false, hint: "Only what the place's own menu or our story shows." }
+          - { name: price, label: Price as printed, widget: string, required: false }
+          - { name: hours, label: Hours note (only if stable), widget: string, required: false }
+          - { name: url, label: Place's own link, widget: string }
+          - { name: story, label: Our story (slug), widget: string, required: false }
+          - { name: coming, label: Not open yet, widget: boolean, required: false, default: false }
+          - { name: tags, label: Tags, widget: list, required: false, hint: "e.g. free, rainy" }
+      - name: picks
+        label: Short lists from tags
+        widget: list
+        required: false
+        summary: "{{tag}} · {{title}}"
+        fields:
+          - { name: tag, label: Tag, widget: string }
+          - { name: title, label: Heading, widget: string }
+          - { name: note, label: Note, widget: string, required: false }
+      - name: see_also
+        label: Related links
+        widget: list
+        required: false
+        summary: "{{text}}"
+        fields:
+          - { name: href, label: Link, widget: string }
+          - { name: text, label: Text, widget: string }
+          - { name: note, label: Note, widget: string, required: false }
+          - { name: season, label: Season (MM-DD..MM-DD), widget: string, required: false, hint: "Shows only inside this window each year, e.g. 11-01..01-06" }
       - { name: body, label: Guide, widget: markdown }
 
   - name: settings

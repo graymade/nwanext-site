@@ -106,8 +106,32 @@ export const itemListLd = (name: string, list: Item[]) => ({
 });
 
 // A guide's listing rows as an ItemList of Events (the same rows the page shows). Each links to our story when there is one.
+// Place guides list the places that are open, each as its own schema.org type, with only the name, the address as printed and the place's own site.
+const PLACE_TYPES = new Set(['Restaurant', 'CafeOrCoffeeShop', 'BarOrPub', 'Brewery', 'Bakery', 'IceCreamShop', 'FoodEstablishment', 'Museum', 'Park', 'TouristAttraction', 'Library', 'BookStore', 'SportsActivityLocation', 'LandmarksOrHistoricalBuildings', 'PlaceOfWorship']);
+function placeItemListLd(g: Guide) {
+  const open = g.places.filter((p) => !p.coming);
+  if (!open.length) return undefined;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: g.title,
+    numberOfItems: open.length,
+    itemListElement: open.map((p, n) => ({
+      '@type': 'ListItem',
+      position: n + 1,
+      item: {
+        '@type': p.kind && PLACE_TYPES.has(p.kind) ? p.kind : 'TouristAttraction',
+        name: p.name,
+        ...(p.address ? { address: { '@type': 'PostalAddress', streetAddress: p.address, addressLocality: p.town || g.city, addressRegion: 'AR', addressCountry: 'US' } } : {}),
+        ...(/^free\b/i.test(p.price || '') ? { isAccessibleForFree: true } : {}),
+        url: p.url,
+      },
+    })),
+  };
+}
+
 export function guideItemListLd(g: Guide) {
-  if (!g.rows.length) return undefined;
+  if (!g.rows.length) return g.places.length ? placeItemListLd(g) : undefined;
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',

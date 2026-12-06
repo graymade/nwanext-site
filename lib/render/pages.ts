@@ -72,11 +72,14 @@ export function town(c: City) {
   const phImg = ph ? `<img src="${base}-1600.webp" srcset="${[480, 800, 1200, 1600].map((s) => `${base}-${s}.webp ${s}w`).join(', ')}" sizes="100vw" alt="${esc(ph.caption)}" fetchpriority="high">` : '';
   return shell({ cur: '/cities/', body: `<section class="thero ${ph ? 'photo' : 'plain'}">${phImg}<div class="copy wrap"><h1 class="split">${split(c.name)}</h1><p>${esc(c.intro)}</p><p class="cty">${esc(c.county)}</p></div></section>
 ${mine.length ? townSnapshot(c) : ''}
+${townGuides(c)}
 ${nw.length ? `<section class="sec wrap rv tight">${secHead(`Changing in ${c.name}`)}<div class="around">${nw.map((v) => `<a href="${v.href}"><h3>${esc(v.title)}</h3><span>${v.posted}</span></a>`).join('')}</div></section>` : ''}
 ${recent.length ? `<section class="sec wrap rv tight">${secHead(`Recently in ${c.name}`)}<div class="spots">${recent.map((v) => spotCard(v, '30vw', '', '')).join('')}</div></section>` : ''}
 ${!mine.length ? `<section class="sec wrap rv tight"><p class="nothing">No stories from ${esc(c.name)} yet. Know something we should cover? ${B('Send a tip', { cls: 'clay sm', attrs: 'data-open="tip"' })}</p></section>` : ''}
 ${townsBlock(all(), 'More towns', 'h3')}${ph ? `<p class="wrap pcred">Top photo: ${esc(ph.caption)}. ${esc(ph.author)}, <a href="${esc(ph.license_url || ph.source)}" ${ext}>${esc(ph.license)}</a>. <a href="${esc(ph.source)}" ${ext}>Original</a></p>` : ''}` });
 }
+// The town's own evergreen guides (where to eat, things to do), as cards.
+const townGuides = (c: City) => { const list = getGuides().filter((g) => g.city === c.name); return list.length ? `<section class="sec wrap rv tight">${secHead(`${c.name} guides`, ['/guides/', 'All guides'])}${guideCards(list.map((g) => ({ href: `/guides/${g.slug}/`, t: g.title, s: g.summary })))}</section>` : ''; };
 // Towns outside Benton and Washington counties: the old address points people to the towns page.
 export const outOfArea = (c: City) => shell({ cur: '/cities/', body: `${pghead(c.name, `NWA Next covers Benton and Washington counties now, so ${esc(c.name)} doesn’t have its own page anymore.`)}<section class="wrap rv"><p class="nothing">${B('See the towns we cover', { cls: 'clay', href: '/cities/', icon: I.arrow })}</p></section>`, tipsBand: false });
 
@@ -204,10 +207,37 @@ function guideRows(g: ReturnType<typeof getGuides>[number]) {
   const order = CITIES().map((c) => c.name), towns = [...new Set(g.rows.map((r) => r.town))].sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
   return towns.map((t) => `<h2 id="${slugify(t)}">${esc(t)}</h2><ul>${g.rows.filter((r) => r.town === t).sort((a, b) => (a.date + (a.start || '') < b.date + (b.start || '') ? -1 : 1)).map((r) => `<li><b><a href="${esc(r.url)}" ${ext}>${esc(r.name)}</a></b>${r.story ? ` (<a href="/news/${esc(r.story)}/">our story</a>)` : ''}<br>${esc([r.venue, r.address].filter(Boolean).join(', '))}. ${esc(longDay(r.date))}, ${esc(r.time)}.${r.price ? ` ${esc(r.price)}.` : ''}${r.audience ? ` ${esc(r.audience)}.` : ''}</li>`).join('')}</ul>`).join('');
 }
+// A place guide: a jump list of buckets, then each bucket's places (one row each), short picks lists and links that show only in season.
+type G = ReturnType<typeof getGuides>[number];
+const md1 = (s: string) => esc(s).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+const inSeason = (season: string, day = today) => { const [a, b] = season.split('..'), md = day.slice(5); return a <= b ? md >= a && md <= b : md >= a || md <= b; };
+function placeRow(g: G, p: G['places'][number]) {
+  const where = [p.address, p.town && p.town !== g.city ? p.town : ''].filter(Boolean).join(', ');
+  // Skip the area when the address already says it ("SW 16th Street" next to "700 SW 16th St").
+  const ABBR: Record<string, string> = { street: 'st', road: 'rd', boulevard: 'blvd', avenue: 'ave', lane: 'ln', north: 'n', south: 's', east: 'e', west: 'w', parkway: 'pkwy' };
+  const words = (x = '') => x.toLowerCase().replace(/[.,#&]/g, ' ').split(/\s+/).filter(Boolean).map((w) => ABBR[w] || w);
+  const addr = new Set(words(p.address));
+  const area = p.area && !words(p.area).every((w) => addr.has(w)) ? p.area : '';
+  const line1 = [p.type, area].filter(Boolean).join(' · ');
+  const extra = [p.price, p.hours].filter(Boolean).map((x) => `${esc(x!)}${/[.!?]$/.test(x!) ? '' : '.'}`).join(' ');
+  const stop = (x: string) => (/[.!?]$/.test(x) ? x : `${x}.`);
+  return `<li id="${slugify(p.name)}"><b><a href="${esc(p.url)}" ${ext}>${esc(p.name)}</a></b>${p.story ? ` (<a href="/news/${esc(p.story)}/">our story</a>)` : ''}${p.coming ? ' <span class="small">Not open yet</span>' : ''}<br>${line1 ? `${esc(line1)}${where ? '. ' : '.'}` : ''}${where ? esc(stop(where)) : ''}${p.why ? `<br>${md1(p.why)}` : ''}${extra ? ` ${extra}` : ''}</li>`;
+}
+function guidePlaces(g: G) {
+  if (!g.places.length) return '';
+  const names = [...g.groups.map((x) => x.name), ...g.places.map((p) => p.group)].filter((x, i, a) => a.indexOf(x) === i);
+  const groups = names.map((name) => ({ name, note: g.groups.find((x) => x.name === name)?.note, list: g.places.filter((p) => p.group === name) })).filter((x) => x.list.length);
+  const jump = groups.length > 1 ? `<p class="chips" aria-label="Jump to a section">${groups.map((x) => `<a href="#${slugify(x.name)}">${esc(x.name)}</a>`).join('')}${g.picks.filter((k) => g.places.some((p) => p.tags.includes(k.tag))).map((k) => `<a href="#${slugify(k.title)}">${esc(k.title)}</a>`).join('')}</p>` : '';
+  const body = groups.map((x) => `<h2 id="${slugify(x.name)}">${esc(x.name)}</h2>${x.note ? `<p>${md1(x.note)}</p>` : ''}<ul>${x.list.map((p) => placeRow(g, p)).join('')}</ul>`).join('');
+  const picks = g.picks.map((k) => ({ ...k, list: g.places.filter((p) => !p.coming && p.tags.includes(k.tag)) })).filter((k) => k.list.length)
+    .map((k) => `<h2 id="${slugify(k.title)}">${esc(k.title)}</h2>${k.note ? `<p>${md1(k.note)}</p>` : ''}<ul>${k.list.map((p) => `<li><a href="#${slugify(p.name)}">${esc(p.name)}</a></li>`).join('')}</ul>`).join('');
+  return jump + body + picks;
+}
+const guideLinks = (g: G) => { const list = g.seeAlso.filter((l) => !l.season || inSeason(l.season)); return list.length ? `<h2 id="more">More for your plans</h2><ul>${list.map((l) => `<li><a href="${esc(l.href)}">${esc(l.text)}</a>${l.note ? `: ${esc(l.note)}` : ''}</li>`).join('')}</ul>` : ''; };
 export function guide(slug: string) {
   const g = getGuides().find((x) => x.slug === slug)!;
-  const top = `${g.answer ? `<p>${esc(g.answer)}</p>` : ''}${g.lastChecked ? `<p><strong>Last checked:</strong> <time datetime="${g.lastChecked}">${esc(longDay(g.lastChecked).replace(/^\w+, /, ''))}</time></p>` : ''}`;
-  return shell({ body: `${pghead(g.title, esc(g.summary))}<section class="wrap rv reading"><div class="prose">${top}${guideRows(g)}${g.html}</div><aside class="rail"><h2>More guides</h2>${guideCards(guideList().filter((x) => x.href !== `/guides/${slug}/`).slice(0, 3))}</aside></section>` });
+  const top = `${g.answer ? `<p>${esc(g.answer)}</p>` : ''}${g.lastChecked ? `<p><strong>Last checked:</strong> <time datetime="${g.lastChecked}">${esc(longDay(g.lastChecked).replace(/^\w+, /, ''))}</time></p>` : ''}${g.intro ? `<p>${md1(g.intro)}</p>` : ''}`;
+  return shell({ body: `${pghead(g.title, esc(g.summary))}<section class="wrap rv reading"><div class="prose">${top}${guideRows(g)}${guidePlaces(g)}${guideLinks(g)}${g.html}</div><aside class="rail"><h2>More guides</h2>${guideCards(guideList().filter((x) => x.href !== `/guides/${slug}/`).slice(0, 3))}</aside></section>` });
 }
 export function freeGuide() {
   const up = upcoming().filter((v) => v.free), past = pastEvents().filter((v) => v.free).slice(0, 9);
