@@ -66,5 +66,12 @@ export function directionsUrl(f: Facts, city: string) {
   return where ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}` : '';
 }
 
+// Directions to a guide place: name plus a street address when there is one (a house number), else name plus town.
+// Intersections and trail descriptions ("North of NW A St") make bad map pins, so they fall back to the name.
+export function placeDirectionsUrl(name: string, address: string | undefined, city: string) {
+  const q = address && /\d+\s+\S/.test(address) ? `${name}, ${address}, ${city}, AR` : `${name}, ${city}, AR`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+}
+
 // "Fermentation Hall at the Momentary, Bentonville" style line for lists.
 export const whereLine = (f: Facts, city: string) => (f.place ? `${f.place.name}, ${f.place.city}` : city);

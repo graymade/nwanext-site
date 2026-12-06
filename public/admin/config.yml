@@ -114,7 +114,20 @@ collections:
           - { name: url, label: Source link, widget: string }
           - { name: story, label: Our story (slug), widget: string, required: false }
       - { name: city, label: Town (place guides), widget: string, required: false, hint: "e.g. Bentonville. Links the guide from that town's page and fills in the town in search data." }
-      - { name: intro, label: Intro (place guides), widget: text, required: false, hint: A short paragraph shown under the answer. }
+      - { name: heading, label: Page heading (place guides), widget: string, required: false, hint: "The big heading on the photo, e.g. Where to eat in Bentonville. The title above stays the browser and search title." }
+      - { name: hero_photo, label: Top photo (place guides), widget: string, required: false, hint: "A slug from Place photos (content/photos.json), e.g. bentonville-downtown. Credited under the page." }
+      - { name: intro, label: Line under the heading (place guides), widget: text, required: false, hint: One short line in plain words. }
+      - { name: picks_title, label: Picks heading (place guides), widget: string, required: false, hint: "e.g. If you only have one night" }
+      - name: picks
+        label: Picks (place guides)
+        widget: list
+        required: false
+        hint: "Three picks by situation. The name must match a place below exactly; its links come from that place."
+        summary: "{{situation}} · {{name}}"
+        fields:
+          - { name: situation, label: Situation, widget: string, hint: "e.g. Date night" }
+          - { name: name, label: Place name, widget: string }
+          - { name: line, label: One line, widget: string }
       - name: groups
         label: Sections (place guides)
         widget: list
@@ -123,7 +136,10 @@ collections:
         summary: "{{name}}"
         fields:
           - { name: name, label: Section, widget: string }
-          - { name: note, label: Note, widget: string, required: false }
+          - { name: short, label: Short name for the section links, widget: string, required: false, hint: "e.g. 8th Street" }
+          - { name: intro, label: One line, widget: string, required: false }
+          - { name: art, label: Illustration, widget: string, required: false, hint: "A file name in media/guides without .png, e.g. r-coffee" }
+          - { name: tint, label: Band colour, widget: select, required: false, options: [clay, moss, card, ink] }
       - name: places
         label: Places
         widget: list
@@ -138,14 +154,14 @@ collections:
           - { name: area, label: Area, widget: string, required: false, hint: "e.g. Downtown, 8th Street Market" }
           - { name: address, label: Address as printed by the source, widget: string, required: false }
           - { name: town, label: Town if not the guide's town, widget: string, required: false }
-          - { name: why, label: Why go or what to order, widget: text, required: false, hint: "Only what the place's own menu or our story shows." }
+          - { name: why, label: Why go or what to order, widget: text, required: false, hint: "One plain sentence, about 8 to 18 words: what it is and why you'd go. Facts only from the place's own site or our story." }
           - { name: price, label: Price as printed, widget: string, required: false }
           - { name: hours, label: Hours note (only if stable), widget: string, required: false }
           - { name: url, label: Place's own link, widget: string }
           - { name: story, label: Our story (slug), widget: string, required: false }
           - { name: coming, label: Not open yet, widget: boolean, required: false, default: false }
           - { name: tags, label: Tags, widget: list, required: false, hint: "e.g. free, rainy" }
-      - name: picks
+      - name: lists
         label: Short lists from tags
         widget: list
         required: false
@@ -153,7 +169,9 @@ collections:
         fields:
           - { name: tag, label: Tag, widget: string }
           - { name: title, label: Heading, widget: string }
-          - { name: note, label: Note, widget: string, required: false }
+          - { name: intro, label: One line, widget: string, required: false }
+          - { name: art, label: Illustration, widget: string, required: false, hint: "A file name in media/guides without .png, e.g. t-free" }
+          - { name: tint, label: Band colour, widget: select, required: false, options: [clay, moss, card, ink] }
       - name: see_also
         label: Related links
         widget: list

@@ -1,25 +1,59 @@
 ---
 title: Things to do in Bentonville
-summary: 'Free art museums, mountain bike trails, parks and playgrounds, the downtown square, rainy-day ideas and seasonal picks in Bentonville, AR.'
+heading: Things to do in Bentonville
+summary: 'Things to do in Bentonville, from free art museums to bike trails, parks and the square. Picks for one day, with directions.'
 order: 3.1
 city: Bentonville
-answer: 'Start with Crystal Bridges and the Momentary, two art museums with free general admission, then walk or ride the trails at Slaughter Pen, Coler or the Razorback Greenway. With kids, add the Amazeum and the playgrounds at Memorial Park or Creekside Park. Downtown, the square has the free Walmart Museum, and the Rink at Lawrence Plaza runs from November to February.'
+hero_photo: crystal-bridges
+intro: 'Two free art museums, bike trails close to downtown, parks for the kids and a square full of places to eat.'
+answer: 'Start with Crystal Bridges and the Momentary, two art museums with free general admission. Then walk or ride the trails at Slaughter Pen, Coler or the Razorback Greenway. With kids, add the Amazeum and the playgrounds at Memorial Park or Creekside Park. Downtown, the square has the free Walmart Museum, and the Rink at Lawrence Plaza is open November to February.'
 last_checked: '2026-12-06'
-intro: 'Every place here was checked against its own website, the City of Bentonville or Visit Bentonville on the date above. Names link to the place itself. For what''s on right now, see [Bentonville this weekend](/cities/bentonville/this-weekend/).'
+picks_title: If you only have a day
+picks:
+  - situation: Start at the museum
+    name: Crystal Bridges Museum of American Art
+    line: 'American art, a Frank Lloyd Wright house and trails on the grounds. Free to get in.'
+  - situation: Ride after lunch
+    name: Slaughter Pen Mountain Bike Park
+    line: 'Mountain bike trails and features for every level, close to downtown.'
+  - situation: End on the square
+    name: The Bentonville Square
+    line: 'The heart of downtown, ringed by restaurants and shops.'
 groups:
   - name: Museums and art
+    short: Museums
+    intro: 'Most are free. Crystal Bridges closes Tuesdays, the Momentary Mondays.'
+    art: t-museums
+    tint: clay
   - name: Trails and biking
+    short: Trails
+    intro: 'Ride, run or walk. After heavy rain, check trail conditions first.'
+    art: t-trails
+    tint: moss
   - name: Parks and kids
+    intro: 'Playgrounds, splash pads and a few ideas for a cold day.'
+    art: t-parks
+    tint: card
   - name: Downtown and the square
+    short: Downtown
+    intro: On the square and a short walk from it.
+    art: t-downtown
+    tint: ink
   - name: Seasonal
-    note: Runs part of the year. Check the link for this season's dates.
-picks:
+    intro: Here part of the year. Check dates before you go.
+    art: t-seasonal
+    tint: clay
+lists:
   - tag: free
     title: Free things to do
-    note: 'No ticket needed for any of these, per their own sites or the city.'
+    intro: No ticket needed.
+    art: t-free
+    tint: moss
   - tag: rainy
     title: Rainy day ideas
-    note: 'Indoors, and good for a wet or cold afternoon.'
+    intro: 'Indoors, for a wet or cold afternoon.'
+    art: t-rainy
+    tint: card
 see_also:
   - href: /cities/bentonville/this-weekend/
     text: Bentonville this weekend
@@ -45,7 +79,7 @@ places:
     type: Art museum
     area: Museum Way
     address: 600 Museum Way
-    why: 'American art, special exhibitions and a Frank Lloyd Wright house, with trails and grounds open sunrise to sunset. Closed Tuesdays.'
+    why: 'American art, a Frank Lloyd Wright house and trails on the grounds. Closed Tuesdays.'
     price: Free general admission
     url: 'https://crystalbridges.org/visit/'
     tags:
@@ -57,7 +91,7 @@ places:
     type: 'Contemporary art, music and food'
     area: SE E Street
     address: 507 SE E Street
-    why: 'Crystal Bridges'' contemporary arm, with exhibitions, music and performances. Tower Bar is on the sixth floor (21 and up after 5 PM). Closed Mondays.'
+    why: 'Crystal Bridges'' contemporary art space, with music, shows and Tower Bar on the sixth floor. Closed Mondays.'
     price: Free general admission
     url: 'https://themomentary.org/'
     tags:
@@ -69,7 +103,7 @@ places:
     type: Hands-on science museum
     area: Museum Way
     address: 1009 Museum Way
-    why: 'Hands-on exhibits for all ages, plus The Hangout, a wing that opened in November 2026.'
+    why: 'Hands-on science for all ages, plus The Hangout, a new wing that opened in November.'
     price: '$17 for adults and kids 2 and up, under 2 free'
     url: 'https://www.amazeum.org/visit'
     story: scott-family-amazeum-opens-the-hangout-wing-in-bentonville-on-nov-7
@@ -81,7 +115,7 @@ places:
     type: History museum
     area: On the square
     address: 105 N. Main St
-    why: 'Walmart''s story decade by decade, with the 5&10 shop and ice cream at the Spark Cafe.'
+    why: 'Walmart''s story on the square, with the 5&10 shop and The Spark Cafe.'
     price: Free admission
     url: 'https://corporate.walmart.com/about/walmart-museum/plan-your-visit'
     tags:
@@ -93,7 +127,7 @@ places:
     type: Historic home and gardens
     area: S Walton
     address: 400 S. Walton Blvd
-    why: An Italianate historic home and gardens. Explore on your own or join a guided tour. Tuesday to Saturday.
+    why: An Italianate historic home and gardens. Look around on your own or take a guided tour.
     price: Free tours
     url: 'https://peelcompton.org/peel-museum-botanical-garden/'
     tags:
@@ -105,7 +139,7 @@ places:
     type: History museum
     area: SW O Street
     address: 202 SW O Street
-    why: 'More than 10,000 artifacts across five periods of Native history in the Americas.'
+    why: 'More than 10,000 artifacts from five periods of Native American history.'
     price: Free admission
     url: 'https://www.monah.org/'
     tags:
@@ -117,7 +151,7 @@ places:
     type: Local history
     area: South Main
     address: 416 S. Main St.
-    why: Local history in the historic train depot. Tuesday to Saturday.
+    why: Local history inside the old train depot. Tuesday to Saturday.
     url: 'https://bentonvillehistorymuseum.org/'
     tags:
       - rainy
@@ -126,7 +160,7 @@ places:
     kind: Park
     type: Mountain bike trails
     address: North of NW A St & East of N Walton Blvd
-    why: 'Mountain bike trails for all levels, with special features, close to downtown.'
+    why: 'Mountain bike trails and features for every level, close to downtown.'
     url: 'https://www.visitbentonville.com/blog/stories/post/bentonville-park-roundup/'
     tags:
       - free
@@ -136,14 +170,14 @@ places:
     type: Mountain bike preserve
     area: NW 3rd Street
     address: 2500 NW 3rd St
-    why: 'Trails for all levels, a campground, an exercise staircase and an outdoor cafe. Open sunrise to 11 PM.'
+    why: 'Trails for every level, a campground, an exercise staircase and an outdoor cafe.'
     url: 'https://peelcompton.org/coler-mountain-bike-preserve/'
   - group: Trails and biking
     name: Razorback Greenway
     kind: Park
     type: Paved trail
     area: Runs through town
-    why: 'A 40-mile paved trail linking Bentonville with Bella Vista, Rogers, Lowell, Springdale and Fayetteville, for walking, running and riding.'
+    why: 'A 40-mile paved trail through Bentonville, from Bella Vista down to Fayetteville. Walk, run or ride.'
     url: 'https://razorbackgreenway.org/'
     tags:
       - free
@@ -153,7 +187,7 @@ places:
     type: Bike playground
     area: North Walton
     address: 2400 N Walton Blvd
-    why: 'Tunnels, bridges and a pump track. The Bark Park dog park shares the address.'
+    why: 'Tunnels, bridges and a pump track. The Bark Park dog park is here too.'
     url: 'https://www.visitbentonville.com/blog/stories/post/bentonville-park-roundup/'
   - group: Trails and biking
     name: Ledger
@@ -161,7 +195,7 @@ places:
     type: Bikeable building
     area: Downtown
     address: 240 S Main Street
-    why: 'Billed as the world''s first bikeable building, with ramps up the outside and views of downtown. Ramps open to the public during business hours, weekdays.'
+    why: Billed as the first bikeable building in the world. The ramps are open on weekdays.
     url: 'https://ledgerbentonville.com/'
     tags:
       - free
@@ -182,7 +216,7 @@ places:
     type: City park
     area: NE Martin Luther King Jr Pkwy
     address: 401 NE Martin Luther King Jr Pkwy
-    why: 'Playgrounds, a skate park, a walking trail, ball fields and courts, and the city''s aquatic center.'
+    why: 'Playgrounds, a skate park, ball fields and courts, and the city''s aquatic center.'
     url: 'https://www.visitbentonville.com/blog/stories/post/bentonville-park-roundup/'
   - group: Parks and kids
     name: Creekside Park
@@ -198,7 +232,7 @@ places:
     type: Lake and park
     area: SW I Street
     address: 2100 SW I St
-    why: 'A playground and pavilion by the water, with fishing, canoeing and paddle boarding.'
+    why: 'A playground by the water, with fishing, canoeing and paddle boarding.'
     url: 'https://www.visitbentonville.com/blog/stories/post/bentonville-park-roundup/'
   - group: Parks and kids
     name: Compton Gardens & Arboretum
@@ -206,7 +240,7 @@ places:
     type: Gardens and trails
     area: North Main
     address: 312 N Main Street
-    why: Native plants and walking trails a few blocks north of the square. Gardens open sunrise to sunset.
+    why: Native plants and walking trails a few blocks north of the square.
     url: 'https://peelcompton.org/compton-gardens-arboretum/'
   - group: Parks and kids
     name: Bentonville Public Library
@@ -214,7 +248,7 @@ places:
     type: Library
     area: South Main
     address: 405 S. Main Street
-    why: 'Books, programs for kids and adults, and a Library of Things. Closed Sundays.'
+    why: 'Books, programs for kids and adults, and a Library of Things to borrow. Closed Sundays.'
     url: 'https://bentonvillelibrary.org/'
     tags:
       - free
@@ -225,7 +259,7 @@ places:
     type: Indoor climbing gym
     area: SW 14th Street
     address: 801 SW 14th St
-    why: 'Indoor climbing, open every day.'
+    why: 'An indoor climbing gym, open every day. Good for a cold or wet afternoon.'
     url: 'https://theclimbgyms.com/bentonville/'
     tags:
       - rainy
@@ -235,14 +269,14 @@ places:
     type: Archery range
     area: SW F Street
     address: 1701 SW F St
-    why: An archery range with lessons and programs for all ages and skill levels.
+    why: An archery range with lessons and programs for every age and skill level.
     url: 'https://peelcompton.org/the-quiver/'
   - group: Downtown and the square
     name: The Bentonville Square
     kind: TouristAttraction
     type: Historic square
     area: Downtown
-    why: 'The center of downtown, ringed by restaurants and shops. Downtown Bentonville Inc. posts parades, markets and events on its calendar.'
+    why: 'The heart of downtown, ringed by restaurants and shops, with parades and markets through the year.'
     url: 'https://downtownbentonville.org/'
     tags:
       - free
@@ -252,7 +286,7 @@ places:
     type: Farmers market
     area: Downtown
     address: 'Record, 104 SW A St'
-    why: 'Produce, homemade goods and local art from the growers and makers. Indoors at Record on Saturdays, 9 AM to noon, through March 20.'
+    why: 'Produce, homemade goods and local art. Indoors at Record on Saturdays, 9 AM to noon, through March 20.'
     price: Free
     url: 'https://downtownbentonville.org/events'
     story: bentonville-farmers-market-moves-indoors-to-record-downtown-starting-nov
@@ -263,7 +297,7 @@ places:
     kind: TouristAttraction
     type: Guided golf cart tours
     area: Downtown
-    why: 'Guided golf cart tours of town, including holiday lights tours this season. Our story covers its walking food tour.'
+    why: 'Golf cart tours of town, holiday lights tours this time of year and a walking food tour.'
     url: 'https://www.bigonbentonville.com/'
     story: big-on-bentonville-launches-a-99-walking-food-tour-in-downtown
   - group: Downtown and the square
@@ -272,7 +306,7 @@ places:
     type: Bookstore
     area: Downtown
     address: 116 W Central
-    why: 'An independent bookstore on Central Avenue, steps from the square. It also runs children''s book programs for schools.'
+    why: 'A bookstore on Central Avenue just off the square, with programs for kids.'
     url: 'https://www.onceuponatimebooks.com/'
     tags:
       - rainy
@@ -291,16 +325,14 @@ places:
     kind: SportsActivityLocation
     type: Outdoor ice rink
     area: Downtown
-    why: 'A 7,000-square-foot outdoor ice rink downtown, November to February. The 2026 to 2027 season opened Nov. 21.'
+    why: 'A 7,000-square-foot outdoor ice rink downtown, open November to February.'
     price: '$7 a session, skate rental included'
     url: 'https://www.bentonville.ar.gov/887/The-Rink-at-Lawrence-Plaza'
 ---
 ## Good to know
 
-- **Museum Way:** Crystal Bridges and the Amazeum are both on Museum Way. The Crystal Bridges campus Plaza, across from the Amazeum, has free parking, restrooms and a cafe.
-- **Closed days:** Crystal Bridges closes on Tuesdays and the Momentary on Mondays. Both close on Thanksgiving and Christmas.
-- **Trail conditions:** after heavy rain, check before you ride. Visit Bentonville keeps a [trail conditions page](https://www.visitbentonville.com/bike/trail-conditions/).
+- **Museum Way:** Crystal Bridges and the Amazeum are both on Museum Way. The Plaza across from the Amazeum has free parking, restrooms and a cafe.
+- **Closed days:** Crystal Bridges closes on Tuesdays and the Momentary on Mondays.
+- **After heavy rain,** look at [trail conditions](https://www.visitbentonville.com/bike/trail-conditions/) before you ride.
 
-## How we put this together
-
-Every row was checked on the date at the top against the place's own website, the City of Bentonville, or Visit Bentonville, the city's tourism office. Prices are shown only where the place prints them. Know something we should add? [Send us a tip](/submit/).
+Know a place we should add? [Send us a tip](/submit/).

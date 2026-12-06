@@ -1,24 +1,59 @@
 ---
 title: 'Bentonville restaurants: where to eat'
-summary: 'About 40 Bentonville restaurants checked against their own sites or listings: the square, 8th Street Market, date night, coffee, kids and new openings.'
+heading: Where to eat in Bentonville
+summary: 'Where to eat in Bentonville, from dinner on the square to coffee before the trails. Picks by mood, with directions.'
 order: 3
 city: Bentonville
-answer: 'Many of Bentonville''s restaurants sit around the downtown square and along SE 8th Street near 8th Street Market. For dinner downtown, start with The Preacher''s Son, Tusk and Trotter or Oven & Tap; for date night, Conifer or Sestina; for something quick, Casa Doner or CO-OP Ramen. New this year: Flyway Brewing, Yokozuna and Written by the Seasons.'
+hero_photo: bentonville-downtown
+intro: 'Dinner on the square, sushi on 8th Street, a good coffee before the trails. Our favorites, sorted by what you''re in the mood for.'
+answer: 'Many of Bentonville''s restaurants are on or near the downtown square and along SE 8th Street. For dinner downtown, try The Preacher''s Son, Tusk and Trotter or Oven & Tap. For date night, Conifer or Sestina. For something quick, Casa Doner or CO-OP Ramen. New this year: Flyway Brewing, Yokozuna and Written by the Seasons.'
 last_checked: '2026-12-06'
-intro: 'Every place here was checked against its own website or its Visit Bentonville listing on the date above. Each name links to the place itself, and "our story" links to NWA Next''s coverage. Hours change, so check before you go.'
+picks_title: If you only have one night
+picks:
+  - situation: Dinner on the square
+    name: The Preacher's Son
+    line: 'Dinner in a restored church near the square, with live jazz at Undercroft, its bar.'
+  - situation: Date night
+    name: Conifer
+    line: 'A seasonal menu from local farms, and the whole kitchen is gluten free.'
+  - situation: Quick lunch
+    name: Casa Doner
+    line: 'Build-your-own doner bowls, shawarma wraps and falafel pizza. Closed Sundays.'
 groups:
   - name: Downtown and the square
-    note: All within a short walk of the Bentonville square.
+    short: Downtown
+    intro: All a short walk from the square.
+    art: r-downtown
+    tint: clay
   - name: Date night
+    intro: For a slower dinner. Book ahead on weekends.
+    art: r-date
+    tint: moss
   - name: 8th Street and the Market District
-    note: 'Southeast of the square, around 8th Street Market and the Walmart Home Office campus.'
+    short: 8th Street
+    intro: 'Southeast of the square, in and around 8th Street Market.'
+    art: r-8th-street
+    tint: card
   - name: 'Coffee, breakfast and sweets'
+    short: Coffee and sweets
+    intro: 'Start the day here, or come back for something sweet.'
+    art: r-coffee
+    tint: ink
   - name: With kids
+    intro: Easy places to bring the kids.
+    art: r-kids
+    tint: clay
   - name: Quick and casual
+    intro: For a fast lunch or an easy dinner.
+    art: r-quick
+    tint: moss
   - name: New this year
-    note: Openings NWA Next covered in 2026.
+    intro: Opened in 2026.
+    art: r-new
+    tint: card
   - name: Coming soon
-    note: Not open yet. Each one has announced Bentonville plans on its own site or in NWA Next's coverage. We move them up when they open.
+    intro: Not open yet. We'll add them when they open.
+    art: r-soon
 see_also:
   - href: /guides/things-to-do-bentonville/
     text: Things to do in Bentonville
@@ -37,7 +72,7 @@ places:
     type: Dinner
     area: Downtown
     address: 201 NW A Street
-    why: 'Dinner in a restored historic church a short walk from the square. Undercroft, its bar for drinks, bites and live jazz, shares the address.'
+    why: 'Dinner in a restored church near the square, with live jazz at Undercroft, its bar.'
     url: 'https://www.thepreachersson.com/'
   - group: Downtown and the square
     name: Tusk and Trotter
@@ -45,7 +80,7 @@ places:
     type: American
     area: Downtown
     address: 110 SE A Street
-    why: 'Casual American plates and cocktails. A Bentonville original, open more than 10 years.'
+    why: 'Casual American plates and cocktails at a downtown favorite, open more than 10 years.'
     url: 'https://www.tuskandtrotter.com/'
   - group: Downtown and the square
     name: Oven & Tap
@@ -53,23 +88,23 @@ places:
     type: Wood-fired pizza
     area: Just off the square
     address: '215 S Main Street #3'
-    why: 'Wood-oven pizzas and salads with Southern and Italian-inspired plates, a cocktail bar and a tap wall of craft beer.'
+    why: 'Wood-oven pizza, Southern and Italian plates, cocktails and a wall of craft beer taps.'
     url: 'https://www.ovenandtap.com/'
   - group: Downtown and the square
     name: Table Mesa Bistro
     kind: Restaurant
-    type: Modern Latin
+    type: Latin bistro and bakery
     area: Downtown
     address: 108 E Central Avenue
-    why: 'A bistro and bakery serving tacos, enchiladas, burgers, salads and steaks. Opens at 8 AM most days.'
+    why: 'Tacos, enchiladas, burgers and steaks, with a bakery. Opens at 8 AM Monday to Saturday.'
     url: 'https://www.tablemesabistro.com/'
   - group: Downtown and the square
     name: The Hive
     kind: Restaurant
-    type: Refined country cooking
+    type: Arkansas cooking
     area: 21c Museum Hotel
     address: 200 NE A Street
-    why: 'The restaurant inside 21c Museum Hotel, with a menu built on Arkansas food traditions and a bar and lounge.'
+    why: 'The restaurant at 21c Museum Hotel, cooking from Arkansas food traditions, with a bar.'
     url: 'https://www.thehivebentonville.com/'
   - group: Downtown and the square
     name: Townie Burgers & Bevvies
@@ -77,7 +112,7 @@ places:
     type: Burgers
     area: On the square
     address: 219 S Main Street
-    why: 'Griddled burgers, appetizers and entrees on the downtown square. Brunch on weekends.'
+    why: 'Burgers and drinks on the square, open daily for lunch and dinner, with weekend brunch.'
     url: 'https://www.townieburgers.com/'
   - group: Downtown and the square
     name: Taco & Tamale Co.
@@ -85,7 +120,7 @@ places:
     type: Tex-Mex
     area: On the square
     address: 101 W. Central Ave.
-    why: Tex-Mex with an Arkansas twist in the old People's Bank building on the square. Brunch on weekends.
+    why: 'Tex-Mex in the old People''s Bank building on the square, with brunch on weekends.'
     url: 'https://www.tacoandtamale.com/bentonville'
   - group: Downtown and the square
     name: Wright's Barbecue
@@ -93,7 +128,7 @@ places:
     type: Barbecue
     area: Downtown
     address: 208 NE 3rd Street
-    why: 'Pit-smoked brisket, ribs and pulled pork plates at the counter, with outdoor seating. A second Bentonville location is on the Walmart campus at 1410 SE 8th Street.'
+    why: 'Brisket, ribs and pulled pork plates from the counter, with seats outside.'
     url: 'https://www.wrightsbbq.com/'
   - group: Downtown and the square
     name: Danger Dave's
@@ -101,7 +136,7 @@ places:
     type: Sandwiches and a bar garden
     area: South Main
     address: 310 S Main St
-    why: A sandwich shop with a backyard bar garden and live music on Saturdays. Our story names The Grinder and the fried-bologna O.G.
+    why: 'Get The Grinder or the fried-bologna O.G., with live music in the bar garden on Saturdays.'
     url: 'https://dangerdaves.com/'
     story: danger-daves-in-bentonville-appears-on-diners-drive-ins-and-dives
   - group: Downtown and the square
@@ -110,7 +145,7 @@ places:
     type: Sushi
     area: Downtown
     address: 229 S Main Street
-    why: 'Sushi, sashimi and nigiri alongside seasonal Japanese-inspired small plates.'
+    why: 'Sushi, sashimi and nigiri, plus seasonal Japanese small plates.'
     url: 'https://www.juntosushi.com/'
   - group: Downtown and the square
     name: Wu Zhao
@@ -118,15 +153,15 @@ places:
     type: 'Chinese, dim sum'
     area: Downtown
     address: '215 NW A St #110'
-    why: 'Dim sum, sake and other Chinese dishes. Dinner only, closed Sunday and Monday.'
+    why: Dim sum and sake at dinner. Closed Sunday and Monday.
     url: 'https://www.zhaobentonville.com/'
   - group: Date night
     name: Conifer
     kind: Restaurant
-    type: 'Gluten-free, farm to table'
+    type: 'Seasonal, gluten free'
     area: Downtown
     address: 321 SE 2nd Street
-    why: 'A dedicated gluten-free restaurant whose menu changes with the seasons and with what local farms bring in. Its chef was nominated for the James Beard Best Chef: South award in 2024, 2025 and 2026.'
+    why: The menu follows the seasons and local farms. Its chef is a three-time James Beard nominee.
     url: 'https://www.coniferbentonville.com/'
   - group: Date night
     name: Sestina
@@ -134,16 +169,16 @@ places:
     type: Steakhouse
     area: The Compton hotel
     address: 200 E Central Ave
-    why: Wood-grilled steaks and handmade pastas inside The Compton. Our story mentions its 45-day dry-aged steaks. Reservations encouraged.
+    why: 'Wood-grilled steaks, 45-day dry-aged cuts and handmade pasta inside The Compton.'
     url: 'https://www.sestinabentonville.com/'
     story: sestina-serves-tuscan-steaks-and-pasta-inside-the-compton-in-bentonville
   - group: Date night
     name: Bar Cleeta
     kind: Restaurant
-    type: 'Wine, oysters and small plates'
+    type: Wine and small plates
     area: Downtown
     address: 110 nw 2nd st suite 110
-    why: 'Rustic fine dining with a wine list, cocktails, oysters, charcuterie and shared plates. Dinner Tuesday to Saturday.'
+    why: 'Oysters, charcuterie and plates to share, with wine and cocktails. Dinner Tuesday to Saturday.'
     url: 'https://www.barcleeta.com/'
   - group: Date night
     name: Petit Bistro
@@ -151,7 +186,7 @@ places:
     type: French and Mediterranean
     area: North Walton
     address: 2702 N. Walton Blvd
-    why: 'French and Mediterranean cooking with wine and martinis in a 1934 farmhouse on eight acres, open since 2010.'
+    why: French and Mediterranean cooking in a 1934 farmhouse on eight acres.
     url: 'https://www.petitbistronwa.com/'
   - group: Date night
     name: River Grille Steakhouse
@@ -159,7 +194,7 @@ places:
     type: Steakhouse
     area: East Central
     address: 1003 McClain Rd
-    why: A fine-dining steakhouse with a long wine list. Dinner Monday to Saturday.
+    why: A fine-dining steakhouse with an award-winning wine list. Open Monday to Saturday.
     url: 'https://rivergrillesteakhouse.com/'
   - group: Date night
     name: Muselet Champagne Bar
@@ -175,7 +210,7 @@ places:
     type: Ramen
     area: 8th Street Market
     address: '801 SE 8th Street, Suite #31'
-    why: 'Ramen inside 8th Street Market, open daily.'
+    why: 'Ramen inside 8th Street Market, open every day from 11 AM to 8 PM.'
     url: 'https://coopramen.com/'
   - group: 8th Street and the Market District
     name: Songbirds Sandwiches
@@ -183,7 +218,7 @@ places:
     type: Sandwich truck
     area: 8th Street Market
     address: 801 se 8th Street
-    why: A sandwich truck built around local farms. Wednesday to Sunday.
+    why: 'A sandwich truck built around local farms, at the Market Wednesday to Sunday.'
     url: 'https://songbirdssandwiches.com/'
   - group: 8th Street and the Market District
     name: Bike Rack Brewing Co.
@@ -191,7 +226,7 @@ places:
     type: Brewery and taproom
     area: 8th Street Market
     address: 801 SE 8th Street
-    why: 'Trail-ready craft beer and pub-style bites, in a taproom built with cyclists in mind.'
+    why: Craft beer and pub-style bites in a taproom inside 8th Street Market.
     url: 'https://www.bikerackbrewing.com/'
   - group: 8th Street and the Market District
     name: Parlay on 8th
@@ -199,7 +234,7 @@ places:
     type: Sports bar
     area: 8th Street Market
     address: 801 SE 8th Street
-    why: 'A sports bar with lunch and dinner, craft cocktails and shuffleboard.'
+    why: 'A sports bar with lunch, dinner, craft cocktails and shuffleboard.'
     url: 'https://www.parlayon8th.com/'
   - group: 8th Street and the Market District
     name: The Meteor
@@ -207,7 +242,7 @@ places:
     type: Cafe and bike shop
     area: Market District
     address: 401 SE D Street
-    why: 'Coffee, food and a bike shop under one roof. The cafe opens at 7 AM daily.'
+    why: 'A cafe and a bike shop in one, open from 7 AM every day.'
     url: 'https://themeteorcafe.com/'
   - group: 8th Street and the Market District
     name: Table au Centre
@@ -215,7 +250,7 @@ places:
     type: European-style bistro
     area: Walmart Home Office campus
     address: 909 SE J Street
-    why: 'A bistro on the Walmart Home Office campus, open to the public. Brunch on Sundays.'
+    why: 'A bistro on the Walmart Home Office campus, open to everyone, with Sunday brunch.'
     url: 'https://tableaucentre.com/'
     story: table-au-centre-in-bentonville-runs-a-31-all-you-can-eat-carousel-dinner
   - group: 'Coffee, breakfast and sweets'
@@ -224,7 +259,7 @@ places:
     type: Coffee
     area: Downtown
     address: '100 NW 2nd St #106'
-    why: 'Coffee, pastries and light breakfast and lunch. Opens at 6:30 AM every day.'
+    why: 'Coffee, pastries and a light breakfast. Opens at 6:30 every morning.'
     url: 'https://onyxcoffeelab.com/pages/bentonville'
   - group: 'Coffee, breakfast and sweets'
     name: Heroes Coffee
@@ -232,7 +267,7 @@ places:
     type: Coffee
     area: SW 8th Street
     address: 124 SW 8th Street
-    why: 'Coffee roasted on site, with a window into the roastery, plus pastries.'
+    why: 'Coffee roasted on site, with a window into the roastery.'
     url: 'https://www.heroescoffeecompany.com/'
   - group: 'Coffee, breakfast and sweets'
     name: The Buttered Biscuit
@@ -240,7 +275,7 @@ places:
     type: Southern breakfast
     area: Moberly Lane
     address: 1403 Moberly Lane
-    why: 'Scratch-made Southern breakfast, brunch and lunch, with biscuits and gravy and beignets made to order on the menu. A second Bentonville location is at 1001 SW Regional Airport Blvd.'
+    why: 'Scratch-made Southern breakfast: biscuits and gravy, and beignets made to order.'
     url: 'https://thebutteredbiscuit.com/'
   - group: 'Coffee, breakfast and sweets'
     name: Louise at Thaden Field
@@ -248,7 +283,7 @@ places:
     type: Cafe
     area: Thaden Field
     address: '2205 SW I Street, Suite 100'
-    why: 'Breakfast, lunch and brunch beside the Thaden Field airstrip, where small planes take off and land.'
+    why: Breakfast and lunch next to the airstrip. Small planes take off while you eat.
     url: 'https://www.louise.cafe/'
   - group: 'Coffee, breakfast and sweets'
     name: ButterScotch Bakery and Bar
@@ -256,7 +291,7 @@ places:
     type: Patisserie and cocktail bar
     area: Downtown
     address: 104 E Central Ave
-    why: 'French and Italian-inspired pastries and cakes, with handcrafted cocktails too.'
+    why: 'French and Italian-style pastries and cakes, with cocktails too.'
     url: 'https://www.butterscotchnwa.com/'
   - group: With kids
     name: Eleven at Crystal Bridges
@@ -264,7 +299,7 @@ places:
     type: Modern American comfort food
     area: Crystal Bridges
     address: 600 Museum Way
-    why: 'Lunch inside the museum, no reservations needed. Closed Tuesdays, like the museum.'
+    why: 'Lunch inside Crystal Bridges, no reservation needed. Closed Tuesdays, like the museum.'
     url: 'https://crystalbridges.org/food-and-drink'
   - group: With kids
     name: Superfine Sweets Shoppe
@@ -280,7 +315,7 @@ places:
     type: Ice cream
     area: SW A Street
     address: 401 SW A St Suite 101
-    why: 'Scratch-made drilled ice cream with mix-ins, and kid mixes on the menu.'
+    why: 'Scratch-made ice cream with mix-ins, and kid mixes on the menu.'
     url: 'https://www.trashicecream.com/'
   - group: With kids
     name: Lot 9 Billiards
@@ -288,7 +323,7 @@ places:
     type: Pool hall with a kitchen
     area: SE Eagle Way
     address: 1601 SE Eagle Way
-    why: 'Opened in November 2026 with 38 pool tables, darts and arcade games, plus burgers, tacos and pizza. Our story says it is family friendly.'
+    why: 'Family friendly, with 38 pool tables, darts and arcade games, plus burgers, tacos and pizza.'
     url: 'https://www.lot9billiards.com/'
     story: lot-9-billiards-opens-with-38-pool-tables-on-se-eagle-way-in-bentonville
   - group: Quick and casual
@@ -306,7 +341,7 @@ places:
     type: Pizza and pasta
     area: Crystal Flats
     address: '1401 NE John DeShields Blvd, Suite 135'
-    why: '18-inch New England-style pies, slices all day, deli sandwiches and pastas. Our story points to the pistachio bologna pie.'
+    why: 18-inch pies and slices all day. Try the pistachio bologna pie.
     url: 'https://www.pizzalotties.com/'
     story: pizza-lotties-serves-east-coast-style-slices-at-crystal-flats
   - group: Quick and casual
@@ -315,7 +350,7 @@ places:
     type: Sandwiches
     area: North Walton
     address: 280 North Walton Blvd.
-    why: 'Sandwiches, cocktails and coffee with plenty of outdoor seating. Pets welcome.'
+    why: 'Sandwiches, coffee and cocktails, with lots of outdoor seating. Pets welcome.'
     url: 'https://www.meetatarchies.com/'
   - group: Quick and casual
     name: Leafy Eats
@@ -323,7 +358,7 @@ places:
     type: Salads and bowls
     area: SE Walton
     address: 1400 SE Walton Blvd Ste 26
-    why: 'Salads, grain bowls and wraps for takeout or delivery.'
+    why: 'Salads, grain bowls and wraps to take out or have delivered.'
     url: 'https://www.leafyeats1.com/'
   - group: Quick and casual
     name: Flavors Indian Cuisine
@@ -331,7 +366,7 @@ places:
     type: Indian
     area: SE Walton
     address: '211 SE Walton Blvd, Ste 100'
-    why: 'Curries, biryani, tandoori and vegetarian dishes, with a daily buffet.'
+    why: 'Curries, biryani, tandoori and vegetarian dishes, with a buffet every day.'
     url: 'https://flavorsindiancuisine.com/'
   - group: New this year
     name: Flyway Brewing
@@ -348,7 +383,7 @@ places:
     type: Sushi and ramen
     area: SE 8th Street
     address: '1701 SE 8th Street #1'
-    why: 'Tulsa''s hand-rolled sushi spot, now open daily, with ramen and a full bar.'
+    why: 'Tulsa''s hand-rolled sushi, with ramen and a full bar. Open every day.'
     url: 'https://www.yokozunasushi.com/locations/yokozuna-bentonville'
     story: yokozuna-brings-tulsas-hand-rolled-sushi-to-se-8th-street-in-bentonville
   - group: New this year
@@ -357,7 +392,7 @@ places:
     type: Seasonal American
     area: Downtown
     address: '215 NW A Street #150'
-    why: 'Seasonal dinners downtown, open since April 2026. Dinner Tuesday to Saturday, booked on Resy. Our story suggests saving room for the ice cream sundae.'
+    why: 'Seasonal dinners downtown, Tuesday to Saturday. Book on Resy and save room for the sundae.'
     url: 'https://www.writtenbytheseasons.com/'
     story: written-by-the-seasons-serves-seasonal-dinners-in-downtown-bentonville
   - group: Coming soon
@@ -366,7 +401,7 @@ places:
     type: Donuts
     area: S Walton
     address: 307 S Walton Blvd
-    why: 'Small-batch donuts. Its site says opening soon, with no date yet.'
+    why: Small-batch donuts on S Walton Blvd.
     url: 'https://bearberrydonuts.com/'
     story: bearberry-donut-co-plans-a-november-opening-on-s-walton-blvd
     coming: true
@@ -376,7 +411,7 @@ places:
     type: Catfish and hushpuppies
     area: Market District
     address: 405 SE 5th St.
-    why: The Fayetteville catfish restaurant's Bentonville location. Its site says coming soon and is hiring.
+    why: 'The Fayetteville catfish restaurant''s Bentonville location, near the Momentary.'
     url: 'https://thecatfishhole.com/the-bentonville-hole.html'
     story: the-catfish-hole-plans-a-new-bentonville-restaurant-near-the-momentary
     coming: true
@@ -386,7 +421,7 @@ places:
     type: Martini bar
     area: Downtown
     address: '401 SW A St #120'
-    why: 'A martini bar from the team behind Callisto, next door. Opening guest list on its site.'
+    why: 'A martini bar from the team behind Callisto, next door.'
     url: 'https://vesper.bar/'
     story: vesper-martini-bar-is-coming-soon-to-sw-a-street-in-downtown-bentonville
     coming: true
@@ -396,7 +431,7 @@ places:
     type: Golf simulators and taproom
     area: SW 14th Street
     address: 901 SW 14th St
-    why: 'A simulator lounge with self-serve taps above Bentonville Brewing Co., planned for 2027.'
+    why: 'Golf simulators and self-serve taps above Bentonville Brewing Co., planned for 2027.'
     url: 'https://www.birdieandbrews.com/'
     story: birdie-and-brews-plans-a-bentonville-golf-simulator-lounge-on-sw-14th
     coming: true
@@ -406,17 +441,15 @@ places:
     type: Soda pop and candy shop
     area: Downtown
     address: E Central Ave and SE B St
-    why: Bottled sodas and retro candy next to Dave Peel Park. Listed as opening soon on Rocket Fizz's store finder.
+    why: Bottled sodas and retro candy next to Dave Peel Park.
     url: 'https://rocketfizz.com/locations/'
     story: rocket-fizz-soda-and-candy-shop-coming-to-downtown-bentonville
     coming: true
 ---
 ## Good to know
 
-- **8th Street Market:** several Market District places share its address, 801 SE 8th Street, including CO-OP Ramen, Bike Rack Brewing, Parlay on 8th and the Songbirds Sandwiches truck.
-- **Closed days:** several places close on Sunday or Monday. Where a row mentions it, it comes from the place's own site.
-- **Hours change,** especially around holidays. Follow the link to the place before you go.
+- **8th Street Market:** CO-OP Ramen, Bike Rack Brewing, Parlay on 8th and the Songbirds truck all share one address, 801 SE 8th Street.
+- **Closed days:** several places close on Sunday or Monday.
+- **Hours change,** especially around holidays. Check the place's site before you go.
 
-## How we put this together
-
-We started from the openings NWA Next has covered in Bentonville and added long-running places people ask about. Every row was checked against the place's own website, and addresses come from that site or from the place's Visit Bentonville listing. We left out places we could not confirm as open. Spot something out of date, or a place we missed? [Send us a tip](/submit/).
+Something out of date, or a place we missed? [Send us a tip](/submit/).
