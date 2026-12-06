@@ -1,4 +1,4 @@
-import { absoluteUrl, getGuides, getSite } from '@/lib/content';
+import { absoluteUrl, getArticles, getGuides, getSite, isSiteListing } from '@/lib/content';
 import { cityStats, items, topicStats, upcoming } from '@/lib/data';
 import { HOLIDAY_PATH, holidayHub, holidayTitle, hubTowns, openingsFor, openingsTitle, townWeekendIndexed, weekendEvents, weekendSentence } from '@/lib/hubs';
 
@@ -11,7 +11,9 @@ export function GET() {
   const n = (k: number) => `${k} ${k === 1 ? 'story' : 'stories'}`;
   const line = (title: string, href: string, note?: string) => `- [${title}](${absoluteUrl(href)})${note ? `: ${note}` : ''}`;
   const events = upcoming(all).slice(0, 30);
-  const latest = all.slice(0, 40);
+  // Site-first event listings are listed under Upcoming events, not Latest stories (see isSiteListing).
+  const listings = new Set(getArticles().filter(isSiteListing).map((a) => a.slug));
+  const latest = all.filter((i) => !listings.has(i.slug)).slice(0, 40);
   const body = `# ${site.name}
 
 > ${site.description}

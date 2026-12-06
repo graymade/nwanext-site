@@ -38,6 +38,8 @@ export type Article = {
   updates: Update[];
   // When the Instagram post was removed and replaced by a newer story: that story's slug. Kept live, out of lists.
   replacedBy?: string;
+  // 'site' when the story was written for the site before any Instagram post (CONTENT_AHEAD_PLAN.md).
+  origin?: 'site';
   // The newest update date, or the posted date.
   modified: string;
 };
@@ -174,6 +176,7 @@ export function getArticles(): Article[] {
       text,
       updates,
       replacedBy: data.replaced_by ? String(data.replaced_by) : undefined,
+      origin: data.origin === 'site' ? 'site' : undefined,
       modified: updates[0] ? new Date(`${updates[0].date}T12:00:00-06:00`).toISOString() : new Date(data.date || Date.now()).toISOString(),
     } satisfies Article;
   });
@@ -186,6 +189,10 @@ export function getArticles(): Article[] {
   cache = visible;
   return visible;
 }
+
+// Site-first event listings (origin: site with an event date) are added in batches that share one posted time.
+// They stay on every events page, calendar and town page, but stay out of the feed and "latest" lists so a batch never pushes out news.
+export const isSiteListing = (a: Pick<Article, 'origin' | 'eventDate'>) => a.origin === 'site' && !!a.eventDate;
 
 export const getArticle = (slug: string) => getArticles().find((a) => a.slug === slug);
 

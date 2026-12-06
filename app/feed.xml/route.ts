@@ -1,16 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { absoluteUrl, getArticles, getSite, mediaInfo } from '@/lib/content';
+import { absoluteUrl, getArticles, getSite, isSiteListing, mediaInfo } from '@/lib/content';
 
 export const dynamic = 'force-static';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // RSS also powers newsletter automation: Buttondown, Kit and Beehiiv can all send new items from a feed.
+// Site-first event listings stay out (isSiteListing): a batch of them would fill the feed and any newsletter built from it.
 // Images point at the 1200px JPEG made by scripts/images.mjs (same path as the content uses).
 export function GET() {
   const site = getSite();
-  const items = getArticles().filter((a) => !a.replacedBy).slice(0, 50).map((a) => {
+  const items = getArticles().filter((a) => !a.replacedBy && !isSiteListing(a)).slice(0, 50).map((a) => {
     const img = a.showImage && a.image && mediaInfo(a.image) ? absoluteUrl(a.image) : '';
     const file = img && a.image ? path.join(process.cwd(), 'public', a.image) : '';
     const length = file && fs.existsSync(file) ? fs.statSync(file).size : 0;
