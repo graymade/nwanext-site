@@ -1,12 +1,12 @@
 ---
 title: Where to eat in Rogers
 heading: Where to eat in Rogers
-summary: 'Where to eat in Rogers, from Filipino on Walnut Street and tacos at the 1907 to dinner in Pinnacle Hills. Picks by mood, with directions.'
+summary: 'Where to eat in Rogers, from Filipino food and tacos at the 1907 downtown to dinner in Pinnacle Hills. Picks by mood, with directions.'
 order: 4
 city: Rogers
 hero_photo: rogers-downtown
-intro: 'Downtown on the bricks, Pinnacle Hills and Uptown, and Walnut and 8th Street for tacos and plates from around the world. Our favorites, sorted by what you are in the mood for.'
-answer: 'Most of Rogers'' local restaurants are downtown, around Frisco Plaza and the 1907 building, with more in Pinnacle Hills and Uptown. Downtown, try Lasang Pinoy, Yeyo''s Mezcalería or Tusk & Trotter. For date night, Heirloom at the 1907 or Cura Osteria. For coffee, Onyx Coffee Lab. For something quick, BEK Restaurant or Taqueria Real Jacona.'
+intro: 'Downtown on the bricks, Pinnacle Hills and Uptown, and tacos, Filipino and Afghan plates along W Walnut and 8th Street. Our favorites, sorted by what you are in the mood for.'
+answer: 'Many of Rogers'' local restaurants are downtown, around Frisco Plaza and the 1907 building, with more in Pinnacle Hills and Uptown. Downtown, try Lasang Pinoy, Yeyo''s Mezcalería or Tusk & Trotter. For date night, Heirloom at the 1907 or Cura Osteria. For coffee, Onyx Coffee Lab. For something quick, BEK Restaurant or Taqueria Real Jacona.'
 last_checked: '2026-12-06'
 picks_title: If you only have one night
 picks:
@@ -22,7 +22,7 @@ picks:
 groups:
   - name: Downtown Rogers
     short: Downtown
-    intro: 'On and around the brick streets, Frisco Plaza and the 1907 building.'
+    intro: 'In and near the historic downtown, from Frisco Plaza and the 1907 building out to W Walnut.'
     art: r-downtown
     tint: clay
     also:
@@ -39,6 +39,12 @@ groups:
     intro: For a slower dinner. Book ahead on weekends.
     art: r-date
     tint: moss
+    also:
+      - name: Pinky Swear
+        url: 'http://www.heirloomar.com/faq.html'
+        tag: Hi-fi record bar · The 1907
+        address: 101 E Walnut Street
+        kind: BarOrPub
   - name: Pinnacle Hills and Uptown
     short: Pinnacle Hills
     intro: 'West of I-49, around the Promenade, Uptown and Hotel Vin.'
@@ -50,6 +56,11 @@ groups:
         tag: Coffee · Pauline Whitaker Parkway
         address: 5102 W Pauline Whitaker Pkwy
         kind: CafeOrCoffeeShop
+      - name: Bariola's Pizzeria
+        url: 'https://www.bariolas.com/'
+        tag: Pizza · S 46th Street
+        address: '1728 S 46th Street, Suite 101'
+        kind: Restaurant
       - name: Confident Coffee Roasters
         url: 'https://www.confidentcoffeeroasters.com/'
         tag: Coffee · S Grand Avenue
@@ -66,19 +77,14 @@ groups:
         tag: Bakeshop · W Elm Street
         address: 121 W Elm Street
         kind: Bakery
-  - name: With kids
-    intro: Easy places to bring the kids.
-    art: r-kids
-    tint: clay
-  - name: Walnut and 8th Street
-    short: Walnut and 8th
-    intro: 'Plates from Mexico to Afghanistan along W Walnut, 8th Street and Hudson Road.'
+  - name: Quick and casual
+    intro: 'For a fast lunch, an easy dinner or a pint.'
     art: r-quick
-    tint: moss
+    tint: clay
   - name: New this year
     intro: Opened in 2026.
     art: r-new
-    tint: card
+    tint: moss
   - name: Coming soon
     intro: Not open yet. We'll add them when they open.
     art: r-soon
@@ -201,7 +207,7 @@ places:
     type: Tasting menu
     area: The 1907
     address: '101 E Walnut Street, Suite 301'
-    why: 'A reservation-only tasting menu of 8 to 10 courses that changes every month. Its chef was a James Beard finalist for Best Chef: South.'
+    why: 'A 20-seat tasting menu hidden in the 1907 building, 7 to 10 courses for $145. Reservations open on the 15th for the next month.'
     url: 'http://www.heirloomar.com/'
   - group: Date night
     name: Cura Osteria
@@ -260,6 +266,22 @@ places:
     address: '2203 S Promenade Blvd, Suite 3100'
     why: 'Burgers, salads and shakes at the Promenade. Open daily, 11 AM to 9 PM.'
     url: 'https://www.bigorangeburger.com/rogers'
+  - group: Pinnacle Hills and Uptown
+    name: Chūō Izakaya
+    kind: Restaurant
+    type: Japanese izakaya
+    area: S Grand Avenue
+    address: '3939 S Grand Avenue, D102'
+    why: 'Japanese small plates made for sharing, inspired by the chef''s years in Kobe, at a live-edge bar. Closed Sunday and Monday.'
+    url: 'https://chuonwa.com/'
+  - group: Pinnacle Hills and Uptown
+    name: Capriccio Ristorante
+    kind: Restaurant
+    type: Italian
+    area: Pauline Whitaker Parkway
+    address: 5001 W Pauline Whitaker Parkway
+    why: 'Bruschetta, marsala and plenty of pasta. Dinner Monday to Saturday from 5 PM.'
+    url: 'http://capriccionwa.com/'
   - group: 'Coffee, breakfast and sweets'
     name: 'Onyx Coffee Lab, Rogers HQ'
     kind: CafeOrCoffeeShop
@@ -293,7 +315,7 @@ places:
     address: 4600 W Rozell
     why: 'Cinnamon rolls, doughnuts, cakes and a deli, baking since 1980. Tuesday to Saturday from 6 AM.'
     url: 'https://rogers.ricksbakery.com/'
-  - group: With kids
+  - group: 'Coffee, breakfast and sweets'
     name: Trash Ice Cream
     kind: IceCreamShop
     type: Ice cream
@@ -301,7 +323,7 @@ places:
     address: 310 S 1st Street
     why: 'Pick a base, then pile on the mix-ins. Closed Tuesdays.'
     url: 'https://www.trashicecream.com/'
-  - group: With kids
+  - group: 'Coffee, breakfast and sweets'
     name: Sugar Llamas
     kind: Bakery
     type: 'Donuts, ice cream and coffee'
@@ -309,7 +331,7 @@ places:
     address: '719 W Walnut Street, Suite 105'
     why: 'Fresh donuts, ice cream and coffee, open every day from 7 AM to 8 PM.'
     url: 'https://sugarllamas.com/rogers/'
-  - group: Walnut and 8th Street
+  - group: Quick and casual
     name: BEK Restaurant and European Gourmet
     kind: Restaurant
     type: Afghan and Turkish
@@ -318,7 +340,7 @@ places:
     why: 'Halal plov, manti, kebabs and doner, with a European market next to the tables. Closed Mondays.'
     url: 'https://www.toasttab.com/local/order/bekrestaurantandeuropeangourmetnwa'
     story: bek-serves-afghan-and-turkish-food-with-a-european-market-in-rogers
-  - group: Walnut and 8th Street
+  - group: Quick and casual
     name: Taqueria Real Jacona
     kind: Restaurant
     type: Taqueria
@@ -326,7 +348,7 @@ places:
     address: 1713 S 8th Street
     why: 'Street tacos with lengua, tripas and al pastor, plus tortas.'
     url: 'https://www.taqueriarealjaconaar.com/'
-  - group: Walnut and 8th Street
+  - group: Quick and casual
     name: Smokin' Joe's Ribhouse
     kind: Restaurant
     type: Barbecue
@@ -334,7 +356,7 @@ places:
     address: 200 N 8th Street
     why: 'Ribs and barbecue, known for its fried pickles.'
     url: 'https://smokinjoesribhouse.com/'
-  - group: Walnut and 8th Street
+  - group: Quick and casual
     name: New Province Brewing Co.
     kind: Brewery
     type: Brewery and taproom
@@ -342,7 +364,7 @@ places:
     address: 1310 W Hudson Road
     why: 'A taproom with bingo on Mondays, trivia on Tuesdays and open mic comedy on Wednesdays.'
     url: 'https://www.newprovincebrewing.com/'
-  - group: Walnut and 8th Street
+  - group: Quick and casual
     name: Rendezvous Junction Brewing Co.
     kind: Brewery
     type: Brewery and taproom
@@ -350,6 +372,15 @@ places:
     address: '2225 S Bellview Road, Suite 101'
     why: 'Craft beer, pizza and a patio, open every day.'
     url: 'https://www.rendezvousjunction.com/'
+  - group: New this year
+    name: Bienvenue
+    kind: Restaurant
+    type: European fine dining
+    area: Pinnacle Hills
+    address: '3300 S Market Street, Suite 100'
+    why: 'European-inspired fine dining, in its new Pinnacle Hills home since August. Dinner Tuesday to Saturday, 4 to 9 PM.'
+    url: 'https://bienvenuerestaurant.com/'
+    story: bienvenue-is-serving-dinner-in-its-new-rogers-home-in-pinnacle-hills
   - group: New this year
     name: Bacchus Kitchen & Bar
     kind: Restaurant

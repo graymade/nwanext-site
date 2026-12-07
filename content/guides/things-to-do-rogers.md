@@ -6,7 +6,7 @@ order: 4.1
 city: Rogers
 hero_photo: rogers-frisco-festival
 intro: 'A free history museum, a lake with treehouses and trails, a lit bike park downtown and brick streets lined with shops.'
-answer: 'Start downtown at the Rogers Historical Museum, which is free, and the Daisy Airgun Museum. Ride the Railyard Bike Park or the Razorback Greenway, which starts at mile zero in Railyard Park. With kids, add the playgrounds and treehouses at Lake Atalanta Park and the Rogers Public Library. From May to October, the Walmart AMP hosts concerts in Pinnacle Hills.'
+answer: 'Start downtown at the Rogers Historical Museum, which is free, and the Daisy Airgun Museum. Ride the Railyard Bike Park or the Razorback Greenway, which runs through town. With kids, add the playgrounds and treehouses at Lake Atalanta Park and the Rogers Public Library. From May to October, the Walmart AMP hosts concerts in Pinnacle Hills.'
 last_checked: '2026-12-06'
 picks_title: If you only have a day
 picks:
@@ -33,14 +33,9 @@ groups:
         kind: TouristAttraction
       - name: A3 Gallery
         url: 'https://www.artsk12.org/page/the-a3-gallery'
-        tag: Student art gallery · S 1st Street
+        tag: Arkansas Arts Academy gallery · S 1st Street
         address: 228 S 1st Street
         kind: ArtGallery
-      - name: Paint Your Power
-        url: 'https://www.paintyourpowernwa.com/'
-        tag: Art studio and parties · N 2nd Street
-        address: 317 N 2nd Street
-        kind: TouristAttraction
   - name: Trails and biking
     short: Trails
     intro: 'Ride, run or walk. After heavy rain, check conditions first.'
@@ -52,7 +47,7 @@ groups:
         tag: Bike shop and rentals · Downtown
         kind: BikeStore
   - name: Parks and kids
-    intro: 'A lake to walk around, and a few ideas for a cold day.'
+    intro: 'A splash pad, the library and a few ideas for a cold day.'
     art: t-parks
     tint: card
   - name: Downtown Rogers
@@ -188,7 +183,7 @@ places:
     kind: Park
     type: Bike park
     area: Railyard Park
-    why: 'Jump lines from a kids zone up to slopestyle, wall rides and a real rail car on tracks. Lit, and open 6 AM to 9 PM.'
+    why: 'Jump lines from a kids zone up to slopestyle, wall rides and a real rail car on tracks, with lights for evening rides.'
     price: Free
     url: 'https://www.rogersar.gov/1473/Railyard-Bike-Park'
     tags:
@@ -197,8 +192,8 @@ places:
     name: Razorback Greenway
     kind: Park
     type: Paved trail
-    area: Starts in Railyard Park
-    why: 'The paved trail across Northwest Arkansas has its mile zero in Railyard Park. Walk, run or ride.'
+    area: Runs through town
+    why: 'The 40-mile paved trail runs through Rogers on its way between Bella Vista and Fayetteville. Walk, run or ride.'
     url: 'https://razorbackgreenway.org/'
     tags:
       - free
@@ -210,12 +205,12 @@ places:
     address: 112 W Walnut Street
     why: 'Bike repair and a barbershop under one roof, downtown.'
     url: 'https://www.staytruebikebarber.com/'
-  - group: Parks and kids
+  - group: Trails and biking
     name: Lake Atalanta Park
     kind: Park
     type: Lake and trails
     area: East of downtown
-    why: 'A 2-mile paved boardwalk loop, six fishing piers, two playgrounds, two treehouses on stilts and more than 10 miles of nature trails. Open 6 AM to 9 PM.'
+    why: 'A 2-mile paved boardwalk loop, more than 10 miles of nature trails, six fishing piers, two playgrounds and two treehouses on stilts.'
     price: Free
     url: 'https://www.destinationrogers.com/get-inspired/articles/25-things-do-rogers-23-lake-atalanta/'
     tags:
@@ -332,7 +327,17 @@ places:
     area: Rogers
     why: 'The city''s water park, with slides, a lazy river and a splash pad. Closed for the 2026 season.'
     url: 'https://www.rogersar.gov/1334/About-the-Rogers-Aquatics-Center'
-  - group: Seasonal
+  - group: Parks and kids
+    name: Paint Your Power
+    kind: TouristAttraction
+    type: Art studio and parties
+    area: N 2nd Street
+    address: 317 N 2nd Street
+    why: 'Neon glow painting and paint parties, including birthdays.'
+    url: 'https://www.paintyourpowernwa.com/'
+    tags:
+      - rainy
+  - group: Parks and kids
     name: Rogers Splash Park
     kind: Park
     type: Splash pad
@@ -341,6 +346,8 @@ places:
     why: 'A free splash pad mostly for ages 1 to 8, with the skate park just to the south.'
     price: Free
     url: 'https://www.destinationrogers.com/get-inspired/articles/25-things-do-rogers-8-splash-park/'
+    tags:
+      - free
   - group: Seasonal
     name: Bubbles & Bubbly at Hotel Vin
     kind: TouristAttraction
@@ -362,7 +369,7 @@ places:
 ---
 ## Good to know
 
-- **Railyard Park:** the bike park and mile zero of the Razorback Greenway are both in Railyard Park downtown.
+- **Railyard Bike Park:** Phat Tire Bike Shop, a few blocks away downtown, rents bikes.
 - **Closed days:** the Rogers Historical Museum is closed Sunday and Monday, the Daisy Airgun Museum on Sunday.
 - **After heavy rain** or bad weather, the bike park can close. Check before you ride.
 
