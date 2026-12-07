@@ -1,16 +1,30 @@
 ---
-title: 'Winter Lights and Market at Crystal Bridges in Bentonville through Jan. 2'
+title: Winter Lights and Market at Crystal Bridges in Bentonville through Jan. 2
 date: '2026-12-07T15:28:54.000Z'
 city: Bentonville
 category: Events
 event_date: '2026-11-19'
 event_end: '2027-01-02'
-summary: 'Light and sound installations fill the Ozark Discovery Canopy Thursday to Saturday, 5 to 9 PM, through Jan. 2. Free, no tickets needed.'
+summary: >-
+  Light and sound installations fill the Ozark Discovery Canopy Thursday to
+  Saturday, 5 to 9 PM, through Jan. 2. Free, no tickets needed.
 sources:
-  - name: 'Crystal Bridges'
+  - name: Crystal Bridges
     url: 'https://crystalbridges.org/events/winter-lights-and-market'
 origin: site
 featured: false
+instagram: 'https://www.instagram.com/p/DgqHp_IjTqY/'
+synced_from: 'instagram:DgqHp_IjTqY'
+image: >-
+  /media/posts/winter-lights-and-market-at-crystal-bridges-in-bentonville-through-jan-2.jpg
+graphic: >-
+  /media/posts/winter-lights-and-market-at-crystal-bridges-in-bentonville-through-jan-2.jpg
+image_alt: >-
+  NWA Next Instagram post: Winter Lights and Market at Crystal Bridges in
+  Bentonville through Jan. 2
+show_image: true
+credits:
+  - 'Photo: bentonvillearkansas'
 ---
 Winter Lights comes to the Ozark Discovery Canopy, a new outdoor playscape on the Crystal Bridges campus, with light and sound installations after dark (peak viewing is 7 PM). It is open Thursday through Saturday through Jan. 2, closed on Christmas. The Winter Market of local makers and vendors in the Campus Plaza runs through Dec. 19. The trail has steep, narrow sections and flashing light effects.
 
