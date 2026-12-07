@@ -76,12 +76,13 @@ html.js .rv:not(.in) .split .wd{animation-play-state:paused}
 
 /* ---------- header and menu */
 .top{display:flex;align-items:center;gap:1.5rem;padding:1.1rem var(--pad)}
+.top .plans span{white-space:nowrap}
 .top.over{position:absolute;inset-inline:0;z-index:5;color:#fff;--focus:#fff}
 .logo svg{display:block;block-size:1.9rem;inline-size:auto}.logo .ls{display:none}
 .logo :is(.w2,.w3){transform-box:fill-box;transition:translate .42s var(--ease-out)}
 .logo .w3{translate:0 118%;transition-delay:.03s}
-.nav{display:flex;gap:1.6rem;margin-inline-start:auto;font-weight:600}
-.nav a{position:relative;padding-block:.3rem}
+.nav{display:flex;gap:clamp(.8rem,2.6vw - 1.1rem,1.6rem);margin-inline-start:auto;font-weight:600}
+.nav a{position:relative;padding-block:.3rem;white-space:nowrap}
 .nav a[aria-current="page"]::after{content:"";position:absolute;inset-inline:0;inset-block-end:-.1rem;block-size:2px;background:var(--clay);border-radius:2px}
 .top.over .nav a[aria-current="page"]::after{background:#fff}
 .plans{display:inline-flex;align-items:center;gap:.45rem;font-weight:600}
@@ -811,6 +812,32 @@ html.js .rv.in{opacity:1;translate:0 0}
  .palso a:hover b{color:var(--clay-tx);text-decoration-line:underline;text-decoration-thickness:1.5px;text-underline-offset:.25em}
  .dlg .x:hover .ic{stroke:var(--card)}
 }
+
+/* ---------- guide topics (home and /guides/): one card per kind of guide, a link per town */
+.gtopics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:1rem}
+.gtopic{--tint:var(--card);position:relative;display:grid;grid-template-rows:auto 1fr;gap:1rem;padding:1.5rem 1.5rem 1.6rem;border-radius:26px;background:var(--tint)}
+.gtopic.clay{--tint:color-mix(in srgb,var(--clay) 11%,var(--paper))}
+.gtopic.moss{--tint:color-mix(in srgb,var(--moss) 11%,var(--paper))}
+.gtopic img{inline-size:clamp(6rem,9vw,8.5rem);block-size:auto;transition:rotate .45s var(--spring),scale .45s var(--spring)}
+.gtopic h3{font-size:clamp(1.5rem,2.2vw,1.9rem);letter-spacing:-.02em;line-height:1;font-weight:780}
+.gtopic h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.gtopic h3 a:focus-visible{outline:none}.gtopic:has(h3 a:focus-visible){outline:2px solid var(--focus,var(--ink));outline-offset:3px}
+.gtopic p{margin-block-start:.5rem;color:#585247;max-inline-size:32ch}
+.gtl{position:relative;z-index:1;list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;font-weight:650}
+.gtl a{display:inline-flex;align-items:center;min-block-size:2.75rem;text-decoration-line:underline;text-decoration-thickness:1.5px;text-underline-offset:.3em;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);transition:text-decoration-color .2s var(--ease-out),color .2s var(--ease-out)}
+.gtl a:active{color:var(--clay-tx)}
+.gtopic:active{scale:.99}
+@media (hover:hover) and (pointer:fine){
+ .gtopic:has(h3 a:hover) img{rotate:-4deg;scale:1.04}
+ .gtl a:hover{color:var(--clay-tx);text-decoration-color:currentColor}
+}
+@media (max-width:640px){
+ .gtopic{grid-template-columns:4.75rem minmax(0,1fr);grid-template-rows:none;align-items:start;gap:1rem;padding:1.15rem 1.25rem 1.1rem 1rem;border-radius:22px}
+ .gtopic img{inline-size:4.75rem}
+ .gtopic h3{font-size:1.4rem}.gtopic p{margin-block-start:.35rem;font-size:.95rem}
+ .gtl{margin-block-start:.35rem}
+}
+@media (prefers-reduced-motion:reduce){.gtopic:has(h3 a:hover) img{rotate:none;scale:1}.gtopic:active{scale:none}}
 
 /* ---------- tablet */
 @media (max-width:1000px){

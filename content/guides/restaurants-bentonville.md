@@ -1,7 +1,7 @@
 ---
-title: 'Bentonville restaurants: where to eat'
+title: Where to eat in Bentonville
 heading: Where to eat in Bentonville
-summary: 'Where to eat in Bentonville, from dinner on the square to coffee before the trails. Picks by mood, with directions.'
+summary: 'Bentonville restaurants by mood, from dinner on the square to coffee before the trails, with directions.'
 order: 3
 city: Bentonville
 hero_photo: bentonville-downtown

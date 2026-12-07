@@ -88,7 +88,7 @@ export function holidays() {
   const earlier = h.showingLast ? 'Last season in' : 'Earlier in';
   const note = '<p class="small">Some of these run for weeks or repeat; open the story for every date.</p>';
   const townSecs = (list: V[], upcomingList: boolean) => byTown(list).map((g, i) => `<section class="sec wrap rv tight">${upcomingList ? `${secHead(g.name)}<div class="agenda solo">${agendaRows(g.list)}</div>` : `${secHead(`${earlier} ${g.name}`)}${i === 0 ? note : ''}<div class="spots">${g.list.map((v) => spotCard(v, '30vw', '', '')).join('')}</div>`}</section>`).join('');
-  return shell({ body: `${pghead(`Christmas in NWA ${y}`, `${esc(lede.trim())}<br>${updated()}`)}
+  return shell({ cur: '/guides/', body: `${pghead(`Christmas in NWA ${y}`, `${esc(lede.trim())}<br>${updated()}`)}
 ${n ? townSecs(up, true) : ''}
 ${other.length ? `<section class="sec wrap rv">${secHead(h.showingLast ? 'Last season’s shops and pop-ups' : 'Holiday shops and pop-ups')}<div class="spots">${other.map((v) => spotCard(v, '30vw', '', h.showingLast ? '' : 'New spot')).join('')}</div></section>` : ''}
 ${past.length ? townSecs(past, false) : ''}

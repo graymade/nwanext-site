@@ -22,6 +22,7 @@ export function home() {
   const spots = openings().slice(0, 3);
   const nw = news().slice(0, 6);
   return shell({ cur: '/', over: slides.length > 0, body: `${slides.length ? hero(slides) : pghead('What’s next in Northwest Arkansas.', esc(TAG.join(' ')))}${onBlock()}${weekendsBlock()}
+${guideTopics()}
 ${spots.length ? `<section class="sec wrap rv">${secHead('New spots', ['/openings/', 'All new spots'])}<div class="spots">${spots.map((v, i) => spotCard(v, i ? '30vw' : '40vw')).join('')}</div></section>` : ''}
 ${nw.length ? `<section class="sec wrap rv">${secHead('Around NWA', ['/news/', 'All news'])}${around(nw)}</section>` : ''}
 ${townsBlock(all())}` });
@@ -203,7 +204,7 @@ const guideCards = (list: { href: string; t: string; s: string }[]) => `<div cla
 const directory = () => { const { groups } = getResources(); return `<section class="sec wrap rv dir" id="directory">${secHead('Local directory')}<nav class="anchors" aria-label="Directory sections">${groups.map((g) => `<a href="#${slugify(g.title)}">${esc(g.title)}</a>`).join('')}</nav>
 ${groups.map((g) => `<section class="dgroup" id="${slugify(g.title)}"><div><h3>${esc(g.title)}</h3><p>${esc(g.blurb)}</p></div><ul class="dlinks">${g.links.map((l) => `<li><a href="${esc(l.url)}" ${ext}><b>${esc(l.name)}</b>${l.note || l.city ? `<span>${esc(l.note || l.city || '')}</span>` : ''}</a></li>`).join('')}</ul></section>`).join('')}
 <p class="nothing">Missing something useful? ${B('Suggest a link', { cls: 'line sm', attrs: 'data-open="tip"' })}</p></section>`; };
-export const guides = () => shell({ body: `${pghead('Guides and resources', esc(getResources().intro))}<section class="wrap rv">${guideCards(guideList())}</section>${directory()}` });
+export const guides = () => shell({ cur: '/guides/', body: `${pghead('Guides and resources', esc(getResources().intro))}${guideTopics('h2', false)}<section class="sec wrap rv">${secHead('More guides')}${guideCards(guideList().filter((g) => !TOPIC_HREFS().has(g.href)))}</section>${directory()}` });
 // A guide with listing rows: the answer first, then the rows by town (north to south), then the guide's own text.
 const longDay = (key: string) => new Date(`${key}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
 function guideRows(g: ReturnType<typeof getGuides>[number]) {
@@ -221,6 +222,26 @@ const TINTS = ['clay', 'moss', 'card', 'ink'];
 const stop = (x: string) => (/[.!?]$/.test(x) ? x : `${x}.`);
 // Decorative cut-paper art from media/guides. No file in the manifest, no image (never a broken one).
 const art = (name: string | undefined, sizes: string) => (name && MEDIA[`/media/guides/${name}.png`] ? img(`/media/guides/${name}.png`, sizes, 480) : '');
+// Guide topics (home and /guides/): one card per kind of guide, with a link per town, so it grows as towns get guides.
+const placeGuides = (kind: 'restaurants' | 'things-to-do') => { const order = CITIES().map((c) => c.name);
+  return getGuides().filter((g) => g.slug.startsWith(`${kind}-`) && g.city).sort((a, b) => order.indexOf(a.city!) - order.indexOf(b.city!)); };
+type GTopic = { href: string; t: string; s: string; art: string; tint: string; links: { href: string; t: string }[] };
+const guideTopicList = (): GTopic[] => {
+  const town = (kind: 'restaurants' | 'things-to-do') => placeGuides(kind).map((g) => ({ href: `/guides/${g.slug}/`, t: g.city! }));
+  const eat = town('restaurants'), todo = town('things-to-do'), h = holidayHub(), md = today.slice(5);
+  const nye = getGuides().find((g) => g.slug === 'new-years-eve-nwa') && md >= '12-01' ? [{ href: '/guides/new-years-eve-nwa/', t: 'New Year’s Eve' }] : [];
+  const T: GTopic[] = [];
+  if (eat.length) T.push({ href: eat.length === 1 ? eat[0].href : '/guides/#where-to-eat', t: 'Where to eat', s: 'Our favorite restaurants by town, sorted by mood, with directions.', art: 'r-downtown', tint: 'clay', links: eat });
+  if (todo.length) T.push({ href: todo.length === 1 ? todo[0].href : '/guides/#things-to-do', t: 'Things to do', s: 'Museums, trails, parks and downtowns, town by town.', art: 't-trails', tint: 'moss', links: todo });
+  T.push({ href: '/this-weekend/', t: 'This weekend', s: 'What’s on across Northwest Arkansas, Friday to Sunday.', art: 't-free', tint: 'card', links: [] });
+  if (h.indexed) T.push({ href: HOLIDAY_PATH, t: `Christmas in NWA`, s: 'Lights, parades, markets and Santa visits, grouped by town.', art: 't-seasonal', tint: 'clay', links: nye });
+  else if (nye.length) T.push({ href: nye[0].href, t: 'New Year’s Eve', s: 'Countdowns, parties and New Year’s Day hikes.', art: 't-seasonal', tint: 'clay', links: [] });
+  return T;
+};
+const TOPIC_HREFS = () => new Set(['/this-weekend/', HOLIDAY_PATH, '/guides/new-years-eve-nwa/', ...guideTopicList().flatMap((t) => [t.href, ...t.links.map((l) => l.href)])]);
+export const guideTopics = (tag = 'h2', home = true) => { const T = guideTopicList();
+  const id = (t: string) => slugify(t);
+  return `<section class="sec wrap rv gtopics-sec">${home ? secHead('Guides', ['/guides/', 'All guides'], tag) : ''}<div class="gtopics">${T.map((t) => `<article class="gtopic ${t.tint}" id="${id(t.t)}">${art(t.art, '8rem')}<div><h3><a href="${t.href}">${esc(t.t)}</a></h3><p>${esc(t.s)}</p>${t.links.length ? `<ul class="gtl">${t.links.map((l) => `<li><a href="${l.href}">${esc(l.t)}</a></li>`).join('')}</ul>` : ''}</div></article>`).join('')}</div></section>`; };
 const dot = '<span aria-hidden="true"> · </span>';
 function placeLi(g: G, p: GP, first = false) {
   const maps = placeDirectionsUrl(p.name, p.address, p.town || g.city || '');
@@ -267,18 +288,18 @@ function placeGuide(g: G) {
   const lead = g.answer ? `<section class="pglead"><p class="ans">${esc(g.answer)}</p></section>` : '';
   const main = `${lead}${picksHtml}${jump}${bands}${lists}${soonHtml}${info}`;
   const credit = ph ? `<p class="wrap pcred">Top photo: ${esc(ph.caption)}. ${esc(ph.author)}, <a href="${esc(ph.license_url || ph.source)}" ${ext}>${esc(ph.license)}</a>. <a href="${esc(ph.source)}" ${ext}>Original</a></p>` : '';
-  return shell({ body: `${hero}${railPage({ main, sections, links: links.map((l) => ({ href: l.href, text: l.text })) })}${credit}` });
+  return shell({ cur: '/guides/', body: `${hero}${railPage({ main, sections, links: links.map((l) => ({ href: l.href, text: l.text })) })}${credit}` });
 }
 const guideLinks = (g: G) => { const list = g.seeAlso.filter((l) => !l.season || inSeason(l.season)); return list.length ? `<h2 id="more">More for your plans</h2><ul>${list.map((l) => `<li><a href="${esc(l.href)}">${esc(l.text)}</a>${l.note ? `: ${esc(l.note)}` : ''}</li>`).join('')}</ul>` : ''; };
 export function guide(slug: string) {
   const g = getGuides().find((x) => x.slug === slug)!;
   if (g.places.length) return placeGuide(g);
   const top = `${g.answer ? `<p>${esc(g.answer)}</p>` : ''}${g.lastChecked ? `<p><strong>Last checked:</strong> <time datetime="${g.lastChecked}">${esc(longDay(g.lastChecked).replace(/^\w+, /, ''))}</time></p>` : ''}${g.intro ? `<p>${md1(g.intro)}</p>` : ''}`;
-  return shell({ body: `${pghead(g.title, esc(g.summary))}<section class="wrap rv reading"><div class="prose">${top}${guideRows(g)}${guideLinks(g)}${g.html}</div><aside class="rail"><h2>More guides</h2>${guideCards(guideList().filter((x) => x.href !== `/guides/${slug}/`).slice(0, 3))}</aside></section>` });
+  return shell({ cur: '/guides/', body: `${pghead(g.title, esc(g.summary))}<section class="wrap rv reading"><div class="prose">${top}${guideRows(g)}${guideLinks(g)}${g.html}</div><aside class="rail"><h2>More guides</h2>${guideCards(guideList().filter((x) => x.href !== `/guides/${slug}/`).slice(0, 3))}</aside></section>` });
 }
 export function freeGuide() {
   const up = upcoming().filter((v) => v.free), past = pastEvents().filter((v) => v.free).slice(0, 9);
-  return shell({ body: `${pghead('Free things to do', 'Free events and outings across Benton and Washington counties. No ticket, no cover.')}
+  return shell({ cur: '/guides/', body: `${pghead('Free things to do', 'Free events and outings across Benton and Washington counties. No ticket, no cover.')}
 <section class="sec wrap rv tight">${secHead('Coming up')}${up.length ? `<div class="agenda solo">${agendaRows(up)}</div>` : `<p class="nothing">Nothing free on the calendar right now. We add events as soon as we confirm them.</p>`}</section>
 ${past.length ? `<section class="sec wrap rv">${secHead('Free things we’ve covered')}<div class="spots">${past.map((v) => spotCard(v, '30vw', '', 'Free')).join('')}</div></section>` : ''}` });
 }

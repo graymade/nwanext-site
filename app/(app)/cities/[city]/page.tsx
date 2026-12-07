@@ -1,5 +1,5 @@
 import Html from '@/components/Html';
-import { getCities, photo } from '@/lib/content';
+import { getCities, getGuides, photo } from '@/lib/content';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbLd, pageMeta } from '@/lib/seo';
 import { items } from '@/lib/data';
@@ -22,7 +22,9 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   if (!c) return {};
   if (!inArea(c)) return { ...pageMeta({ title: c.name, description: 'NWA Next covers Benton and Washington counties.', path: '/cities/', noindex: true }) };
   const ph = getPhotos().find((p) => p.city === c.name);
-  return pageMeta({ title: `Things to do and what’s new in ${c.name}, AR`, description: `Events, new restaurants and shops, and what’s changing in ${c.name}, Arkansas. ${c.intro}`, path: `/cities/${c.slug}/`, image: ph ? photo(ph.slug)?.src : undefined, noindex: !hasStories(c.name) });
+  // A town with its own things-to-do guide leaves that search to the guide; the town page keeps what's new.
+  const hasThingsGuide = getGuides().some((g) => g.slug === `things-to-do-${c.slug}`);
+  return pageMeta({ title: hasThingsGuide ? `What’s new in ${c.name}, AR` : `Things to do and what’s new in ${c.name}, AR`, description: `Events, new restaurants and shops, and what’s changing in ${c.name}, Arkansas. ${c.intro}`, path: `/cities/${c.slug}/`, image: ph ? photo(ph.slug)?.src : undefined, noindex: !hasStories(c.name) });
 }
 
 export default async function Page({ params }: { params: Promise<{ city: string }> }) {

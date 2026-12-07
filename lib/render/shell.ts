@@ -9,8 +9,8 @@ export const TAG = ['New eats, events & openings across Northwest Arkansas.', 'I
 // How NWA Next sources its stories, in Sam's words (2026-11-21). Used on About, Credits, Privacy and the tip form.
 export const SOURCING = 'We pull information and photos from published sources and from the businesses and organizations we write about, and we always credit where they came from.';
 
-const NAV: [string, string][] = [['/events/', 'What’s on'], ['/openings/', 'New spots'], ['/news/', 'News'], ['/cities/', 'Towns']];
-const MORE: [string, string][] = [['/calendar/', 'Calendar'], ['/guides/', 'Guides'], ['/places/', 'Places'], ['/connect/', 'Get connected'], ['/about/', 'About']];
+const NAV: [string, string][] = [['/events/', 'What’s on'], ['/guides/', 'Guides'], ['/openings/', 'New spots'], ['/news/', 'News'], ['/cities/', 'Towns']];
+const MORE: [string, string][] = [['/calendar/', 'Calendar'], ['/places/', 'Places'], ['/connect/', 'Get connected'], ['/about/', 'About']];
 
 export const header = (cur: string, over = false) => `<a class="skip" href="#main">Skip to content</a>
 <header class="top ${over ? 'over' : ''}"><a class="logo" href="/" aria-label="nwa next, home">${over ? mark('horizontal', PAPER, PAPER, 'lt', CLAY_HI) + mark('horizontal-small', PAPER, PAPER, 'ls', CLAY_HI) : mark('horizontal', INK, CLAY, 'lt', true) + mark('horizontal-small', INK, CLAY, 'ls', true)}</a>
