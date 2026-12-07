@@ -14,3 +14,5 @@ reference/
 .env*
 .wrangler/
 .ig-state.json
+
+__pycache__/
