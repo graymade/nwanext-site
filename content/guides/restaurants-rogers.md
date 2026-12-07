@@ -48,7 +48,7 @@ groups:
   - name: Pinnacle Hills and Uptown
     short: Pinnacle Hills
     intro: 'West of I-49, around the Promenade, Uptown and Hotel Vin.'
-    art: r-8th-street
+    art: r-uptown
     tint: card
     also:
       - name: Heroes Coffee

@@ -83,7 +83,7 @@ groups:
   - name: Pinnacle Hills and Uptown
     short: Pinnacle Hills
     intro: 'Concerts, shopping and local makers west of I-49.'
-    art: t-free
+    art: t-concerts
     tint: clay
     also:
       - name: The Dotted Pig
