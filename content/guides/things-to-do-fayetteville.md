@@ -212,7 +212,6 @@ places:
     name: Centennial Park at Millsap Mountain
     kind: Park
     type: Bike park and trails
-    area: Southwest Fayetteville
     address: 500 S Centennial Park Lane
     why: 'A cycling park with cyclo-cross, mountain bike and running courses that build skills. It hosted the 2022 Cyclo-Cross World Championships.'
     url: 'https://www.fayetteville-ar.gov/3671/Centennial-Park-at-Millsap-Mountain'
@@ -241,13 +240,12 @@ places:
     name: Lake Fayetteville
     kind: Park
     type: Lake and trails
-    area: North Fayetteville
     why: 'A 5.5-mile nature trail and a 4.3-mile paved trail circle the lake, with boat and bike rentals.'
     url: 'https://www.fayetteville-ar.gov/3130/Lake-Fayetteville'
   - group: Trails and biking
     name: Mount Sequoyah
     kind: Park
-    type: Hilltop retreat and trails
+    type: Historic campus and trails
     area: Mount Sequoyah
     address: 150 N Skyline Dr
     why: 'A 100-year-old campus with woods trails, a pool, tennis and more than 30 historic buildings.'
@@ -269,8 +267,6 @@ places:
     address: 4703 N Crossover Rd
     why: 'Themed gardens by Lake Fayetteville and the state''s only butterfly house, which reopens in May. Closed Thursdays.'
     url: 'https://bgozarks.org/'
-    tags:
-      - rainy
   - group: Parks and kids
     name: Wilson Park
     kind: Park
@@ -294,7 +290,7 @@ places:
     name: Walker Park
     kind: Park
     type: City park
-    area: South Fayetteville
+    area: West 15th Street
     address: 10 W 15th St
     why: 'A splash pad, skate park, disc golf and two playgrounds, with the Razorback Greenway along the west side.'
     url: 'https://www.fayetteville-ar.gov/3554/Walker-Park'
@@ -347,7 +343,7 @@ places:
     type: Bowling alley
     area: North College
     address: 2300 N College Ave
-    why: 'Bowling with a cafe, open until 1 AM on Fridays and Saturdays.'
+    why: A bowling alley with a cafe on site.
     url: 'https://www.ozarkbowlinglanes.com/'
     tags:
       - rainy
@@ -448,7 +444,7 @@ places:
 ---
 ## Good to know
 
-- **The Ramble** runs from Dickson Street toward the square, beside the library.
+- **The Ramble** runs along West Avenue from Dickson Street down to Prairie Street, just west of the library.
 - **Closed days:** the Botanical Garden closes on Thursdays, and the Air & Military Museum on Sundays and Mondays.
 - **After heavy rain,** look at [trail conditions](https://oorc.org/trail-conditions/) before you ride.
 

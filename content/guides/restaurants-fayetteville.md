@@ -375,14 +375,6 @@ places:
     why: 'Craft pizza, baguette sandwiches, charcuterie, espresso and cocktails in the TheatreSquared building.'
     url: 'https://www.commonsbarcafe.com/'
   - group: Dickson Street and near campus
-    name: Oh!K-Dog & Egg Toast
-    kind: Restaurant
-    type: Korean street food
-    area: Dickson Street
-    address: 603 W Dickson St
-    why: 'Korean rice hot dogs fried golden on a stick, with fillings like mozzarella.'
-    url: 'https://www.ohkdog.com/'
-  - group: Dickson Street and near campus
     name: The Leroy Sporting Lounge
     kind: BarOrPub
     type: Sports lounge
