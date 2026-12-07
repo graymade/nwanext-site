@@ -57,7 +57,9 @@ export type GuideRow = { town: string; name: string; venue: string; address?: st
 // A place guide's row: one place in one bucket (group). `kind` is its schema.org type; `coming` places are not open yet and stay out of the search data.
 export type GuidePlace = { group: string; name: string; kind?: string; type?: string; area?: string; address?: string; town?: string; why?: string; price?: string; hours?: string; url: string; story?: string; coming?: boolean; tags: string[] };
 // A bucket: `short` names it in the jump links, `art` is an illustration in media/guides (no extension), `tint` its band colour (clay, moss, card, ink).
-export type GuideGroup = { name: string; short?: string; intro?: string; art?: string; tint?: string };
+export type GuideGroup = { name: string; short?: string; intro?: string; art?: string; tint?: string; also: GuideAlso[] };
+// A secondary place in a bucket ("Also check out"): name linked to its own site, a short tag ("Thai · SE Walton"). Open places only; `kind` is its schema.org type.
+export type GuideAlso = { name: string; url: string; tag?: string; address?: string; kind?: string };
 // A pick by situation ("Date night"), pointing at a place row by name.
 export type GuidePick = { situation: string; name: string; line: string };
 // A short list built from the rows that carry a tag (Free, Rainy day), linking to each row on the page.
@@ -238,7 +240,7 @@ export function getGuides(): Guide[] {
         heading: data.heading ? String(data.heading).trim() : undefined,
         heroPhoto: data.hero_photo ? String(data.hero_photo) : undefined,
         picksTitle: data.picks_title ? String(data.picks_title) : undefined,
-        groups: (Array.isArray(data.groups) ? data.groups : []).filter((x: any) => x && x.name).map((x: any) => ({ name: String(x.name), short: x.short ? String(x.short) : undefined, intro: x.intro || x.note ? String(x.intro || x.note) : undefined, art: x.art ? String(x.art) : undefined, tint: x.tint ? String(x.tint) : undefined })),
+        groups: (Array.isArray(data.groups) ? data.groups : []).filter((x: any) => x && x.name).map((x: any) => ({ name: String(x.name), short: x.short ? String(x.short) : undefined, intro: x.intro || x.note ? String(x.intro || x.note) : undefined, art: x.art ? String(x.art) : undefined, tint: x.tint ? String(x.tint) : undefined, also: (Array.isArray(x.also) ? x.also : []).filter((a: any) => a && a.name && a.url).map((a: any) => ({ name: String(a.name), url: String(a.url), tag: a.tag ? String(a.tag) : undefined, address: a.address ? String(a.address) : undefined, kind: a.kind ? String(a.kind) : undefined })) })),
         places: (Array.isArray(data.places) ? data.places : [])
           .filter((r: any) => r && r.name && r.group && r.url)
           .map((r: any) => ({ ...r, coming: !!r.coming, tags: Array.isArray(r.tags) ? r.tags.map(String) : [] })) as GuidePlace[],

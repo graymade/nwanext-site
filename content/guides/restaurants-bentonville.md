@@ -25,28 +25,278 @@ groups:
     intro: All a short walk from the square.
     art: r-downtown
     tint: clay
+    also:
+      - name: Mezzaluna Pasteria & Mozzarella Bar
+        url: 'https://www.mezzalunapasteria.com/'
+        tag: Italian · NW A Street
+        address: '215 NW A Street, Suite 140'
+        kind: Restaurant
+      - name: Priato Pizzeria
+        url: 'https://www.priatopizzerianwa.com/'
+        tag: Neapolitan pizza · NE A Street
+        address: 213 NE A Street
+        kind: Restaurant
+      - name: Azul Tequila Bistro
+        url: 'https://azultequilabistro.com/'
+        tag: Mexican · North Main
+        address: 111 N Main Street
+        kind: Restaurant
+      - name: Bar Kapu
+        url: 'https://www.barkapu.com/'
+        tag: Southeast Asian small plates · South Main
+        address: 229 S Main Street
+        kind: BarOrPub
+      - name: Pedaler's Pub
+        url: 'https://www.pedalerspub.com/'
+        tag: Wood-fired pizza and pub · South Main
+        address: 500 S Main Street
+        kind: BarOrPub
+      - name: Bentoville
+        url: 'https://www.bentoville.com/'
+        tag: Japanese chef counters · NW 2nd Street
+        address: '100 NW 2nd Street, Suite 100'
+        kind: Restaurant
+      - name: Thai Kitchen
+        url: 'https://www.thaikitchenbentonville.com/'
+        tag: Thai · SW A Street
+        address: 707 SW A Street
+        kind: Restaurant
+      - name: Flying Fish
+        url: 'https://www.flyingfishinthe.net/'
+        tag: Seafood · NW 2nd Street
+        address: 109A NW 2nd Street
+        kind: Restaurant
+      - name: Scotch & Soda
+        url: 'https://www.thescotchandsoda.com/'
+        tag: Cocktail bar · West Central
+        address: 121 W Central Avenue
+        kind: BarOrPub
+      - name: The HUB Bike Lounge
+        url: 'https://www.thehubbikelounge.com/'
+        tag: 'Coffee, beer and food · SW A Street'
+        address: 410 SW A Street
+        kind: FoodEstablishment
   - name: Date night
     intro: For a slower dinner. Book ahead on weekends.
     art: r-date
     tint: moss
+    also:
+      - name: Table Orleans
+        url: 'https://tableatthehickoryinn.com/'
+        tag: Cajun · North Walton
+        address: 1502 N Walton Blvd
+        kind: Restaurant
+      - name: Tavola Trattoria
+        url: 'https://www.tavolatrattoria.com/'
+        tag: Italian · SE A Street
+        address: 108 SE A Street
+        kind: Restaurant
+      - name: Lady Slipper
+        url: 'https://www.ladyslippernwa.com/'
+        tag: 'Cocktails, art and live jazz · SW 2nd Street'
+        address: 138 SW 2nd Street
+        kind: BarOrPub
+      - name: Loveless Cocktail Club
+        url: 'https://www.lovelesscocktailclub.com/'
+        tag: Cocktail bar · NW A Street
+        address: '215 NW A Street, Suite 170'
+        kind: BarOrPub
+      - name: The Eddy
+        url: 'https://theeddybentonville.com/'
+        tag: Cocktail bar · The Compton hotel
+        address: 200 E Central Avenue
+        kind: BarOrPub
   - name: 8th Street and the Market District
     short: 8th Street
     intro: 'Southeast of the square, in and around 8th Street Market.'
     art: r-8th-street
     tint: card
+    also:
+      - name: Hardwater Cocktail Room
+        url: 'https://barhardwater.com/'
+        tag: Cocktail bar · SE D Street
+        address: 321 SE D Street
+        kind: BarOrPub
+      - name: Tower Bar
+        url: 'https://themomentary.org/food-and-drink/'
+        tag: Bar · The Momentary
+        address: 507 SE E Street
+        kind: BarOrPub
+      - name: BLU Fish House
+        url: 'https://blubentonville.com/'
+        tag: Seafood and sushi · SE 5th Street
+        address: 607 SE 5th Street
+        kind: Restaurant
+      - name: Table on 6th
+        url: 'https://tableon6th.com/'
+        tag: American · SE 6th Street
+        address: 409 SE 6th Street
+        kind: Restaurant
+      - name: Ramo d'Olivo
+        url: 'https://ramodolivo.biz/'
+        tag: Wine bar · SE 6th Street
+        address: 104 SE 6th Street
+        kind: BarOrPub
+      - name: Markham & Fitz
+        url: 'https://markhamandfitz.com/'
+        tag: Chocolate · 8th Street Market
+        address: '801 SE 8th Street, Suite 45'
+        kind: FoodEstablishment
+      - name: Falfurrias Rooftop Lounge
+        url: 'https://www.marriott.com/en-us/dining/restaurant-bar/xnabc-ac-hotel-bentonville/7203473-falfurrias-rooftop-lounge.mi'
+        tag: Rooftop bar · AC Hotel
+        address: 1201 SE 8th Street
+        kind: BarOrPub
   - name: 'Coffee, breakfast and sweets'
     short: Coffee and sweets
     intro: 'Start the day here, or come back for something sweet.'
     art: r-coffee
     tint: ink
+    also:
+      - name: Sunny's on Second
+        url: 'https://sunnysonsecond.com/'
+        tag: Breakfast and lunch · NW 2nd Street
+        address: '110 NW 2nd Street, Suite 106'
+        kind: Restaurant
+      - name: Ozark Mountain Bagel Co.
+        url: 'https://www.ozarkmountainbagelco.com/'
+        tag: Bagels · West Central
+        address: 105 W Central Avenue
+        kind: Bakery
+      - name: Airship Coffee
+        url: 'https://www.airshipcoffee.com/'
+        tag: Coffee · Coler and the Pumphouse
+        kind: CafeOrCoffeeShop
+      - name: Onyx Coffee Lab at the Momentary
+        url: 'https://onyxcoffeelab.com/pages/the-momentary'
+        tag: Coffee · The Momentary
+        address: 507 SE E Street
+        kind: CafeOrCoffeeShop
+      - name: Doyenne Cafe
+        url: 'https://onyxcoffeelab.com/pages/doyenne-cafe'
+        tag: 'Coffee, weekdays · SE 5th Street'
+        address: 1700 SE 5th Street
+        kind: CafeOrCoffeeShop
+      - name: Onyx at the Preserve
+        url: 'https://onyxatthepreserve.com/'
+        tag: Coffee and wine · Excellence Drive
+        address: 1101 Excellence Drive
+        kind: CafeOrCoffeeShop
+      - name: 211 Cafe
+        url: 'https://cafe211.webflow.io/'
+        tag: Coffee · Inside the library
+        address: 405 S Main Street
+        kind: CafeOrCoffeeShop
+      - name: Kennedy Coffee
+        url: 'https://www.kennedycoffeecompany.com/'
+        tag: Coffee · SE 14th Street
+        address: 2501 SE 14th Street
+        kind: CafeOrCoffeeShop
+      - name: Third Space Coffee
+        url: 'https://thirdspacecoffee.co/'
+        tag: Vegan coffee shop · Melissa Drive
+        address: 1312 Melissa Drive
+        kind: CafeOrCoffeeShop
+      - name: Piehouse Bakery
+        url: 'https://piehousebakery.com/'
+        tag: Bakery · South Walton
+        address: 310 S Walton Blvd
+        kind: Bakery
+      - name: Bizzy B's Bakery
+        url: 'https://bizzybbakery.com/'
+        tag: Cakes and pastries · SE Walton
+        address: '1501 SE Walton Blvd, Suite 101'
+        kind: Bakery
+      - name: Field Notes
+        url: 'https://www.thecompton.com/'
+        tag: All-day cafe · The Compton hotel
+        address: 200 E Central Avenue
+        kind: CafeOrCoffeeShop
   - name: With kids
     intro: Easy places to bring the kids.
     art: r-kids
     tint: clay
+    also:
+      - name: Clementine's Ice Cream
+        url: 'https://www.clementinescreamery.com/pages/bentonville'
+        tag: Ice cream · SE 8th Street
+        address: 1410 SE 8th Street
+        kind: IceCreamShop
+      - name: The Spark Café
+        url: 'https://corporate.walmart.com/about/walmart-museum/plan-your-visit'
+        tag: Soda fountain · Walmart Museum
+        address: 105 N Main Street
+        kind: IceCreamShop
+      - name: Dumont Creamery & Cafe
+        url: 'https://dumont.us/'
+        tag: Ice cream · SW A Street
+        address: '326 SW A Street, Suite 108'
+        kind: IceCreamShop
   - name: Quick and casual
     intro: For a fast lunch or an easy dinner.
     art: r-quick
     tint: moss
+    also:
+      - name: Thai Basil
+        url: 'https://www.thaibasilllc.net/'
+        tag: Thai · South Walton
+        address: '3301 S Walton Blvd, Suite 25'
+        kind: Restaurant
+      - name: Vira's Indian Kitchen
+        url: 'https://viras.cafe/'
+        tag: Indian · SE Macy Road
+        address: '3404 SE Macy Road, Suite 16'
+        kind: Restaurant
+      - name: MELD Kitchen
+        url: 'https://www.meldkitchen.com/'
+        tag: Sandwiches and salads · South Walton
+        address: '1120 S Walton Blvd, Suite 152'
+        kind: Restaurant
+      - name: Waldo's Chicken & Beer
+        url: 'https://waldoschicken.com/bentonville'
+        tag: Fried chicken · SE Walton
+        address: 700 SE Walton Blvd
+        kind: Restaurant
+      - name: Tony's Taste of Chicago
+        url: 'https://tonystasteofchicago.com/'
+        tag: Chicago food truck · SW 14th Street
+        address: 901 SW 14th Street
+        kind: FoodEstablishment
+      - name: Bentonville Brewing Company
+        url: 'https://www.bentonvillebrewing.com/'
+        tag: Brewery and food trucks · SW 14th Street
+        address: '901 SW 14th Street, Suite 100'
+        kind: Brewery
+      - name: Siam Thai
+        url: 'https://www.siamthainwa.com/'
+        tag: Thai · SE 14th Street
+        address: '1100 SE 14th Street, Suite 8'
+        kind: Restaurant
+      - name: Taqueria Real Jacona
+        url: 'https://www.taqueriarealjaconaar.com/'
+        tag: Mexican · SE 28th Street
+        address: '2308 SE 28th Street, Suite 4'
+        kind: Restaurant
+      - name: Smokin' Joe's Ribhouse
+        url: 'https://smokinjoesribhouse.com/'
+        tag: Barbecue · East Central
+        address: 2504 E Central Avenue
+        kind: Restaurant
+      - name: Gusano's
+        url: 'https://gusanos.pizza/bentonville/'
+        tag: Chicago-style pizza · South Walton
+        address: 2905 S Walton Blvd
+        kind: Restaurant
+      - name: Zary's Acropolis
+        url: 'http://nwaacropolis.com/'
+        tag: Greek and Mediterranean · NW 13th Street
+        address: 905 NW 13th Street
+        kind: Restaurant
+      - name: Ron's Hamburgers & Chili
+        url: 'https://www.ronsburgersandchili.com/'
+        tag: Burgers and chili · South Walton
+        address: 1702 S Walton Blvd
+        kind: Restaurant
   - name: New this year
     intro: Opened in 2026.
     art: r-new
@@ -292,7 +542,7 @@ places:
     type: Cafe
     area: Thaden Field
     address: '2205 SW I Street, Suite 100'
-    why: Breakfast and lunch next to the Thaden Field airstrip, where small planes take off and land.
+    why: 'Breakfast and lunch next to the Thaden Field airstrip, where small planes take off and land.'
     url: 'https://www.louise.cafe/'
   - group: 'Coffee, breakfast and sweets'
     name: ButterScotch Bakery and Bar

@@ -25,24 +25,173 @@ groups:
     intro: 'Most are free. Crystal Bridges closes Tuesdays, the Momentary Mondays.'
     art: t-museums
     tint: clay
+    also:
+      - name: 21c Museum Hotel
+        url: 'https://www.21cmuseumhotels.com/bentonville/'
+        tag: Contemporary art · NE A Street
+        address: 200 NE A Street
+        kind: ArtGallery
+      - name: Midnight Gallery
+        url: 'https://www.midnightgallerynwa.com/'
+        tag: Contemporary art · SW A Street
+        address: 407 SW A Street
+        kind: ArtGallery
+      - name: Art Collective Gallery
+        url: 'https://artcollectivegallery.com/'
+        tag: Art gallery · Near the Momentary
+        address: 523 SE 6th Street
+        kind: ArtGallery
+      - name: Fifth Street Studio
+        url: 'https://fifthstreet.studio/'
+        tag: Pottery studio · SE 5th Street
+        address: 1012 SE 5th Street
+        kind: TouristAttraction
   - name: Trails and biking
     short: Trails
     intro: 'Ride, run or walk. After heavy rain, check trail conditions first.'
     art: t-trails
     tint: moss
+    also:
+      - name: Crystal Bridges Trail
+        url: 'https://www.bentonville.ar.gov/1064/Crystal-Bridges-Trail'
+        tag: 1-mile trail · Sculptures and the Skyspace
+        kind: Park
+      - name: North Bentonville Trail
+        url: 'https://www.bentonville.ar.gov/1070/North-Bentonville-Trail'
+        tag: 2.2-mile trail · Bark Park and Slaughter Pen
+        address: 2400 N Walton Blvd
+        kind: Park
+      - name: Downtown Trail
+        url: 'https://www.bentonville.ar.gov/1066/Downtown-Trail'
+        tag: 1.5-mile trail · Through downtown
+        kind: Park
+      - name: Applegate Trail
+        url: 'https://www.bentonville.ar.gov/1061/Applegate-Trail'
+        tag: 2.5-mile trail · Out to Coler
+        kind: Park
+      - name: South Bentonville Trail
+        url: 'https://www.bentonville.ar.gov/1072/South-Bentonville-Trail'
+        tag: 2.5-mile trail · South toward Rogers
+        kind: Park
+      - name: Phat Tire Bike Shop
+        url: 'https://www.phattirebikeshop.com/'
+        tag: Bike shop and rentals · West Central
+        address: 125 W Central Avenue
+        kind: BikeStore
+      - name: Mojo Cycling
+        url: 'https://mojocycling.com/'
+        tag: Bike shop and rentals · North Walton
+        address: 1100 N Walton Blvd
+        kind: BikeStore
+      - name: Trackstand Cyclery
+        url: 'https://www.trackstandcyclery.com/'
+        tag: Bike shop and tavern · SW 14th Street
+        address: '1400 SW Susana Street, Suite 6'
+        kind: BikeStore
+      - name: Ozark Bike Guides
+        url: 'https://ozarkbikeguides.com/'
+        tag: Guided bike tours and lessons
+        kind: TouristAttraction
   - name: Parks and kids
     intro: 'Playgrounds, a splash pad and a few ideas for a cold day.'
     art: t-parks
     tint: card
+    also:
+      - name: Orchards Park
+        url: 'https://www.bentonville.ar.gov/774/Orchards-Park'
+        tag: Paths and an amphitheater · NE John Deshields
+        address: 1100 NE John Deshields Blvd
+        kind: Park
+      - name: Citizens Park
+        url: 'https://www.bentonville.ar.gov/1052/Citizens-Park'
+        tag: Playground and courts · SW Citizens Circle
+        address: 1101 SW Citizens Circle
+        kind: Park
+      - name: Park Springs Park
+        url: 'https://www.bentonville.ar.gov/775/Park-Springs-Park'
+        tag: Playground and pavilion · NW 10th Street
+        address: 300 NW 10th Street
+        kind: Park
+      - name: Bogle Park
+        url: 'https://www.bentonville.ar.gov/1479/Bogle-Park'
+        tag: Gardens and a gazebo · NW F Street
+        address: 270 NW F Street
+        kind: Park
+      - name: Bark Park
+        url: 'https://www.bentonville.ar.gov/781/Bark-Park'
+        tag: Off-leash dog park · North Walton
+        address: 2400 N Walton Blvd
+        kind: Park
+      - name: Bentonville Community Center
+        url: 'https://www.bentonville.ar.gov/359/Community-Center'
+        tag: Indoor pool and gym · SW Citizens Circle
+        address: 1101 SW Citizens Circle
+        kind: SportsActivityLocation
+      - name: Skylight Cinema
+        url: 'https://www.skylightcinemas.com/'
+        tag: Movies and a restaurant · SW A Street
+        address: 350 SW A Street
+        kind: MovieTheater
   - name: Downtown and the square
     short: Downtown
     intro: 'Shops, markets and tours in and around downtown.'
     art: t-downtown
     tint: ink
+    also:
+      - name: Visit Bentonville visitor centers
+        url: 'https://www.visitbentonville.com/'
+        tag: Maps and local tips · On the square
+        kind: TouristInformationCenter
+      - name: Bentonville Mercantile
+        url: 'https://www.bentonvillemercantile.com/'
+        tag: Arkansas-made gifts · South Main
+        address: 123 S Main Street
+        kind: Store
+      - name: Hemma Homewares
+        url: 'https://hemmahomewares.com/'
+        tag: Home goods · SE A Street
+        address: 207 SE A Street
+        kind: Store
+      - name: Happy State Co.
+        url: 'https://happystateco.com/'
+        tag: Local tees and gifts · SE 2nd Street
+        address: 103 SE 2nd Street
+        kind: Store
+      - name: Blue Moon
+        url: 'https://shopbluemoonbentonville.com/'
+        tag: Boutique and gifts · West Central
+        address: 114 W Central Avenue
+        kind: Store
+      - name: Bella Emilia Boutique
+        url: 'https://bellaemiliaboutique.com/'
+        tag: Women's clothing · South Main
+        address: 307 S Main Street
+        kind: Store
+      - name: Hillfolk
+        url: 'https://hillfolk.com/'
+        tag: Textile shop and studio · 8th Street Market
+        address: 801 SE 8th Street
+        kind: Store
+      - name: Bad Moon
+        url: 'https://www.ridebadmoon.com/'
+        tag: Passenger bike rides · Downtown
+        address: 100 S Main Street
+        kind: TouristAttraction
   - name: Seasonal
     intro: Here part of the year. Check dates before you go.
     art: t-seasonal
     tint: clay
+    also:
+      - name: Melvin Ford Aquatic Center
+        url: 'https://www.bentonville.ar.gov/881/Melvin-Ford-Aquatic-Center'
+        tag: 'Outdoor pool, summer · Memorial Park'
+        address: 2000 NE Memorial Park Square
+        kind: SportsActivityLocation
+      - name: Turnbuckle Farm
+        url: 'https://www.turnbuckle-farm.com/'
+        tag: Pumpkin patch and farmstand · NW McNelly Road
+        address: 821 NW McNelly Road
+        kind: TouristAttraction
 lists:
   - tag: free
     title: Free things to do

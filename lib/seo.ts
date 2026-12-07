@@ -107,9 +107,13 @@ export const itemListLd = (name: string, list: Item[]) => ({
 
 // A guide's listing rows as an ItemList of Events (the same rows the page shows). Each links to our story when there is one.
 // Place guides list the places that are open, each as its own schema.org type, with only the name, the address as printed and the place's own site.
-const PLACE_TYPES = new Set(['Restaurant', 'CafeOrCoffeeShop', 'BarOrPub', 'Brewery', 'Bakery', 'IceCreamShop', 'FoodEstablishment', 'Museum', 'Park', 'TouristAttraction', 'Library', 'BookStore', 'SportsActivityLocation', 'LandmarksOrHistoricalBuildings', 'PlaceOfWorship']);
+const PLACE_TYPES = new Set(['Restaurant', 'CafeOrCoffeeShop', 'BarOrPub', 'Brewery', 'Bakery', 'IceCreamShop', 'FoodEstablishment', 'Museum', 'Park', 'TouristAttraction', 'Library', 'BookStore', 'SportsActivityLocation', 'LandmarksOrHistoricalBuildings', 'PlaceOfWorship', 'ArtGallery', 'MovieTheater', 'Store', 'BikeStore', 'TouristInformationCenter']);
 function placeItemListLd(g: Guide) {
-  const open = g.places.filter((p) => !p.coming);
+  // Open places in page order: each band's featured places, then its "Also check out" list.
+  const seen = new Set<string>();
+  const order = [...g.groups.map((x) => x.name), ...g.places.map((p) => p.group)].filter((x, i, a) => a.indexOf(x) === i);
+  const open = order.flatMap((name) => [...g.places.filter((p) => p.group === name && !p.coming), ...(g.groups.find((x) => x.name === name)?.also || []).map((a) => ({ ...a, town: undefined as string | undefined, price: undefined as string | undefined }))])
+    .filter((p) => !seen.has(p.name) && seen.add(p.name));
   if (!open.length) return undefined;
   return {
     '@context': 'https://schema.org',

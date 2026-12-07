@@ -140,6 +140,18 @@ collections:
           - { name: intro, label: One line, widget: string, required: false }
           - { name: art, label: Illustration, widget: string, required: false, hint: "A file name in media/guides without .png, e.g. r-coffee" }
           - { name: tint, label: Band colour, widget: select, required: false, options: [clay, moss, card, ink] }
+          - name: also
+            label: Also check out
+            widget: list
+            required: false
+            hint: "More open places in this section, shown as linked names under the featured places. Name, the place's own link and a short tag."
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: url, label: Website, widget: string, hint: "The place's own site, or its official listing" }
+              - { name: tag, label: Tag, widget: string, required: false, hint: "Type and area, e.g. Thai · SE Walton" }
+              - { name: address, label: Street address, widget: string, required: false }
+              - { name: kind, label: Search type, widget: select, required: false, options: [Restaurant, CafeOrCoffeeShop, BarOrPub, Brewery, Bakery, IceCreamShop, FoodEstablishment, Museum, Park, TouristAttraction, Library, BookStore, SportsActivityLocation, LandmarksOrHistoricalBuildings, ArtGallery, MovieTheater, Store, BikeStore, TouristInformationCenter] }
       - name: places
         label: Places
         widget: list
@@ -149,7 +161,7 @@ collections:
         fields:
           - { name: group, label: Section, widget: string }
           - { name: name, label: Name, widget: string }
-          - { name: kind, label: Search type, widget: select, required: false, options: [Restaurant, CafeOrCoffeeShop, BarOrPub, Brewery, Bakery, IceCreamShop, FoodEstablishment, Museum, Park, TouristAttraction, Library, BookStore, SportsActivityLocation, LandmarksOrHistoricalBuildings, PlaceOfWorship] }
+          - { name: kind, label: Search type, widget: select, required: false, options: [Restaurant, CafeOrCoffeeShop, BarOrPub, Brewery, Bakery, IceCreamShop, FoodEstablishment, Museum, Park, TouristAttraction, Library, BookStore, SportsActivityLocation, LandmarksOrHistoricalBuildings, PlaceOfWorship, ArtGallery, MovieTheater, Store, BikeStore, TouristInformationCenter] }
           - { name: type, label: What it is, widget: string, required: false, hint: "e.g. Ramen, Art museum" }
           - { name: area, label: Area, widget: string, required: false, hint: "e.g. Downtown, 8th Street Market" }
           - { name: address, label: Address as printed by the source, widget: string, required: false }

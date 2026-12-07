@@ -1,5 +1,5 @@
 // Every page body as HTML. app/**/page.tsx files call these and wrap them in the shell.
-import { getArticle, getGuides, getPhotos, getResources, getSite, slugify, type City } from '../content';
+import { getArticle, getGuides, getPhotos, getResources, getSite, slugify, type City, type GuideAlso } from '../content';
 import { PLACES, TOPICS, placeBySlug, type Topic } from '../taxonomy';
 import { addDays } from '../now';
 import { B, CITIES, COUNTIES, I, all, comingSoon, badge, calMenu, cityUrl, countyOf, data, esc, ext, factsDl, img, label, lb, mark, INK, CLAY, more, news, openings, pastEvents, pick, pickMenu, save, short, showDay, split, today, townOpts, upcoming, wd, type V } from './kit';
@@ -228,6 +228,8 @@ function placeLi(g: G, p: GP, first = false) {
   const acts = [`<a href="${esc(maps)}" ${ext}>Directions</a>`, `<a href="${esc(p.url)}" ${ext}>Website</a>`, ...(p.story ? [`<a href="/news/${esc(p.story)}/">Our story</a>`] : [])].join(dot);
   return `<li class="pl${first ? ' first' : ''}" id="${slugify(p.name)}"><h3><a href="${esc(p.url)}" ${ext}>${esc(p.name)}</a></h3>${meta ? `<p class="meta">${esc(meta)}</p>` : ''}${why ? `<p class="why">${md1(why)}</p>` : ''}<p class="acts">${acts}</p></li>`;
 }
+// "Also check out": more places in the bucket, name linked to its own site with a short tag, in columns that read top to bottom.
+const alsoList = (also: GuideAlso[] | undefined) => (also?.length ? `<div class="palso"><h3>Also check out</h3><ul>${also.map((a) => `<li><a href="${esc(a.url)}" ${ext}><b>${esc(a.name)}</b>${a.tag ? `<span>${esc(a.tag)}</span>` : ''}</a></li>`).join('')}</ul></div>` : '');
 const band = (id: string, tint: string, artName: string | undefined, h: string, intro: string | undefined, list: string, cls = '') =>
   `<section class="pgband t-${tint}${cls}" id="${id}"><header>${art(artName, '(max-width:640px) 9rem, 11rem')}<div><h2>${esc(h)}</h2>${intro ? `<p>${md1(intro)}</p>` : ''}</div></header>${list}</section>`;
 function placeGuide(g: G) {
@@ -247,7 +249,7 @@ function placeGuide(g: G) {
   // Bands, one per bucket (coming soon places get their own small section)
   const names = [...g.groups.map((x) => x.name), ...g.places.map((p) => p.group)].filter((x, i, a) => a.indexOf(x) === i);
   const groups = names.map((name) => ({ name, meta: g.groups.find((x) => x.name === name), list: g.places.filter((p) => p.group === name && !p.coming) })).filter((x) => x.list.length);
-  const bands = groups.map((x, i) => { const id = slugify(x.name); sections.push({ id, label: x.meta?.short || x.name }); return band(id, x.meta?.tint && TINTS.includes(x.meta.tint) ? x.meta.tint : TINTS[i % 4], x.meta?.art, x.name, x.meta?.intro, `<ul class="plist">${x.list.map((p, j) => placeLi(g, p, j === 0)).join('')}</ul>`); }).join('');
+  const bands = groups.map((x, i) => { const id = slugify(x.name); sections.push({ id, label: x.meta?.short || x.name }); return band(id, x.meta?.tint && TINTS.includes(x.meta.tint) ? x.meta.tint : TINTS[i % 4], x.meta?.art, x.name, x.meta?.intro, `<ul class="plist">${x.list.map((p, j) => placeLi(g, p, j === 0)).join('')}</ul>${alsoList(x.meta?.also)}`); }).join('');
   // Short lists from tags (Free, Rainy day)
   const lists = g.lists.map((k) => ({ ...k, list: g.places.filter((p) => !p.coming && p.tags.includes(k.tag)) })).filter((k) => k.list.length).map((k, i) => {
     const id = slugify(k.title); sections.push({ id, label: k.title });
