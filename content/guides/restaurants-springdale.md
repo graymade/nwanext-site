@@ -47,7 +47,7 @@ groups:
         address: '111 S Main Street, Suite A'
         kind: Store
   - name: Date night
-    intro: For a slower dinner or a good drink. Book ahead on weekends.
+    intro: For a slower dinner or a good drink.
     art: r-date
     tint: moss
   - name: 'Coffee, breakfast and sweets'

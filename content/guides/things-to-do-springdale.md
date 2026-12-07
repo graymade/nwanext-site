@@ -102,7 +102,6 @@ places:
     address: 118 W Johnson Avenue
     why: 'History of six Ozark counties, named for Shiloh, the pioneer town that became Springdale. Monday to Saturday, 10 AM to 5 PM.'
     url: 'https://shilohmuseum.org/'
-    story: little-historians-story-time-on-ozark-apples-at-the-shiloh-museum
     tags:
       - rainy
   - group: Museums and art
@@ -182,7 +181,6 @@ places:
     address: 922 E Emma Avenue
     why: 'Public ice skating, swimming and open gym on a daily schedule, with Runway Bike Park outside.'
     url: 'https://thejonescenter.org/'
-    story: skatemas-break-at-the-jones-center-in-springdale-dec-21-to-jan-3
     tags:
       - rainy
   - group: Parks and kids
