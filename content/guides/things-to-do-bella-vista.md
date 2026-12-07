@@ -32,7 +32,7 @@ groups:
         kind: BikeStore
   - name: Golf
     intro: 'Seven POA courses, all open to the public.'
-    art: t-downtown
+    art: t-golf
     tint: clay
     also:
       - name: Berksdale Golf Course
