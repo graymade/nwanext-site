@@ -25,10 +25,6 @@ groups:
     art: t-trails
     tint: moss
     also:
-      - name: Loch Lomond Walking Trail
-        url: 'https://bellavistapoa.com/thingstodo/trails/'
-        tag: Paved walking loop · Below Loch Lomond Dam
-        kind: Park
       - name: Phat Tire Bike Shop
         url: 'https://www.phattirebikeshop.com/contact/bella-vista-ar-pg366.htm'
         tag: Bike shop and rentals · Riordan Road
@@ -240,13 +236,6 @@ places:
     address: 222 Glasgow Road
     why: 'An 18-hole disc golf course anyone can play, from sunup to sundown.'
     url: 'https://bellavistapoa.com/thingstodo/recreation/disc-golf/'
-  - group: Parks and kids
-    name: Bella Vista Dog Park
-    kind: Park
-    type: Off-leash dog park
-    area: Loch Lomond Park
-    why: 'Fenced areas for small and large dogs, with shaded benches. Open sunrise to sunset.'
-    url: 'https://bellavistapoa.com/thingstodo/recreation/dogparktrail/'
   - group: Seasonal
     name: Bella Vista Farmers & Makers Market
     kind: TouristAttraction
