@@ -51,11 +51,6 @@ groups:
         tag: Wood-fired pizza and pub · South Main
         address: 500 S Main Street
         kind: BarOrPub
-      - name: Bentoville
-        url: 'https://www.bentoville.com/'
-        tag: Japanese chef counters · NW 2nd Street
-        address: '100 NW 2nd Street, Suite 100'
-        kind: Restaurant
       - name: Thai Kitchen
         url: 'https://www.thaikitchenbentonville.com/'
         tag: Thai · SW A Street
@@ -68,7 +63,7 @@ groups:
         kind: Restaurant
       - name: Scotch & Soda
         url: 'https://www.thescotchandsoda.com/'
-        tag: Cocktail bar · West Central
+        tag: Bar and kitchen · West Central
         address: 121 W Central Avenue
         kind: BarOrPub
       - name: The HUB Bike Lounge
@@ -76,6 +71,16 @@ groups:
         tag: 'Coffee, beer and food · SW A Street'
         address: 410 SW A Street
         kind: FoodEstablishment
+      - name: Loveless Cocktail Club
+        url: 'https://www.lovelesscocktailclub.com/'
+        tag: Cocktail bar · NW A Street
+        address: '215 NW A Street, Suite 170'
+        kind: BarOrPub
+      - name: The Eddy
+        url: 'https://theeddybentonville.com/'
+        tag: Cocktail bar · The Compton hotel
+        address: 200 E Central Avenue
+        kind: BarOrPub
   - name: Date night
     intro: For a slower dinner. Book ahead on weekends.
     art: r-date
@@ -91,20 +96,15 @@ groups:
         tag: Italian · SE A Street
         address: 108 SE A Street
         kind: Restaurant
+      - name: Bentoville
+        url: 'https://www.bentoville.com/'
+        tag: Japanese chef counters · NW 2nd Street
+        address: '100 NW 2nd Street, Suite 100'
+        kind: Restaurant
       - name: Lady Slipper
         url: 'https://www.ladyslippernwa.com/'
         tag: 'Cocktails, art and live jazz · SW 2nd Street'
         address: 138 SW 2nd Street
-        kind: BarOrPub
-      - name: Loveless Cocktail Club
-        url: 'https://www.lovelesscocktailclub.com/'
-        tag: Cocktail bar · NW A Street
-        address: '215 NW A Street, Suite 170'
-        kind: BarOrPub
-      - name: The Eddy
-        url: 'https://theeddybentonville.com/'
-        tag: Cocktail bar · The Compton hotel
-        address: 200 E Central Avenue
         kind: BarOrPub
   - name: 8th Street and the Market District
     short: 8th Street

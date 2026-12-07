@@ -122,11 +122,6 @@ groups:
         tag: Off-leash dog park · North Walton
         address: 2400 N Walton Blvd
         kind: Park
-      - name: Bentonville Community Center
-        url: 'https://www.bentonville.ar.gov/359/Community-Center'
-        tag: Indoor pool and gym · SW Citizens Circle
-        address: 1101 SW Citizens Circle
-        kind: SportsActivityLocation
       - name: Skylight Cinema
         url: 'https://www.skylightcinemas.com/'
         tag: Movies and a restaurant · SW A Street
@@ -182,14 +177,9 @@ groups:
     art: t-seasonal
     tint: clay
     also:
-      - name: Melvin Ford Aquatic Center
-        url: 'https://www.bentonville.ar.gov/881/Melvin-Ford-Aquatic-Center'
-        tag: 'Outdoor pool, summer · Memorial Park'
-        address: 2000 NE Memorial Park Square
-        kind: SportsActivityLocation
       - name: Turnbuckle Farm
         url: 'https://www.turnbuckle-farm.com/'
-        tag: Pumpkin patch and farmstand · NW McNelly Road
+        tag: 'Farm, pumpkin patch in fall · NW McNelly Road'
         address: 821 NW McNelly Road
         kind: TouristAttraction
 lists:
