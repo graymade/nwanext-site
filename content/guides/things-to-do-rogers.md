@@ -174,7 +174,7 @@ places:
     type: Regional art gallery
     area: N 2nd Street
     address: 300 N 2nd Street
-    why: 'Shows from the Artists of Northwest Arkansas. The December Membership Show runs through January 7.'
+    why: Shows from the Artists of Northwest Arkansas.
     url: 'https://artistsnwarkansas.com/'
     tags:
       - rainy
@@ -320,13 +320,6 @@ places:
     address: 4211 S Champions Drive
     why: 'The original Rogers market, since 1988. Saturdays, 8 AM to 1 PM, April to October.'
     url: 'https://www.rogersfarmersmarket.com/'
-  - group: Seasonal
-    name: Rogers Aquatics Center
-    kind: SportsActivityLocation
-    type: Water park
-    area: Rogers
-    why: 'The city''s water park, with slides, a lazy river and a splash pad. Closed for the 2026 season.'
-    url: 'https://www.rogersar.gov/1334/About-the-Rogers-Aquatics-Center'
   - group: Parks and kids
     name: Paint Your Power
     kind: TouristAttraction

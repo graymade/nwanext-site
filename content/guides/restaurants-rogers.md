@@ -36,7 +36,7 @@ groups:
         tag: Burgers · E Locust Street
         kind: Restaurant
   - name: Date night
-    intro: For a slower dinner. Book ahead on weekends.
+    intro: For a slower dinner.
     art: r-date
     tint: moss
     also:
@@ -387,7 +387,7 @@ places:
     type: Modern American
     area: Hotel Vin
     address: 5501 W Madison Avenue
-    why: 'Modern American food and a curated wine list inside Hotel Vin, which opened in November. Santa Brunch on Sundays in December.'
+    why: 'Modern American food and a curated wine list inside Hotel Vin, which opened in November.'
     url: 'https://www.hotelvinrogers.com/dining'
     story: hotel-vin-rogers-hosts-santa-brunch-at-bacchus-on-dec-6-13-and-20
   - group: New this year
