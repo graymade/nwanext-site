@@ -29,17 +29,6 @@ groups:
     intro: 'Start the day here, or come back for something sweet.'
     art: r-coffee
     tint: moss
-    also:
-      - name: Siloam Cafe
-        url: 'https://mainstreetsiloam.org/eateries/'
-        tag: Breakfast spot · East Main
-        address: 906 E Main Street
-        kind: Restaurant
-      - name: AM Eats & Treats
-        url: 'https://mainstreetsiloam.org/eateries/'
-        tag: Breakfast · South Broadway
-        address: 117A S Broadway Street
-        kind: Restaurant
   - name: Around town
     short: Around town
     intro: 'Out along Highway 412, Mount Olive Street and Tulsa Street.'

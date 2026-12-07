@@ -164,7 +164,7 @@ places:
     type: Park and amphitheater
     area: Downtown
     address: 317 S Mt Olive Street
-    why: 'The farmers market, a restored gazebo, the Chautauqua Amphitheater and a splash fountain that runs in summer.'
+    why: 'The farmers market, a restored gazebo, the Chautauqua Amphitheater and an interactive water feature that runs in summer.'
     price: Free
     url: 'https://www.siloamsprings.gov/517/Memorial-Park-Chautauqua-Amphitheater'
     tags:
@@ -197,8 +197,6 @@ places:
     why: 'Two engineered rapids, class I to II, plus a family swimming area, a climbing boulder and picnic tables.'
     price: 'Free most of the year, $10 a car on summer weekends'
     url: 'https://www.siloamsprings.gov/1724/Kayak-Park'
-    tags:
-      - free
   - group: The Illinois River and the trails
     name: City Lake Park
     kind: Park
@@ -241,7 +239,6 @@ places:
     type: City pool
     area: Siloam Springs
     why: 'The city pool, with slides, a diving board and a party room, open in summer.'
-    price: '$5 general admission, $4 for kids three and under'
     url: 'https://www.siloamsprings.gov/1734/Family-Aquatic-Center'
 ---
 ## Good to know
