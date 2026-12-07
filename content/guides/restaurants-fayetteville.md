@@ -44,7 +44,7 @@ groups:
   - name: Dickson Street and near campus
     short: Dickson Street
     intro: Along Dickson Street and the blocks between downtown and campus.
-    art: r-8th-street
+    art: r-music
     tint: moss
     also:
       - name: Eureka Pizza
@@ -70,7 +70,7 @@ groups:
   - name: Fayetteville classics
     short: Classics
     intro: Places Fayetteville has kept going back to for decades.
-    art: r-downtown
+    art: r-classics
     tint: card
     also:
       - name: Penguin Ed's BBQ
@@ -88,7 +88,7 @@ groups:
         address: 708 N College Ave
         kind: Restaurant
   - name: Date night
-    intro: For a slower dinner. Book ahead on weekends.
+    intro: For a slower dinner.
     art: r-date
     tint: ink
     also:
@@ -115,7 +115,7 @@ groups:
   - name: Breweries and taprooms
     short: Breweries
     intro: Stops on the Fayetteville Ale Trail. Pick up a passport at any of them.
-    art: r-8th-street
+    art: r-brewery
     tint: clay
     also:
       - name: Goat Lab Brewery

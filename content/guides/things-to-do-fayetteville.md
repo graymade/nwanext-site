@@ -265,7 +265,7 @@ places:
     type: Botanical garden
     area: North Crossover
     address: 4703 N Crossover Rd
-    why: 'Themed gardens by Lake Fayetteville and the state''s only butterfly house, which reopens in May. Closed Thursdays.'
+    why: 'Themed gardens by Lake Fayetteville and the state''s only butterfly house, open part of the year. Closed Thursdays.'
     url: 'https://bgozarks.org/'
   - group: Parks and kids
     name: Wilson Park
