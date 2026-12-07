@@ -21,6 +21,7 @@
     $$('.rv').forEach((el) => io.observe(el));
     setTimeout(() => $$('.rv:not(.in)').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); }), 2500);
   } else showAll();
+  window.__nwa = 1; // reveals are running: tells the boot fallback in layout.tsx to stand down
 
   // ---------- dialogs (menu, tip) and the forms (they post to the Google Apps Script set in the CMS, like the old site)
   document.addEventListener('click', (e) => {
@@ -323,7 +324,7 @@
     };
     const show = (name) => { const t = T[name]; card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap');
       if (!t) { card.innerHTML = def; return; }
-      card.innerHTML = `<div class="tci">${t.ph ? `<img src="${e(t.ph.src)}" alt="${e(t.ph.alt)}">` : ''}<p class="tck">${e(t.co)}</p><h2>${e(t.n)}</h2><p class="tcp">${e(t.i)}</p>
+      card.innerHTML = `<button class="tcx" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button><div class="tci">${t.ph ? `<img src="${e(t.ph.src)}" alt="${e(t.ph.alt)}">` : ''}<p class="tck">${e(t.co)}</p><h2>${e(t.n)}</h2><p class="tcp">${e(t.i)}</p>
 <ul class="tcn"><li><b>${t.ev}</b> ${t.ev === 1 ? 'event' : 'events'}</li><li><b>${t.sp}</b> new ${t.sp === 1 ? 'spot' : 'spots'}</li><li><b>${t.nw}</b> news</li></ul>
 <a class="btn clay" href="${e(t.u)}"><span class="lb" data-t="See ${e(t.n)}"><span>See ${e(t.n)}</span></span></a></div>`; };
     const to = (a, kb = false) => {
@@ -333,8 +334,17 @@
     };
     tsvg.addEventListener('pointerover', (ev) => { const a = ev.target.closest('.mc'); if (a && FINE.matches) to(a); });
     tsvg.addEventListener('pointerleave', () => { if (FINE.matches) to(null); });
-    tsvg.addEventListener('focusin', (ev) => { const a = ev.target.closest('.mc'); if (a) to(a, true); });
-    tsvg.addEventListener('click', (ev) => { const a = ev.target.closest('.mc'); if (a && !FINE.matches && a !== hot) { ev.preventDefault(); to(a); } });
+    // keyboard focus only: Android Chrome focuses a tapped link before click, which made the first tap open the town
+    tsvg.addEventListener('focusin', (ev) => { const a = ev.target.closest('.mc'); if (a && ev.target.matches(':focus-visible')) to(a, true); });
+    // phones: a tapped town's card slides up over the map (Sam, 2026-12-06), a second tap or its button opens the town
+    const PHONE = matchMedia('(max-width:640px)');
+    const close = () => { if (!card.classList.contains('up')) return; card.classList.remove('up'); to(null); show(); };
+    tsvg.addEventListener('click', (ev) => { const a = ev.target.closest('.mc');
+      if (a && !FINE.matches && a !== hot) { ev.preventDefault(); to(a); if (PHONE.matches) card.classList.add('up'); }
+      else if (!a) close(); });
+    card.addEventListener('click', (ev) => { if (ev.target.closest('.tcx')) close(); });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') close(); });
+    PHONE.addEventListener('change', () => { if (!PHONE.matches) card.classList.remove('up'); });
     const fit = () => { setVB(small() ? V.core : V.nwa); sizeStates(); layout(); };
     new ResizeObserver(fit).observe(tsvg); fit();
     // towns pop in one after another the first time the map is seen

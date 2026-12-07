@@ -26,7 +26,7 @@ export const hero = (slides: V[]) => `<section class="hero" aria-roledescription
 
 // ---------------------------------------------------------------- the agenda
 const evRow = (v: V, dayOf: (v: V) => string = showDay) => `<details class="ev" data-city="${esc(v.city)}" data-c="${v.cat}" data-date="${dayOf(v)}">
-<summary><span class="t">${v.startT}</span><span class="m"><span class="n">${esc(v.name)}</span><span class="w">${esc(v.at)}${thru(v, dayOf(v)) ? ` · ${thru(v, dayOf(v))}` : ''}${v.price ? ` · ${v.price === 'Free' ? '<span class="free">Free</span>' : esc(priceShort(v.price))}` : ''}</span></span>${img(v.image, '96px', 240)}<span class="chev" aria-hidden="true"></span></summary>
+<summary><span class="t">${v.startT}</span><span class="m"><span class="n">${esc(v.name)}</span><span class="w"><span class="wt">${v.startT} · </span>${esc(v.at)}${thru(v, dayOf(v)) ? ` · ${thru(v, dayOf(v))}` : ''}${v.price ? ` · ${v.price === 'Free' ? '<span class="free">Free</span>' : esc(priceShort(v.price))}` : ''}</span></span>${img(v.image, '96px', 240)}<span class="chev" aria-hidden="true"></span></summary>
 <div class="evx"><p class="sum">${esc(v.summary)}</p>${factsDl(v)}<div class="acts">${calMenu(v, 'clay')}${save(v)}${v.tickets ? B('Tickets', { cls: 'line', href: v.tickets, attrs: 'target="_blank" rel="noopener"' }) : ''}${more(v.href)}</div></div></details>`;
 // dayOf picks the day an event shows under (a weekend page uses the weekend's first day for events that started earlier).
 export const agendaRows = (list: V[], dayOf: (v: V) => string = showDay) => {
@@ -42,12 +42,19 @@ export const plansPanels = () => `<aside class="side">
 <div class="subp"><h3>Every event, in your calendar</h3><p>Subscribe once and new events show up on their own.</p>${subButtons()}</div></aside>`;
 const wkLabel = () => { const d = new Date(`${today}T12:00:00Z`), mon = addDays(today, -((d.getUTCDay() + 6) % 7)), sun = addDays(mon, 6), f = (k: string, o: Intl.DateTimeFormatOptions) => new Date(`${k}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', ...o });
   return `${f(mon, { month: 'short', day: 'numeric' })}–${mon.slice(5, 7) === sun.slice(5, 7) ? f(sun, { day: 'numeric' }) : f(sun, { month: 'short', day: 'numeric' })}`; };
+// This week's day strip, written at build time so the agenda doesn't jump when site.js fills it.
+// Same markup as render() in public/site.js, which replaces it with identical buttons on load.
+const stripDays = (list: V[]) => { const d = new Date(`${today}T12:00:00Z`), mon = addDays(today, -((d.getUTCDay() + 6) % 7));
+  return Array.from({ length: 7 }, (_, i) => { const iso = addDays(mon, i), at = new Date(`${iso}T12:00:00Z`), n = list.filter((v) => showDay(v) === iso).length;
+    const nm = iso === today ? 'Today' : at.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+    const lab = `${at.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })}, ${n ? `${n} ${n === 1 ? 'event' : 'events'}` : 'nothing posted yet'}`;
+    return `<button type="button" data-day="${iso}" aria-pressed="false" class="${n ? 'has' : ''} ${i > 3 ? 'we' : ''}" ${iso < today ? 'disabled' : ''} aria-label="${lab}"><small>${nm}</small><b>${at.getUTCDate()}</b>${n ? `<i class="ct" aria-hidden="true">${n}</i>` : ''}</button>`; }).join(''); };
 // Event data for site.js (week strip, plans, calendar files).
 export const evData = (list: V[]) => data('ev', { now: today, ev: list.map((v) => ({ id: v.slug, t: v.name, s: v.icsS, e: v.icsE, l: v.full, u: `https://nwanext.com${v.href}`, d: `${v.day}, ${v.mon} ${v.dnum}`, date: showDay(v), city: v.city, c: v.cat })) });
 export const onBlock = (hTag = 'h2', id = 'on') => { const up = upcoming(); return `<section class="wrap ask rv" id="${id}"><${hTag} class="askh split">${wd(['Show', 'me', pick('what', WHAT, 'What'), 'in', pick('town', townOpts(up), 'Town')])}</${hTag}>
 ${pickMenu('what', WHAT, 'Pick what')}${pickMenu('town', townOpts(up), 'Pick a town')}
 <div class="wknav"><p class="wkl" aria-live="polite"><small>This week</small> <b>${wkLabel()}</b></p><button type="button" class="arw" data-wk="-1" aria-label="Previous week">${I.left}</button><button type="button" class="arw" data-wk="1" aria-label="Next week">${I.arrow}</button><button type="button" class="clear" hidden>Show the whole week</button></div>
-<div class="strip" role="group" aria-label="Pick a day"></div></section>
+<div class="strip" role="group" aria-label="Pick a day">${stripDays(up)}</div></section>
 <section class="wrap layout"><div class="agenda">${agendaRows(up)}<div class="empty" hidden><p>${up.length ? 'Nothing posted for that yet.' : 'Nothing on the calendar yet.'} We add events as soon as we confirm them.</p><div class="acts">${B('Jump to the next week with events', { cls: 'line', attrs: 'data-jump', icon: I.arrow })}${B('Tell us about an event', { cls: 'line', attrs: 'data-open="tip" data-kind="event"' })}${up.length ? '' : B('See new spots', { cls: 'ink', href: '/openings/', icon: I.arrow })}</div></div></div>${plansPanels()}</section>
 ${evData(up)}`; };
 
@@ -67,7 +74,7 @@ ${more(i === 0 ? '/this-weekend/' : `/events/?from=${w.a}&to=${w.c}`, ev.length 
 }
 
 // ---------------------------------------------------------------- cards
-export const spotCard = (v: V, sizes = '30vw', cls = '', tag = 'New spot') => `<article class="spot ${cls}" data-city="${esc(v.city)}"><div class="ph">${tag ? label(tag) : ''}${img(v.image, sizes, 1200, false, v.alt)}${v.image ? '' : `<span class="noph">${esc(v.city)}</span>`}</div><h3><a href="${v.href}">${esc(short(v.title, 80))}</a></h3><p>${esc(v.city)} · ${v.kind === 'event' ? `${v.day}, ${v.mon} ${v.dnum}` : v.posted}</p></article>`;
+export const spotCard = (v: V, sizes = '30vw', cls = '', tag = 'New spot') => `<article class="spot ${cls}" data-city="${esc(v.city)}"><div class="ph">${tag ? label(tag) : ''}${img(v.image, sizes, 1200, false, v.alt)}${v.image ? '' : `<span class="noph">${esc(v.city)}</span>`}</div><h3><a href="${v.href}">${esc(short(v.title, 80))}</a></h3><p>${esc(v.city)}${v.kind === 'event' ? ` · ${v.day}, ${v.mon} ${v.dnum}` : ''}</p></article>`; // cards name the town (and an event's day); posted dates live on the story (Sam, 2026-12-06)
 export const newsItem = (v: V, lead = false, meta = '') => `<article class="nw ${lead ? 'lead' : ''}" data-city="${esc(v.city)}"><div class="ph">${img(v.image, lead ? '(max-width:800px) 100vw, 55vw' : '160px', lead ? 1200 : 480, false, v.alt)}${v.image ? '' : `<span class="noph">${esc(v.city)}</span>`}</div><div><h2><a href="${v.href}">${esc(v.title)}</a></h2>${v.summary ? `<p class="sum">${esc(v.summary)}</p>` : ''}<p class="meta">${meta || `${esc(v.city)} · ${v.kind === 'event' ? `${v.dayLong}, ${v.mon} ${v.dnum}` : v.posted}`}</p></div></article>`;
 export const around = (list: V[]) => `<div class="around">${list.map((v) => `<a href="${v.href}"><h3>${esc(short(v.title, 72))}</h3><span>${esc(v.city)}</span></a>`).join('')}</div>`;
 export const secHead = (h: string, link?: [string, string], tag = 'h2') => `<div class="sec-head"><${tag}>${esc(h)}</${tag}>${link ? `<a href="${link[0]}">${lb(link[1])}</a>` : ''}</div>`;
