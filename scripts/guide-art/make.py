@@ -1,5 +1,5 @@
 """Key out the paper background of a cut-paper illustration and scale it to the shared visual weight.
-python3 -I scripts/guide-art/make.py out.png media/guides/<name>.png"""
+python3 scripts/guide-art/make.py out.png media/guides/<name>.png"""
 import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -10,7 +10,7 @@ def key(im):
     im = im.convert('RGB'); a = np.asarray(im).astype(int); h, w, _ = a.shape
     bg = np.median(np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]]), axis=0)
     d = np.sqrt(((a - bg) ** 2).sum(2))
-    mark = Image.fromarray(((d < 26) * 255).astype('uint8'))
+    mark = Image.fromarray(((d < 26) * 255).astype('uint8')).copy()  # fromarray can share read-only memory; floodfill needs its own copy
     for x in range(0, w, 8):
         for y in (0, h - 1):
             if mark.getpixel((x, y)) == 255: ImageDraw.floodfill(mark, (x, y), 128)
