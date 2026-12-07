@@ -6,16 +6,16 @@ order: 6
 city: Springdale
 hero_photo: springdale-emma-avenue
 intro: 'Steaks and ramen on Emma Avenue, a beer garden on Holcomb, tacos and barbecue on Sunset. Our favorites, sorted by what you are in the mood for.'
-answer: 'Most of Springdale''s sit-down restaurants are downtown, on Emma Avenue and the streets around it. For dinner downtown, try Gaskins on Emma, Menya Kitakara or TOCA. For a Springdale classic, AQ Chicken House is back on Emma. For something quick, Taqueria Guanajuato or Smith and Betts Barbecue.'
+answer: 'Most of Springdale''s sit-down restaurants are downtown, on Emma Avenue and the streets around it. For dinner downtown, try Gaskins on Emma, Menya Kitakara or TOCA. For a Springdale classic, AQ Chicken House has reopened on Emma Avenue. For something quick, Taqueria Guanajuato or Smith and Betts Barbecue.'
 last_checked: '2026-12-06'
 picks_title: If you only have one night
 picks:
   - situation: Dinner on Emma
     name: Gaskins on Emma
-    line: 'Prime rib, char-grilled steaks and the mushroom soup, from the family behind Gaskins Cabin in Eureka Springs.'
+    line: 'Prime rib, char-grilled steaks and the mushroom soup, from the owners of Gaskins Cabin in Eureka Springs.'
   - situation: A Springdale classic
     name: AQ Chicken House
-    line: 'Chicken cooked over the coals, back downtown since July under new family owners.'
+    line: 'Chicken cooked over the coals, reopened on Emma Avenue in July under new family owners.'
   - situation: Late and casual
     name: NYC Express Deli
     line: 'Chicken over rice, lamb gyros and breakfast all day, open until midnight.'
@@ -30,6 +30,11 @@ groups:
         url: 'https://springstreetgrill.catering/'
         tag: American grill and catering · Spring Street
         address: 101 Spring Street
+        kind: Restaurant
+      - name: Taquería Don Güero
+        url: 'https://www.downtownspringdale.org/eat'
+        tag: Taqueria · East Emma
+        address: 332 E Emma Avenue
         kind: Restaurant
       - name: Shirley's Bar
         url: 'https://shirleysbarnwa.com/'
@@ -124,7 +129,7 @@ places:
     type: Hibachi and sushi
     area: West Johnson
     address: '101 W Johnson Avenue, Suite D'
-    why: 'Japanese hibachi and sushi a block off Emma. Lunch and dinner Monday to Saturday.'
+    why: 'Japanese hibachi and sushi downtown. Lunch and dinner Monday to Saturday.'
     url: 'https://reinspringdale.com/'
   - group: Downtown and Emma Avenue
     name: Casa Alejo
@@ -173,7 +178,7 @@ places:
     type: Winery
     area: East Guy Terry Road
     address: 6461 E Guy Terry Road
-    why: 'Wine tasting at a winery on the east side of town. Closed Mondays.'
+    why: 'Wine tasting at a vineyard and winery. Closed Mondays.'
     url: 'https://www.sassafrasspringsvineyard.com/wines-wine-tasting/'
   - group: 'Coffee, breakfast and sweets'
     name: Onyx Coffee Lab
@@ -201,7 +206,7 @@ places:
   - group: 'Coffee, breakfast and sweets'
     name: Susan's Restaurant
     kind: Restaurant
-    type: Southern breakfast and lunch
+    type: Southern cooking
     area: West Sunset
     address: 1440 W Sunset Avenue
     why: 'Southern-style classics like chicken fried steak and eggs, with daily specials.'
@@ -252,7 +257,7 @@ places:
     type: Mexican
     area: West Sunset
     address: 1075 W Sunset Avenue
-    why: 'Family recipes from Guanajuato: street tacos, tortas, burritos and pupusas, with salsas made fresh every day.'
+    why: 'Family recipes from Guanajuato: street tacos, tortas, burritos and pupusas, with salsas made fresh every day. Open daily from 9 AM.'
     url: 'https://www.taqueriaguanajuatonwa.com/'
   - group: Quick and casual
     name: Smith and Betts Barbecue

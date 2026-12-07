@@ -52,7 +52,7 @@ groups:
     also:
       - name: Bea & Bleux
         url: 'https://beaandbleux.com/'
-        tag: Boutique and home goods · West Emma
+        tag: Boutique · West Emma
         address: 117 W Emma Avenue
         kind: Store
       - name: Gem Adventures Rock Shop
@@ -154,7 +154,6 @@ places:
     name: J.B. Hunt Park
     kind: Park
     type: City park
-    area: Lake Springdale
     why: 'Walking paths, a mountain bike trail, a disc golf course, playgrounds and softball fields.'
     url: 'https://explorespringdale.com/trails-cycling/'
     tags:
@@ -163,8 +162,7 @@ places:
     name: Lake Springdale
     kind: Park
     type: Lake trail
-    area: By J.B. Hunt Park
-    why: A trail around the lake for walking and easy riding.
+    why: 'A trail for walking and easy riding, with lake views.'
     url: 'https://explorespringdale.com/trails-cycling/'
     tags:
       - free
@@ -172,7 +170,6 @@ places:
     name: Shaw Family Park
     kind: Park
     type: City park
-    area: Northwest Springdale
     why: 'Trails for walking, running and biking, with restrooms, picnic spots and play and fitness areas.'
     url: 'https://explorespringdale.com/trails-cycling/'
     tags:
