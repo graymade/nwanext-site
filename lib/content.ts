@@ -46,9 +46,26 @@ export type Article = {
 export type Update = { date: string; note: string };
 
 export type City = { slug: string; name: string; county: string; intro: string; lat: number; lon: number; featured: boolean };
-export type Guide = { slug: string; title: string; summary: string; order: number; html: string; answer?: string; lastChecked?: string; rows: GuideRow[] };
+export type Guide = {
+  slug: string; title: string; summary: string; order: number; html: string; answer?: string; lastChecked?: string; rows: GuideRow[];
+  // Place guides (where to eat, things to do): one town, a photo hero with a heading and one line, picks by situation, buckets in order, one row per place, short lists from tags and seasonal links.
+  city?: string; intro?: string; heading?: string; heroPhoto?: string; picksTitle?: string;
+  groups: GuideGroup[]; places: GuidePlace[]; picks: GuidePick[]; lists: GuideList[]; seeAlso: GuideLink[];
+};
 // A guide's listing rows (e.g. New Year's Eve by town): rendered as the list and as ItemList data, so the two never drift.
 export type GuideRow = { town: string; name: string; venue: string; address?: string; date: string; start?: string; time: string; price?: string; audience?: string; url: string; story?: string };
+// A place guide's row: one place in one bucket (group). `kind` is its schema.org type; `coming` places are not open yet and stay out of the search data.
+export type GuidePlace = { group: string; name: string; kind?: string; type?: string; area?: string; address?: string; town?: string; why?: string; price?: string; hours?: string; url: string; story?: string; coming?: boolean; tags: string[] };
+// A bucket: `short` names it in the jump links, `art` is an illustration in media/guides (no extension), `tint` its band colour (clay, moss, card, ink).
+export type GuideGroup = { name: string; short?: string; intro?: string; art?: string; tint?: string; also: GuideAlso[] };
+// A secondary place in a bucket ("Also check out"): name linked to its own site, a short tag ("Thai · SE Walton"). Open places only; `kind` is its schema.org type.
+export type GuideAlso = { name: string; url: string; tag?: string; address?: string; kind?: string };
+// A pick by situation ("Date night"), pointing at a place row by name.
+export type GuidePick = { situation: string; name: string; line: string };
+// A short list built from the rows that carry a tag (Free, Rainy day), linking to each row on the page.
+export type GuideList = { tag: string; title: string; intro?: string; art?: string; tint?: string };
+// A related link. `season` (MM-DD..MM-DD, may wrap the new year) shows it only inside that window each year.
+export type GuideLink = { href: string; text: string; note?: string; season?: string };
 export type ResourceLink = { name: string; url: string; city?: string; note?: string };
 export type ResourceGroup = { title: string; blurb: string; links: ResourceLink[] };
 
@@ -221,6 +238,19 @@ export function getGuides(): Guide[] {
         rows: (Array.isArray(data.rows) ? data.rows : [])
           .filter((r: any) => r && r.name && r.town && r.url && r.date)
           .map((r: any) => ({ ...r, date: String(r.date instanceof Date ? r.date.toISOString() : r.date).slice(0, 10), start: r.start ? String(r.start) : undefined })) as GuideRow[],
+        city: data.city ? String(data.city) : undefined,
+        intro: data.intro ? String(data.intro).trim() : undefined,
+        heading: data.heading ? String(data.heading).trim() : undefined,
+        heroPhoto: data.hero_photo ? String(data.hero_photo) : undefined,
+        picksTitle: data.picks_title ? String(data.picks_title) : undefined,
+        groups: (Array.isArray(data.groups) ? data.groups : []).filter((x: any) => x && x.name).map((x: any) => ({ name: String(x.name), short: x.short ? String(x.short) : undefined, intro: x.intro || x.note ? String(x.intro || x.note) : undefined, art: x.art ? String(x.art) : undefined, tint: x.tint ? String(x.tint) : undefined, also: (Array.isArray(x.also) ? x.also : []).filter((a: any) => a && a.name && a.url).map((a: any) => ({ name: String(a.name), url: String(a.url), tag: a.tag ? String(a.tag) : undefined, address: a.address ? String(a.address) : undefined, kind: a.kind ? String(a.kind) : undefined })) })),
+        places: (Array.isArray(data.places) ? data.places : [])
+          .filter((r: any) => r && r.name && r.group && r.url)
+          .map((r: any) => ({ ...r, coming: !!r.coming, tags: Array.isArray(r.tags) ? r.tags.map(String) : [] })) as GuidePlace[],
+        picks: (Array.isArray(data.picks) ? data.picks : []).filter((x: any) => x && x.situation && x.name).map((x: any) => ({ situation: String(x.situation), name: String(x.name), line: String(x.line || '') })),
+        // `lists` (older guides kept tag lists under `picks`, with a `note`).
+        lists: [...(Array.isArray(data.lists) ? data.lists : []), ...(Array.isArray(data.picks) ? data.picks : []).filter((x: any) => x && x.tag)].filter((x: any) => x && x.tag && x.title).map((x: any) => ({ tag: String(x.tag), title: String(x.title), intro: x.intro || x.note ? String(x.intro || x.note) : undefined, art: x.art ? String(x.art) : undefined, tint: x.tint ? String(x.tint) : undefined })),
+        seeAlso: (Array.isArray(data.see_also) ? data.see_also : []).filter((x: any) => x && x.href && x.text) as GuideLink[],
       };
     })
     .sort((a, b) => a.order - b.order);

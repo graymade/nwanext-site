@@ -57,7 +57,7 @@
 
   // ---------- popovers: place pickers and calendar menus under their buttons (pickers become a bottom sheet on phones)
   const SHEET = matchMedia('(max-width:640px)');
-  $$('[popover]').forEach((p) => {
+  $$('[popover]:not(.prlpop)').forEach((p) => { // the rail page's Sections sheet places itself (rail page, below)
     const b = $(`[popovertarget="${p.id}"]`); if (!b) return;
     p.addEventListener('beforetoggle', (e) => {
       if (e.newState !== 'open') return;
@@ -412,5 +412,35 @@
     let tmr; inp.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => { run(); history.replaceState(null, '', inp.value ? `?q=${encodeURIComponent(inp.value)}` : location.pathname); }, 120); });
     sform.addEventListener('submit', (ev) => { ev.preventDefault(); run(); });
     run(); if (!q0) inp.focus();
+  }
+  // ---------- rail page (lib/render/rail.ts): scrollspy marks the section crossing a line 35% down the screen; links scroll there (instant under reduced motion) and focus its heading.
+  // Back to top shows past the hero; the Sections button (below 1000px) shows past the hero and hides once the page body has scrolled away. Without JS the links are plain anchors.
+  const rail = $('[data-rail]');
+  if (rail) {
+    const links = $$('.toc a', rail), pop = $('#prl-pop'), hero = document.getElementById('top');
+    const secs = [...new Set(links.map((a) => a.hash.slice(1)))].map((id) => document.getElementById(id)).filter(Boolean);
+    const mark = (id) => links.forEach((a) => { if (a.hash === `#${id}`) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    let past = !hero, inBody = true;
+    const btn = () => rail.classList.toggle('showbtn', past && inBody);
+    if ('IntersectionObserver' in window) {
+      const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) mark(e.target.id); }), { rootMargin: '-35% 0px -64% 0px' });
+      secs.forEach((s) => spy.observe(s));
+      if (hero) new IntersectionObserver(([e]) => { past = !e.isIntersecting; rail.classList.toggle('scrolled', past); if (!past) mark(''); btn(); }).observe(hero);
+      new IntersectionObserver(([e]) => { inBody = e.isIntersecting; btn(); }, { rootMargin: '0px 0px -30% 0px' }).observe($('.prlm', rail));
+    } else rail.classList.add('scrolled', 'showbtn');
+    rail.addEventListener('click', (ev) => {
+      const a = ev.target.closest('a[href^="#"]');
+      if (!a || !rail.contains(a)) return;
+      const t = document.getElementById(a.hash.slice(1));
+      if (!t) return;
+      ev.preventDefault();
+      if (pop && pop.contains(a) && pop.hidePopover) { try { pop.hidePopover(); } catch {} }
+      const behavior = RM.matches ? 'auto' : 'smooth';
+      if (t.id === 'top') window.scrollTo({ top: 0, behavior }); else t.scrollIntoView({ behavior, block: 'start' });
+      const h = t.querySelector(t.id === 'top' ? 'h1' : 'h2');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+      if (t.id !== 'top') mark(t.id);
+      history.replaceState(null, '', a.hash);
+    });
   }
 })();

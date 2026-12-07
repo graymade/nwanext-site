@@ -1,5 +1,5 @@
 // Every page body as HTML. app/**/page.tsx files call these and wrap them in the shell.
-import { deHandle, getArticle, getGuides, getPhotos, getResources, getSite, slugify, type City } from '../content';
+import { deHandle, getArticle, getGuides, getPhotos, getResources, getSite, slugify, type City, type GuideAlso } from '../content';
 import { PLACES, TOPICS, placeBySlug, type Topic } from '../taxonomy';
 import { addDays } from '../now';
 import { B, CITIES, COUNTIES, I, all, comingSoon, badge, calMenu, cityUrl, countyOf, data, esc, ext, factsDl, img, label, lb, mark, INK, CLAY, more, news, openings, pastEvents, pick, pickMenu, save, short, showDay, split, today, townOpts, upcoming, wd, type V } from './kit';
@@ -9,6 +9,10 @@ import { countsOf, townData, townMap } from './towns';
 import { HOLIDAY_PATH, holidayHub, hubTowns, openingsFor } from '../hubs';
 import { comingSoonBlock, townSnapshot } from './hubs';
 import { creditLink } from './credit';
+import { railPage } from './rail';
+import { placeDirectionsUrl } from '../when';
+import media from '../media.json';
+const MEDIA = media as Record<string, unknown>;
 
 const latest = () => all().filter((v) => v.kind !== 'event');
 
@@ -72,12 +76,14 @@ export function town(c: City) {
   const base = ph?.src.replace(/\.[^.]+$/, '');
   const phImg = ph ? `<img src="${base}-1600.webp" srcset="${[480, 800, 1200, 1600].map((s) => `${base}-${s}.webp ${s}w`).join(', ')}" sizes="100vw" alt="${esc(ph.caption)}" fetchpriority="high">` : '';
   return shell({ cur: '/cities/', body: `<section class="thero ${ph ? 'photo' : 'plain'}">${phImg}<div class="copy wrap"><h1 class="split">${split(c.name)}</h1><p>${esc(c.intro)}</p><p class="cty">${esc(c.county)}</p></div></section>
-${mine.length ? townSnapshot(c) : ''}
+${mine.length ? townSnapshot(c) : ''}${townGuides(c, '\n')}
 ${nw.length ? `<section class="sec wrap rv tight">${secHead(`Changing in ${c.name}`)}<div class="around">${nw.map((v) => `<a href="${v.href}"><h3>${esc(v.title)}</h3><span>${v.posted}</span></a>`).join('')}</div></section>` : ''}
 ${recent.length ? `<section class="sec wrap rv tight">${secHead(`Recently in ${c.name}`)}<div class="spots">${recent.map((v) => spotCard(v, '30vw', '', '')).join('')}</div></section>` : ''}
 ${!mine.length ? `<section class="sec wrap rv tight"><p class="nothing">No stories from ${esc(c.name)} yet. Know something we should cover? ${B('Send a tip', { cls: 'clay sm', attrs: 'data-open="tip"' })}</p></section>` : ''}
 ${townsBlock(all(), 'More towns', 'h3')}${ph ? `<p class="wrap pcred">Top photo: ${esc(ph.caption)}. ${esc(ph.author)}, <a href="${esc(ph.license_url || ph.source)}" ${ext}>${esc(ph.license)}</a>. <a href="${esc(ph.source)}" ${ext}>Original</a></p>` : ''}` });
 }
+// The town's own evergreen guides (where to eat, things to do), as cards.
+const townGuides = (c: City, pre = '') => { const list = getGuides().filter((g) => g.city === c.name); return list.length ? `${pre}<section class="sec wrap rv tight">${secHead(`${c.name} guides`, ['/guides/', 'All guides'])}${guideCards(list.map((g) => ({ href: `/guides/${g.slug}/`, t: g.title, s: g.summary })))}</section>` : ''; };
 // Towns outside Benton and Washington counties: the old address points people to the towns page.
 export const outOfArea = (c: City) => shell({ cur: '/cities/', body: `${pghead(c.name, `NWA Next covers Benton and Washington counties now, so ${esc(c.name)} doesn’t have its own page anymore.`)}<section class="wrap rv"><p class="nothing">${B('See the towns we cover', { cls: 'clay', href: '/cities/', icon: I.arrow })}</p></section>`, tipsBand: false });
 
@@ -205,10 +211,70 @@ function guideRows(g: ReturnType<typeof getGuides>[number]) {
   const order = CITIES().map((c) => c.name), towns = [...new Set(g.rows.map((r) => r.town))].sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
   return towns.map((t) => `<h2 id="${slugify(t)}">${esc(t)}</h2><ul>${g.rows.filter((r) => r.town === t).sort((a, b) => (a.date + (a.start || '') < b.date + (b.start || '') ? -1 : 1)).map((r) => `<li><b><a href="${esc(r.url)}" ${ext}>${esc(r.name)}</a></b>${r.story ? ` (<a href="/news/${esc(r.story)}/">our story</a>)` : ''}<br>${esc([r.venue, r.address].filter(Boolean).join(', '))}. ${esc(longDay(r.date))}, ${esc(r.time)}.${r.price ? ` ${esc(r.price)}.` : ''}${r.audience ? ` ${esc(r.audience)}.` : ''}</li>`).join('')}</ul>`).join('');
 }
+// A place guide: photo hero, the answer, picks by situation, a band per bucket (art, heading, places in two columns, the first one larger),
+// short lists from tags, coming soon (names only), then good to know and related links. Wrapped in the rail page (rail.ts).
+type G = ReturnType<typeof getGuides>[number];
+type GP = G['places'][number];
+const md1 = (s: string) => esc(s).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+const inSeason = (season: string, day = today) => { const [a, b] = season.split('..'), md = day.slice(5); return a <= b ? md >= a && md <= b : md >= a || md <= b; };
+const TINTS = ['clay', 'moss', 'card', 'ink'];
+const stop = (x: string) => (/[.!?]$/.test(x) ? x : `${x}.`);
+// Decorative cut-paper art from media/guides. No file in the manifest, no image (never a broken one).
+const art = (name: string | undefined, sizes: string) => (name && MEDIA[`/media/guides/${name}.png`] ? img(`/media/guides/${name}.png`, sizes, 480) : '');
+const dot = '<span aria-hidden="true"> · </span>';
+function placeLi(g: G, p: GP, first = false) {
+  const maps = placeDirectionsUrl(p.name, p.address, p.town || g.city || '');
+  const meta = [p.type, p.area].filter(Boolean).join(' · ');
+  const why = [p.why, p.price, p.hours].filter(Boolean).map((x) => stop(x!)).join(' ');
+  const acts = [`<a href="${esc(maps)}" ${ext}>Directions</a>`, `<a href="${esc(p.url)}" ${ext}>Website</a>`, ...(p.story ? [`<a href="/news/${esc(p.story)}/">Our story</a>`] : [])].join(dot);
+  return `<li class="pl${first ? ' first' : ''}" id="${slugify(p.name)}"><h3><a href="${esc(p.url)}" ${ext}>${esc(p.name)}</a></h3>${meta ? `<p class="meta">${esc(meta)}</p>` : ''}${why ? `<p class="why">${md1(why)}</p>` : ''}<p class="acts">${acts}</p></li>`;
+}
+// "Also check out": more places in the bucket, name linked to its own site with a short tag, in columns that read top to bottom.
+const alsoList = (also: GuideAlso[] | undefined) => (also?.length ? `<div class="palso"><h3>Also check out</h3><ul>${also.map((a) => `<li><a href="${esc(a.url)}" ${ext}><b>${esc(a.name)}</b>${a.tag ? `<span>${esc(a.tag)}</span>` : ''}</a></li>`).join('')}</ul></div>` : '');
+const band = (id: string, tint: string, artName: string | undefined, h: string, intro: string | undefined, list: string, cls = '') =>
+  `<section class="pgband t-${tint}${cls}" id="${id}"><header>${art(artName, '(max-width:640px) 9rem, 11rem')}<div><h2>${esc(h)}</h2>${intro ? `<p>${md1(intro)}</p>` : ''}</div></header>${list}</section>`;
+function placeGuide(g: G) {
+  const city = g.city || '';
+  const byName = (n: string) => g.places.find((p) => p.name === n);
+  const ph = g.heroPhoto ? getPhotos().find((p) => p.slug === g.heroPhoto) : undefined;
+  const base = ph?.src.replace(/\.[^.]+$/, '');
+  const phImg = ph ? `<img src="${base}-1600.webp" srcset="${[480, 800, 1200, 1600].map((s) => `${base}-${s}.webp ${s}w`).join(', ')}" sizes="100vw" alt="${esc(ph.caption)}" fetchpriority="high">` : '';
+  const upd = g.lastChecked ? `<p class="upd">Updated <time datetime="${g.lastChecked}">${new Date(`${g.lastChecked}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' })}</time></p>` : '';
+  const hero = `<section class="thero ${ph ? 'photo' : 'plain'} pghero" id="top">${phImg}<div class="copy wrap"><h1>${esc(g.heading || g.title)}</h1>${g.intro ? `<p>${md1(g.intro)}</p>` : ''}${upd}</div></section>`;
+  const sections: { id: string; label: string }[] = [];
+  // Picks by situation
+  const picks = g.picks.map((k) => ({ ...k, p: byName(k.name) })).filter((k) => k.p && !k.p.coming);
+  const picksId = slugify(g.picksTitle || 'Our picks');
+  if (picks.length) sections.push({ id: picksId, label: g.picksTitle || 'Our picks' });
+  const picksHtml = picks.length ? `<section class="pgpicks" id="${picksId}"><h2>${esc(g.picksTitle || 'Our picks')}</h2><ol>${picks.map(({ situation, line, p }) => `<li><p class="sit">${esc(situation)}</p><h3><a href="${esc(p!.url)}" ${ext}>${esc(p!.name)}</a></h3><p class="why">${esc(line)}</p><p class="acts">${B('Directions', { cls: 'sm clay', href: placeDirectionsUrl(p!.name, p!.address, p!.town || city), attrs: ext })}<a class="pgweb" href="${esc(p!.url)}" ${ext}>Website</a></p></li>`).join('')}</ol></section>` : '';
+  // Bands, one per bucket (coming soon places get their own small section)
+  const names = [...g.groups.map((x) => x.name), ...g.places.map((p) => p.group)].filter((x, i, a) => a.indexOf(x) === i);
+  const groups = names.map((name) => ({ name, meta: g.groups.find((x) => x.name === name), list: g.places.filter((p) => p.group === name && !p.coming) })).filter((x) => x.list.length);
+  const bands = groups.map((x, i) => { const id = slugify(x.name); sections.push({ id, label: x.meta?.short || x.name }); return band(id, x.meta?.tint && TINTS.includes(x.meta.tint) ? x.meta.tint : TINTS[i % 4], x.meta?.art, x.name, x.meta?.intro, `<ul class="plist">${x.list.map((p, j) => placeLi(g, p, j === 0)).join('')}</ul>${alsoList(x.meta?.also)}`); }).join('');
+  // Short lists from tags (Free, Rainy day)
+  const lists = g.lists.map((k) => ({ ...k, list: g.places.filter((p) => !p.coming && p.tags.includes(k.tag)) })).filter((k) => k.list.length).map((k, i) => {
+    const id = slugify(k.title); sections.push({ id, label: k.title });
+    return band(id, k.tint && TINTS.includes(k.tint) ? k.tint : TINTS[(groups.length + i) % 4], k.art, k.title, k.intro, `<ul class="slist">${k.list.map((p) => `<li><a href="#${slugify(p.name)}">${esc(p.name)}</a>${p.type ? `<span>${esc(p.type)}</span>` : ''}</li>`).join('')}</ul>`, ' short');
+  }).join('');
+  // Coming soon: names only, out of the ItemList
+  const soon = g.places.filter((p) => p.coming);
+  const soonMeta = g.groups.find((x) => x.name === soon[0]?.group);
+  if (soon.length) sections.push({ id: 'coming-soon', label: 'Coming soon' });
+  const soonHtml = soon.length ? `<section class="pgsoon" id="coming-soon">${art(soonMeta?.art, '6rem')}<div><h2>Coming soon</h2><p>${esc(soonMeta?.intro || 'Not open yet. We’ll add them when they open.')}</p><ul>${soon.map((p) => `<li>${esc(p.name)}</li>`).join('')}</ul></div></section>` : '';
+  const links = g.seeAlso.filter((l) => !l.season || inSeason(l.season));
+  const info = `<section class="pginfo">${g.html ? `<div class="prose">${g.html}</div>` : ''}${links.length ? `<div class="pgmore"><h2 id="more">More for your plans</h2><ul>${links.map((l) => `<li><a href="${esc(l.href)}">${esc(l.text)}</a>${l.note ? `: ${esc(l.note)}` : ''}</li>`).join('')}</ul></div>` : ''}</section>`;
+  const jump = sections.length > 1 ? `<nav class="pgjump" aria-label="Sections">${sections.map((s) => `<a href="#${s.id}">${esc(s.label)}</a>`).join('')}</nav>` : '';
+  const lead = g.answer ? `<section class="pglead"><p class="ans">${esc(g.answer)}</p></section>` : '';
+  const main = `${lead}${picksHtml}${jump}${bands}${lists}${soonHtml}${info}`;
+  const credit = ph ? `<p class="wrap pcred">Top photo: ${esc(ph.caption)}. ${esc(ph.author)}, <a href="${esc(ph.license_url || ph.source)}" ${ext}>${esc(ph.license)}</a>. <a href="${esc(ph.source)}" ${ext}>Original</a></p>` : '';
+  return shell({ body: `${hero}${railPage({ main, sections, links: links.map((l) => ({ href: l.href, text: l.text })) })}${credit}` });
+}
+const guideLinks = (g: G) => { const list = g.seeAlso.filter((l) => !l.season || inSeason(l.season)); return list.length ? `<h2 id="more">More for your plans</h2><ul>${list.map((l) => `<li><a href="${esc(l.href)}">${esc(l.text)}</a>${l.note ? `: ${esc(l.note)}` : ''}</li>`).join('')}</ul>` : ''; };
 export function guide(slug: string) {
   const g = getGuides().find((x) => x.slug === slug)!;
-  const top = `${g.answer ? `<p>${esc(g.answer)}</p>` : ''}${g.lastChecked ? `<p><strong>Last checked:</strong> <time datetime="${g.lastChecked}">${esc(longDay(g.lastChecked).replace(/^\w+, /, ''))}</time></p>` : ''}`;
-  return shell({ body: `${pghead(g.title, esc(g.summary))}<section class="wrap rv reading"><div class="prose">${top}${guideRows(g)}${g.html}</div><aside class="rail"><h2>More guides</h2>${guideCards(guideList().filter((x) => x.href !== `/guides/${slug}/`).slice(0, 3))}</aside></section>` });
+  if (g.places.length) return placeGuide(g);
+  const top = `${g.answer ? `<p>${esc(g.answer)}</p>` : ''}${g.lastChecked ? `<p><strong>Last checked:</strong> <time datetime="${g.lastChecked}">${esc(longDay(g.lastChecked).replace(/^\w+, /, ''))}</time></p>` : ''}${g.intro ? `<p>${md1(g.intro)}</p>` : ''}`;
+  return shell({ body: `${pghead(g.title, esc(g.summary))}<section class="wrap rv reading"><div class="prose">${top}${guideRows(g)}${guideLinks(g)}${g.html}</div><aside class="rail"><h2>More guides</h2>${guideCards(guideList().filter((x) => x.href !== `/guides/${slug}/`).slice(0, 3))}</aside></section>` });
 }
 export function freeGuide() {
   const up = upcoming().filter((v) => v.free), past = pastEvents().filter((v) => v.free).slice(0, 9);

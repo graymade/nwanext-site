@@ -113,6 +113,87 @@ collections:
           - { name: audience, label: Who it's for, widget: string, required: false, hint: "e.g. Family-friendly, 21+, All ages" }
           - { name: url, label: Source link, widget: string }
           - { name: story, label: Our story (slug), widget: string, required: false }
+      - { name: city, label: Town (place guides), widget: string, required: false, hint: "e.g. Bentonville. Links the guide from that town's page and fills in the town in search data." }
+      - { name: heading, label: Page heading (place guides), widget: string, required: false, hint: "The big heading on the photo, e.g. Where to eat in Bentonville. The title above stays the browser and search title." }
+      - { name: hero_photo, label: Top photo (place guides), widget: string, required: false, hint: "A slug from Place photos (content/photos.json), e.g. bentonville-downtown. Credited under the page." }
+      - { name: intro, label: Line under the heading (place guides), widget: text, required: false, hint: One short line in plain words. }
+      - { name: picks_title, label: Picks heading (place guides), widget: string, required: false, hint: "e.g. If you only have one night" }
+      - name: picks
+        label: Picks (place guides)
+        widget: list
+        required: false
+        hint: "Three picks by situation. The name must match a place below exactly; its links come from that place."
+        summary: "{{situation}} · {{name}}"
+        fields:
+          - { name: situation, label: Situation, widget: string, hint: "e.g. Date night" }
+          - { name: name, label: Place name, widget: string }
+          - { name: line, label: One line, widget: string }
+      - name: groups
+        label: Sections (place guides)
+        widget: list
+        required: false
+        hint: "The order the sections show in. Each place picks one."
+        summary: "{{name}}"
+        fields:
+          - { name: name, label: Section, widget: string }
+          - { name: short, label: Short name for the section links, widget: string, required: false, hint: "e.g. 8th Street" }
+          - { name: intro, label: One line, widget: string, required: false }
+          - { name: art, label: Illustration, widget: string, required: false, hint: "A file name in media/guides without .png, e.g. r-coffee" }
+          - { name: tint, label: Band colour, widget: select, required: false, options: [clay, moss, card, ink] }
+          - name: also
+            label: Also check out
+            widget: list
+            required: false
+            hint: "More open places in this section, shown as linked names under the featured places. Name, the place's own link and a short tag."
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: url, label: Website, widget: string, hint: "The place's own site, or its official listing" }
+              - { name: tag, label: Tag, widget: string, required: false, hint: "Type and area, e.g. Thai · SE Walton" }
+              - { name: address, label: Street address, widget: string, required: false }
+              - { name: kind, label: Search type, widget: select, required: false, options: [Restaurant, CafeOrCoffeeShop, BarOrPub, Brewery, Bakery, IceCreamShop, FoodEstablishment, Museum, Park, TouristAttraction, Library, BookStore, SportsActivityLocation, LandmarksOrHistoricalBuildings, ArtGallery, MovieTheater, Store, BikeStore, TouristInformationCenter] }
+      - name: places
+        label: Places
+        widget: list
+        required: false
+        hint: "One row per place, in one section. Every row needs the place's own link. Facts only from the place's own site or an official listing."
+        summary: "{{group}} · {{name}}"
+        fields:
+          - { name: group, label: Section, widget: string }
+          - { name: name, label: Name, widget: string }
+          - { name: kind, label: Search type, widget: select, required: false, options: [Restaurant, CafeOrCoffeeShop, BarOrPub, Brewery, Bakery, IceCreamShop, FoodEstablishment, Museum, Park, TouristAttraction, Library, BookStore, SportsActivityLocation, LandmarksOrHistoricalBuildings, PlaceOfWorship, ArtGallery, MovieTheater, Store, BikeStore, TouristInformationCenter] }
+          - { name: type, label: What it is, widget: string, required: false, hint: "e.g. Ramen, Art museum" }
+          - { name: area, label: Area, widget: string, required: false, hint: "e.g. Downtown, 8th Street Market" }
+          - { name: address, label: Address as printed by the source, widget: string, required: false }
+          - { name: town, label: Town if not the guide's town, widget: string, required: false }
+          - { name: why, label: Why go or what to order, widget: text, required: false, hint: "One plain sentence, about 8 to 18 words: what it is and why you'd go. Facts only from the place's own site or our story." }
+          - { name: price, label: Price as printed, widget: string, required: false }
+          - { name: hours, label: Hours note (only if stable), widget: string, required: false }
+          - { name: url, label: Place's own link, widget: string }
+          - { name: story, label: Our story (slug), widget: string, required: false }
+          - { name: coming, label: Not open yet, widget: boolean, required: false, default: false }
+          - { name: tags, label: Tags, widget: list, required: false, hint: "e.g. free, rainy" }
+      - name: lists
+        label: Short lists from tags
+        widget: list
+        required: false
+        summary: "{{tag}} · {{title}}"
+        fields:
+          - { name: tag, label: Tag, widget: string }
+          - { name: title, label: Heading, widget: string }
+          - { name: intro, label: One line, widget: string, required: false }
+          - { name: art, label: Illustration, widget: string, required: false, hint: "A file name in media/guides without .png, e.g. t-free" }
+          - { name: tint, label: Band colour, widget: select, required: false, options: [clay, moss, card, ink] }
+      - name: see_also
+        label: Related links
+        widget: list
+        required: false
+        summary: "{{text}}"
+        fields:
+          - { name: href, label: Link, widget: string }
+          - { name: text, label: Text, widget: string }
+          - { name: note, label: Note, widget: string, required: false }
+          - { name: season, label: Season (MM-DD..MM-DD), widget: string, required: false, hint: "Shows only inside this window each year, e.g. 11-01..01-06" }
       - { name: body, label: Guide, widget: markdown }
 
   - name: settings
