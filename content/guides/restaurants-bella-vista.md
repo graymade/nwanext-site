@@ -6,7 +6,7 @@ order: 7
 city: Bella Vista
 intro: 'Dinner by the lake, pizza after a round of golf and a bakery for breakfast. Our favorites, sorted by what you are in the mood for.'
 answer: 'Bella Vista''s restaurants are spread out, many of them at the golf courses and in shopping centers like Cunningham Corner and Sugar Creek Center. For dinner with a lake view, try Lakepoint on Loch Lomond. For Italian, Bella''s Table. For pizza, Gusano''s or Highlands Pub & Patio. For breakfast, Table à Pain. After a ride, Ozzy''s Ride + Dine at OZ Trails Bike Park, or Gear Garden at Blowing Springs Park in season.'
-last_checked: '2026-12-07'
+last_checked: '2026-12-08'
 picks_title: If you only have one night
 picks:
   - situation: Dinner by the lake
@@ -25,36 +25,20 @@ groups:
     art: r-date
     tint: clay
   - name: Around town
-    intro: 'Italian, pizza, Mexican and Chinese, most of it in the shopping centers.'
+    intro: 'Italian, pizza and Mexican, most of it in the shopping centers.'
     art: r-quick
     tint: moss
     also:
       - name: El Pueblito
-        url: 'https://www.discoverbellavistaar.com/eats/el-pueblito'
+        url: 'https://www.elpueblitonwa.com/locations/bella-vista'
         tag: Mexican · Forest Hills Blvd
-        address: 1705 Forest Hills Blvd
-        kind: Restaurant
-      - name: Rosita's Mexican Restaurant
-        url: 'https://www.discoverbellavistaar.com/eats/rositas-mexican-restaurant'
-        tag: Tex-Mex · Bella Vista Way
-        address: 1889 Bella Vista Way
-        kind: Restaurant
-      - name: Top China
-        url: 'https://www.discoverbellavistaar.com/eats/top-china'
-        tag: American Chinese · Sugar Creek Center
-        address: 32 Sugar Creek Shopping Center
+        address: 1707 Forest Hills Blvd
         kind: Restaurant
   - name: 'Coffee, breakfast and sweets'
     short: Coffee and sweets
     intro: Start the day here.
     art: r-coffee
     tint: card
-    also:
-      - name: Vagabond Coffee Bar
-        url: 'https://www.discoverbellavistaar.com/eats/vagabond-coffee-bar'
-        tag: Coffee · Sugar Creek Center
-        address: 34 Sugar Creek Center
-        kind: CafeOrCoffeeShop
   - name: By the trails
     short: By the trails
     intro: Food and a drink close to the trailheads.
