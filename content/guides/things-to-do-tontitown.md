@@ -23,9 +23,9 @@ groups:
     intro: 'Spaghetti, fried chicken and homemade pasta, plus pizza, along Henri de Tonti Boulevard.'
     art: r-quick
     tint: clay
-  - name: Wine and the farm market
-    short: Wine and market
-    intro: 'Local grapes, fresh bread and produce from the family farms.'
+  - name: Wine, bread and sweets
+    short: Wine and sweets
+    intro: 'Local grapes, fresh bread from the family farms and gourmet popcorn.'
     art: r-date
     tint: moss
   - name: History and the park
@@ -100,7 +100,7 @@ places:
     address: 1094 E Henri de Tonti Blvd
     why: 'Chicago-style pizza on the east end of town, near Har-Ber. Open every day from 11 AM.'
     url: 'https://gusanos.pizza/springdale/'
-  - group: Wine and the farm market
+  - group: Wine, bread and sweets
     name: Tontitown Winery
     kind: Winery
     type: Winery and bistro
@@ -109,7 +109,7 @@ places:
     url: 'https://www.tontitownwinery.com/'
     tags:
       - rainy
-  - group: Wine and the farm market
+  - group: Wine, bread and sweets
     name: Ranalli Farms Produce & Bakery
     kind: Store
     type: Farm market and bakery
@@ -119,6 +119,14 @@ places:
     url: 'https://ranallifarms.com/produce-bakery/'
     tags:
       - rainy
+  - group: Wine, bread and sweets
+    name: Hill City Popcorn Co.
+    kind: Store
+    type: Gourmet popcorn
+    area: East Henri de Tonti
+    address: 1345 E Henri de Tonti Blvd
+    why: 'Small-batch gourmet popcorn in 24 flavors, popped by hand since 2015, plus gift boxes and tins. The Tontitown shop opened in 2026.'
+    url: 'https://www.hillcitypopcorn.com/'
   - group: History and the park
     name: Tontitown Historical Museum
     kind: Museum
