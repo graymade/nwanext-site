@@ -54,7 +54,7 @@ groups:
   - name: The Illinois River and the trails
     short: River and trails
     intro: 'Paddle, ride or walk. Check river levels before you go.'
-    art: t-trails
+    art: t-river
     tint: ink
   - name: Seasonal
     intro: Here part of the year. Check dates before you go.
