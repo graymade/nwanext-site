@@ -826,6 +826,8 @@ html.js .rv.in{opacity:1;translate:0 0}
 .gtl{position:relative;z-index:1;list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;font-weight:650}
 .gtl a{display:inline-flex;align-items:center;min-block-size:2.75rem;text-decoration-line:underline;text-decoration-thickness:1.5px;text-underline-offset:.3em;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);transition:text-decoration-color .2s var(--ease-out),color .2s var(--ease-out)}
 .gtl a:active{color:var(--clay-tx)}
+.stl-intro{color:var(--muted);margin-block-start:-.5rem}
+.stl{font-size:1.15rem;gap:.25rem 1.6rem}
 .gtopic:active{scale:.99}
 @media (hover:hover) and (pointer:fine){
  .gtopic:has(h3 a:hover) img{rotate:-4deg;scale:1.04}

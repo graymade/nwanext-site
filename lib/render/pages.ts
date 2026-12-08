@@ -204,7 +204,7 @@ const guideCards = (list: { href: string; t: string; s: string }[]) => `<div cla
 const directory = () => { const { groups } = getResources(); return `<section class="sec wrap rv dir" id="directory">${secHead('Local directory')}<nav class="anchors" aria-label="Directory sections">${groups.map((g) => `<a href="#${slugify(g.title)}">${esc(g.title)}</a>`).join('')}</nav>
 ${groups.map((g) => `<section class="dgroup" id="${slugify(g.title)}"><div><h3>${esc(g.title)}</h3><p>${esc(g.blurb)}</p></div><ul class="dlinks">${g.links.map((l) => `<li><a href="${esc(l.url)}" ${ext}><b>${esc(l.name)}</b>${l.note || l.city ? `<span>${esc(l.note || l.city || '')}</span>` : ''}</a></li>`).join('')}</ul></section>`).join('')}
 <p class="nothing">Missing something useful? ${B('Suggest a link', { cls: 'line sm', attrs: 'data-open="tip"' })}</p></section>`; };
-export const guides = () => shell({ cur: '/guides/', body: `${pghead('Guides and resources', esc(getResources().intro))}${guideTopics('h2', false)}<section class="sec wrap rv">${secHead('More guides')}${guideCards(guideList().filter((g) => !TOPIC_HREFS().has(g.href)))}</section>${directory()}` });
+export const guides = () => shell({ cur: '/guides/', body: `${pghead('Guides and resources', esc(getResources().intro))}${guideTopics('h2', false)}${smallTowns()}<section class="sec wrap rv">${secHead('More guides')}${guideCards(guideList().filter((g) => !TOPIC_HREFS().has(g.href) && !smallTownGuides().some((x) => g.href === `/guides/${x.slug}/`)))}</section>${directory()}` });
 // A guide with listing rows: the answer first, then the rows by town (north to south), then the guide's own text.
 const longDay = (key: string) => new Date(`${key}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
 function guideRows(g: ReturnType<typeof getGuides>[number]) {
@@ -225,10 +225,15 @@ const art = (name: string | undefined, sizes: string) => (name && MEDIA[`/media/
 // Guide topics (home and /guides/): one card per kind of guide, with a link per town, so it grows as towns get guides.
 const placeGuides = (kind: 'restaurants' | 'things-to-do') => { const order = CITIES().map((c) => c.name);
   return getGuides().filter((g) => g.slug.startsWith(`${kind}-`) && g.city).sort((a, b) => order.indexOf(a.city!) - order.indexOf(b.city!)); };
+// Smaller towns get one things-to-do guide that also covers where to eat; they list on /guides/ instead of the home cards.
+const smallTownGuides = () => { const eatTowns = new Set(placeGuides('restaurants').map((g) => g.city)); return placeGuides('things-to-do').filter((g) => !eatTowns.has(g.city)); };
+const smallTowns = () => { const list = smallTownGuides(); return list.length ? `<section class="sec wrap rv" id="smaller-towns">${secHead('Smaller towns')}<p class="stl-intro">Where to eat and what to do, one page per town.</p><ul class="gtl stl">${list.map((g) => `<li><a href="/guides/${g.slug}/">${esc(g.city!)}</a></li>`).join('')}</ul></section>` : ''; };
 type GTopic = { href: string; t: string; s: string; art: string; tint: string; links: { href: string; t: string }[] };
 const guideTopicList = (): GTopic[] => {
   const town = (kind: 'restaurants' | 'things-to-do') => placeGuides(kind).map((g) => ({ href: `/guides/${g.slug}/`, t: g.city! }));
-  const eat = town('restaurants'), todo = town('things-to-do'), h = holidayHub(), md = today.slice(5);
+  const eatTowns = new Set(placeGuides('restaurants').map((g) => g.city));
+  const more = smallTownGuides().length ? [{ href: '/guides/#smaller-towns', t: 'More towns' }] : [];
+  const eat = town('restaurants'), todo = [...placeGuides('things-to-do').filter((g) => eatTowns.has(g.city)).map((g) => ({ href: `/guides/${g.slug}/`, t: g.city! })), ...more], h = holidayHub(), md = today.slice(5);
   const nye = getGuides().find((g) => g.slug === 'new-years-eve-nwa') && md >= '12-01' ? [{ href: '/guides/new-years-eve-nwa/', t: 'New Year’s Eve' }] : [];
   const T: GTopic[] = [];
   if (eat.length) T.push({ href: eat.length === 1 ? eat[0].href : '/guides/#where-to-eat', t: 'Where to eat', s: 'Our favorite restaurants by town, sorted by mood, with directions.', art: 'r-downtown', tint: 'clay', links: eat });
