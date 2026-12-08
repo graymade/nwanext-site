@@ -6,8 +6,12 @@ category: Arts & Music
 event_date: '2026-12-13'
 summary: >-
   NWA Film Club's free winter showcase of 11 local short films is Sunday, Dec.
-  13 at TheatreSquared in Fayetteville, doors at 6 PM, films at 7 PM.
+  13 at TheatreSquared in Fayetteville, with music from 6 PM and films at 7 PM.
 updates:
+  - date: '2026-12-08'
+    note: >-
+      A pre-show set from composer and sound artist Amos Cochran now opens the
+      night, with music from 6 PM.
   - date: '2026-12-05'
     note: >-
       The lineup grew to eleven local short films, up from the ten first
@@ -35,7 +39,7 @@ synced_from: 'instagram:Dgcph08j4x9'
 ---
 Eleven local short films, one night, zero dollars. 🎬
 
-NWA Film Club's winter showcase takes over the third floor at TheatreSquared on Sunday, Dec 13. Doors and social hour at 6 PM, films roll at 7 PM, with a pop-up bar right outside the screening room.
+NWA Film Club's winter showcase takes over the third floor at TheatreSquared on Sunday, Dec 13. Doors and social hour at 6 PM, with a pre-show set from Amos Cochran, films roll at 7 PM, with a pop-up bar right outside the screening room.
 
 Free, and it runs about two hours with a short intermission.
 
