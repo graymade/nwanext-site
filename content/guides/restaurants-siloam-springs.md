@@ -4,6 +4,7 @@ heading: Where to eat in Siloam Springs
 summary: 'Where to eat in Siloam Springs, from wood-fired pizza and an Irish pub on Broadway to coffee, steaks and Thai along Highway 412. Picks by mood, with directions.'
 order: 8
 city: Siloam Springs
+hero_photo: siloam-springs-downtown-park
 intro: 'Pizza and a pub on Broadway, coffee and records on Main Street, steaks and Thai out on Highway 412. Our favorites, sorted by what you are in the mood for.'
 answer: 'Most of Siloam Springs'' sit-down restaurants are downtown on Broadway and Main Street, or out along Highway 412. Downtown, try Fratelli''s Wood-Fired Pizzeria, Kilroy Public House or The Park House Kitchen + Bar. For coffee, Pour Jon''s. For a Siloam Springs classic, Barnett''s Dairyette, or Callahan''s Steak House for steaks.'
 last_checked: '2026-12-07'

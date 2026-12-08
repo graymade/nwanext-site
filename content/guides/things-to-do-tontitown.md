@@ -4,6 +4,7 @@ heading: Things to do in Tontitown
 summary: 'Things to do in Tontitown, from spaghetti and fried chicken at the Venesian Inn to the winery, the history museum and the Grape Festival. Where to eat and what to do in one day.'
 order: 10.13
 city: Tontitown
+hero_photo: tontitown-st-joseph-church
 intro: 'An Italian farm town on Highway 412, with spaghetti dinners, a family winery, a history museum and the Grape Festival.'
 answer: 'Tontitown was settled by Italian farming families in the 1890s, and the food still shows it. Eat spaghetti and fried chicken at the Venesian Inn, open since 1947, or homemade pasta at Mama Z''s Cafe. Taste wine made from Tontitown grapes at Tontitown Winery, and shop the bakery and produce at Ranalli Farms. Learn the town''s story at the Tontitown Historical Museum, walk Harry Sbanotto Park next door, and plan a return trip for the Tontitown Grape Festival.'
 last_checked: '2026-12-08'
@@ -21,7 +22,7 @@ picks:
 groups:
   - name: Where to eat
     intro: 'Spaghetti, fried chicken and homemade pasta, plus pizza, along Henri de Tonti Boulevard.'
-    art: r-quick
+    art: r-italian
     tint: clay
   - name: Wine, bread and sweets
     short: Wine and sweets
@@ -35,7 +36,7 @@ groups:
     tint: card
   - name: Seasonal
     intro: Here part of the year. Check dates before you go.
-    art: t-seasonal
+    art: t-market
     tint: ink
 lists:
   - tag: free

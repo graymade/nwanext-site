@@ -4,6 +4,7 @@ heading: Where to eat in Bella Vista
 summary: 'Bella Vista restaurants, from dinner on Loch Lomond and golf course pubs to pizza, coffee and food near the trails, with directions.'
 order: 7
 city: Bella Vista
+hero_photo: bella-vista-tanyard-creek
 intro: 'Dinner by the lake, pizza after a round of golf and a bakery for breakfast. Our favorites, sorted by what you are in the mood for.'
 answer: 'Bella Vista''s restaurants are spread out, many of them at the golf courses and in shopping centers like Cunningham Corner and Sugar Creek Center. For dinner with a lake view, try Lakepoint on Loch Lomond. For Italian, Bella''s Table. For pizza, Gusano''s or Highlands Pub & Patio. For breakfast, Table à Pain. After a ride, Ozzy''s Ride + Dine at OZ Trails Bike Park, or Gear Garden at Blowing Springs Park in season.'
 last_checked: '2026-12-08'

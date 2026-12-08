@@ -4,6 +4,7 @@ heading: Things to do in Farmington
 summary: 'Things to do in Farmington, from Creekside Park and the Saturday farmers market to Briar Rose Bakery, a food truck park and a new popcorn and soda shop. Where to eat and what to do in one day.'
 order: 10.18
 city: Farmington
+hero_photo: farmington-library
 intro: 'Just west of Fayetteville, with a big creekside park, a cottage bakery, a food truck park on Main Street and a farmers market every summer Saturday.'
 answer: 'Start at Briar Rose Bakery & Deli on Main Street for cinnamon rolls, then spend the afternoon at Creekside Park, with trails, playgrounds, pickleball and a disc golf course. For dinner, pick a truck at Pedal Park NWA and a drink at its taproom, or get pizza at Jim''s Razorback Pizza. Mountainside Artisan Popcorn & Soda Shoppe opened on Yukon Way in 2026. From May to September, the Farmington Farmers Market fills Creekside Park on Saturday mornings.'
 last_checked: '2026-12-08'
@@ -37,7 +38,7 @@ groups:
     tint: ink
   - name: Seasonal
     intro: Here part of the year. Check dates before you go.
-    art: t-seasonal
+    art: t-market
     tint: clay
 lists:
   - tag: free

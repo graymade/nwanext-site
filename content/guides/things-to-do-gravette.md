@@ -4,6 +4,7 @@ heading: Things to do in Gravette
 summary: 'Things to do in Gravette, from a candy and hardware store and a jet in Kindley Park to Hiwasse barbecue, disc golf, trails and the city pool. Picks for one day, with directions.'
 order: 10.02
 city: Gravette
+hero_photo: gravette-kindley-park
 intro: 'A jet in the town park, a hardware store full of candy, a general store and barbecue in Hiwasse, and parks with disc golf, trails and a pool.'
 answer: 'Start downtown at Kindley Park, where a T-33 jet honors World War I ace Field Kindley, then browse the candy, sodas and toys at Can Do! Hardware. Drive out to Hiwasse, part of Gravette, for local meats and cheeses at Hiwasse Mercantile and brisket at Smith and Betts Barbecue. Play the 9-hole disc golf course at Old Town Park, walk the 1.4-mile trail loop through town, or swim at the Gravette Pool and Splash Park in summer.'
 last_checked: '2026-12-08'
@@ -46,7 +47,7 @@ groups:
         kind: Park
   - name: Seasonal
     intro: Here part of the year. Check dates before you go.
-    art: t-seasonal
+    art: t-market
     tint: ink
 lists:
   - tag: free

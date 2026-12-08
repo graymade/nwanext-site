@@ -4,6 +4,7 @@ heading: Things to do in Centerton
 summary: 'Things to do in Centerton, from Marrs Mercantile on Main Street and a coffee truck to parks with a splash pad, a pump track and a state fish hatchery known for shorebirds. Picks for one day, with directions.'
 order: 10.05
 city: Centerton
+hero_photo: centerton-city-hall
 intro: 'A shop in a restored bank building on Main Street, a coffee truck, and parks with a splash pad, a pump track and dog parks.'
 answer: 'Start on Main Street at Marrs Mercantile, a shop in the 1905 Centerton Bank building. Get coffee at The Wicked Bean, a coffee truck on Highway 72, and dinner at El Pueblito. With kids, go to McKissic Station Park for the splash pad and disc golf, or Cornerwoods Park, which is built for every ability. Ride the Centerton Pump Track, or look for shorebirds at the Charlie Craig State Fish Hatchery.'
 last_checked: '2026-12-08'

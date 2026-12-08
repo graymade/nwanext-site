@@ -4,6 +4,7 @@ heading: Things to do in Lowell
 summary: 'Things to do in Lowell, from two breweries and a comedy club to bowling, mini golf, golf simulators and the Razorback Greenway. Picks for one day, with directions.'
 order: 10.09
 city: Lowell
+hero_photo: lowell-city-hall
 intro: 'Two breweries, a comedy club, 36 holes of mini golf, bowling and laser tag, and the Razorback Greenway between Rogers and Springdale.'
 answer: 'Lowell sits between Rogers and Springdale on the Razorback Greenway. Get coffee at Bean Me Up Espresso on Bloomington Street, then play 36 holes at Golf Mountain Mini Golf or bowl, ride bumper cars and play laser tag at Fast Lane Entertainment. Hit balls at the First Tee range or play a simulator round at Cartpath Social. At night, have a house beer at The Fermentary Public House or GoatLab Brewery, and catch a show at The Grove Comedy Club next door to GoatLab.'
 last_checked: '2026-12-08'

@@ -4,6 +4,7 @@ heading: Things to do in Siloam Springs
 summary: 'Things to do in Siloam Springs, from a free history museum and parks along Sager Creek to the kayak park and mountain bike trails. Picks for one day, with directions.'
 order: 8.1
 city: Siloam Springs
+hero_photo: siloam-springs-downtown-park
 intro: 'A free history museum, a kayak park on the Illinois River, mountain bike trails and a downtown along Sager Creek.'
 answer: 'Start downtown at the Siloam Springs Museum, which is free, then walk Broadway and Main Street. Memorial Park and the Dogwood Springs Trail follow Sager Creek through town. To get outside, paddle the Siloam Springs Kayak Park on the Illinois River, or ride the trails at City Lake Park or the Sager Creek Mountain Bike Trail at John Brown University.'
 last_checked: '2026-12-07'
@@ -58,7 +59,7 @@ groups:
     tint: ink
   - name: Seasonal
     intro: Here part of the year. Check dates before you go.
-    art: t-seasonal
+    art: t-market
     tint: clay
 lists:
   - tag: free

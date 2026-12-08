@@ -4,6 +4,7 @@ heading: Things to do in Gentry
 summary: 'Things to do in Gentry, from pies at The Wooden Spoon and African coffee on Main Street to disc golf, a splash pad, a nature park and bald eagles in winter. Picks for one day, with directions.'
 order: 10.07
 city: Gentry
+hero_photo: gentry-main-street
 intro: 'Pies and home cooking, African coffee and a bookstore on Main Street, a city park with disc golf and a splash pad, and eagles nearby in winter.'
 answer: 'Have lunch and a slice of pie at The Wooden Spoon, open for home cooking for more than 20 years. On Main Street, try African coffee, cacao and tea at Asami CoCoTea & Coffee Lab, and browse new and used books at All Too Novel inside The Coffee House & More. Gentry City Park has disc golf, a walking trail and a splash pad in summer, and Flint Creek Nature Park has a pond and a trail. From October to March, bald eagles winter at SWEPCO Lake, on the Eagle Watch Nature Trail near town.'
 last_checked: '2026-12-08'

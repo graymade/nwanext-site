@@ -4,6 +4,7 @@ heading: Things to do in Johnson
 summary: 'Things to do in Johnson, from Wright''s Barbecue and brunch at Johnson Square to coffee on Main Drive and the Razorback Greenway. Where to eat and what to do in one day.'
 order: 10.14
 city: Johnson
+hero_photo: johnson-mill
 intro: 'A small city between Springdale and Fayetteville, with barbecue, a brunch spot from the Onyx Coffee team, bagels and pizza, and the Razorback Greenway running through.'
 answer: 'Johnson is small, but it eats well. Get pit-smoked barbecue at Wright''s Barbecue on Main Drive, tacos and margaritas at La Media Luna, and big slices at Pizzeria Ruby in Johnson Square. For breakfast, try brunch at Hail Fellow Well Met, bagels at Ozark Mountain Bagel or coffee at Confident Coffee Roasters. Then walk or ride the Razorback Greenway, which runs through town, or take the kids to Johnson City Park.'
 last_checked: '2026-12-08'

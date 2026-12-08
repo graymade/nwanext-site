@@ -4,6 +4,7 @@ heading: Things to do in Prairie Grove
 summary: 'Things to do in Prairie Grove, from the Civil War battlefield state park and its free museum to homestyle cooking, coffee and city parks. Where to eat and what to do in one day.'
 order: 10.21
 city: Prairie Grove
+hero_photo: prairie-grove-battlefield
 intro: 'A Civil War battlefield with a free museum, a Main Street cafe with live music, homestyle cooking and parks along Muddy Fork Creek.'
 answer: 'Start at Prairie Grove Battlefield State Park, one of the most intact Civil War battlefields in the country, with a free museum in Hindman Hall and walking and driving tours of the 1862 battle. Have breakfast or lunch at Magnolia House on Buchanan Street, homestyle cooking at Coyle''s Family Restaurant or pizza at Jim''s Razorback Pizza. Walk the trails at Muddy Fork Park, and come back Labor Day weekend for the Clothesline Fair.'
 last_checked: '2026-12-08'
@@ -22,7 +23,7 @@ groups:
   - name: The battlefield
     short: Battlefield
     intro: 'Where the last major Civil War battle in Northwest Arkansas was fought, on December 7, 1862.'
-    art: t-museums
+    art: t-cannon
     tint: clay
   - name: Where to eat
     intro: 'Breakfast and coffee on Buchanan Street, homestyle plates and pizza.'
@@ -35,7 +36,7 @@ groups:
     tint: card
   - name: Seasonal
     intro: Here part of the year. Check dates before you go.
-    art: t-seasonal
+    art: t-market
     tint: ink
 lists:
   - tag: free

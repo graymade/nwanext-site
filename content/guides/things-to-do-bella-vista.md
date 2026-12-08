@@ -4,6 +4,7 @@ heading: Things to do in Bella Vista
 summary: 'Things to do in Bella Vista, from mountain bike trails and golf to Cooper Chapel and the history museum. Picks for one day, with directions.'
 order: 7.1
 city: Bella Vista
+hero_photo: bella-vista-tanyard-creek
 intro: 'More than 100 miles of trails, seven golf courses, a glass chapel in the woods and a bike park with a chairlift.'
 answer: 'Bella Vista is built for the outdoors. Ride or hike the Back 40, Little Sugar and Blowing Springs trails, more than 100 miles together inside the city, or take the chairlift at OZ Trails Bike Park. Play one of the POA''s seven golf courses, all open to the public. Then visit the Mildred B. Cooper Memorial Chapel, a glass and steel chapel by Fay Jones, and the free Bella Vista Historical Museum.'
 last_checked: '2026-12-07'
@@ -66,7 +67,7 @@ groups:
         kind: TouristAttraction
   - name: Seasonal
     intro: Here part of the year. Check dates before you go.
-    art: t-seasonal
+    art: t-market
     tint: clay
 lists:
   - tag: free
