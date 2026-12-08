@@ -390,6 +390,32 @@
     "title": "Streetside in Greenland, AR.jpg"
   },
   {
+    "slug": "pea-ridge-downtown",
+    "src": "/media/places/pea-ridge-downtown.jpg",
+    "width": 1600,
+    "height": 1067,
+    "city": "Pea Ridge",
+    "caption": "Historic downtown Pea Ridge",
+    "author": "Melodibit",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:PeaRidgeHistoricCommercialDistrictAR.JPG",
+    "title": "PeaRidgeHistoricCommercialDistrictAR.JPG"
+  },
+  {
+    "slug": "centerton-city-hall",
+    "src": "/media/places/centerton-city-hall.jpg",
+    "width": 1600,
+    "height": 1200,
+    "city": "Centerton",
+    "caption": "Centerton City Hall",
+    "author": "Brandonrush",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Centerton,_Arkansas_City_Hall.jpg",
+    "title": "Centerton, Arkansas City Hall.jpg"
+  },
+  {
     "slug": "beaver-lake",
     "src": "/media/places/beaver-lake.jpg",
     "width": 1600,
