@@ -20,7 +20,7 @@ picks:
     line: 'Disc golf, a walking trail and pavilions on West Main Street, with a splash pad in summer.'
 groups:
   - name: Main Street
-    intro: 'Coffee, books and the library within a block of each other.'
+    intro: 'Coffee, books and the library on East Main Street.'
     art: t-downtown
     tint: clay
     also:

@@ -1,43 +1,39 @@
 ---
 title: Things to do in Centerton
 heading: Things to do in Centerton
-summary: 'Things to do in Centerton, from Marrs Mercantile and a bakery on Main Street to parks with a splash pad, a pump track and a bird-filled fish hatchery. Picks for one day, with directions.'
+summary: 'Things to do in Centerton, from Marrs Mercantile on Main Street and a coffee truck to parks with a splash pad, a pump track and a state fish hatchery known for shorebirds. Picks for one day, with directions.'
 order: 10.05
 city: Centerton
-intro: 'A restored bank building on Main Street, cinnamon rolls next door, a coffee truck and parks with a splash pad, a pump track and dog parks.'
-answer: 'Start on Main Street at Marrs Mercantile, a shop in the 1905 Centerton Bank building, and Challalujah Bakery next door for cinnamon rolls and challah. Get coffee at The Wicked Bean, a coffee truck on Highway 72, and dinner at El Pueblito. With kids, go to McKissic Station Park for the splash pad and disc golf, or Cornerwoods Park, which is built for every ability. Ride the Centerton Pump Track, or walk the ponds at the Charlie Craig State Fish Hatchery to watch birds.'
+intro: 'A shop in a restored bank building on Main Street, a coffee truck, and parks with a splash pad, a pump track and dog parks.'
+answer: 'Start on Main Street at Marrs Mercantile, a shop in the 1905 Centerton Bank building. Get coffee at The Wicked Bean, a coffee truck on Highway 72, and dinner at El Pueblito. With kids, go to McKissic Station Park for the splash pad and disc golf, or Cornerwoods Park, which is built for every ability. Ride the Centerton Pump Track, or look for shorebirds at the Charlie Craig State Fish Hatchery.'
 last_checked: '2026-12-08'
 picks_title: If you only have a day
 picks:
   - situation: Start with coffee
     name: The Wicked Bean
     line: 'A full coffee shop in a trailer on Highway 72, with beans it roasts itself. Closed Sundays.'
-  - situation: Walk Main Street
+  - situation: Shop on Main Street
     name: Marrs Mercantile
     line: 'Home goods, books and gifts in the restored 1905 Centerton Bank building. Closed Sundays.'
   - situation: Let the kids play
     name: McKissic Station Park
     line: 'The city splash pad, a covered playground, a walking trail and disc golf.'
 groups:
-  - name: Main Street
-    intro: 'A shop in the old bank, a bakery next door and pizza across the street.'
+  - name: Shop, coffee and dinner
+    short: Shop and eat
+    intro: 'A shop in the old bank, coffee in the morning and Mexican food at night.'
     art: t-downtown
     tint: clay
     also:
       - name: Outlaw Pizza Co.
         url: 'https://outlaw-pizza.square.site/'
-        tag: Scratch-made pizza · North Main Street
-        address: 290 N Main St
+        tag: Scratch-made pizza · West Centerton Boulevard
+        address: 439 W Centerton Blvd
         kind: Restaurant
-  - name: Where to eat and coffee
-    short: Eat and coffee
-    intro: 'Coffee in the morning, Mexican food at night.'
-    art: r-coffee
-    tint: moss
   - name: Parks and kids
     intro: 'Playgrounds, a splash pad, ponds and two big dog parks.'
     art: t-parks
-    tint: card
+    tint: moss
     also:
       - name: Keller Road Dog Park
         url: 'https://centertonar.gov/departments/public_works_department/parks_division.php'
@@ -51,9 +47,9 @@ groups:
         kind: Park
   - name: Bikes and birds
     short: Bikes and birds
-    intro: 'A pump track, a BMX trail and ponds full of shorebirds.'
+    intro: 'A pump track, a BMX trail and a hatchery known for shorebirds.'
     art: t-trails
-    tint: ink
+    tint: card
 lists:
   - tag: free
     title: Free things to do
@@ -75,7 +71,7 @@ see_also:
   - href: /cities/centerton/
     text: The Centerton town page
 places:
-  - group: Main Street
+  - group: Shop, coffee and dinner
     name: Marrs Mercantile
     kind: Store
     type: Shop
@@ -83,15 +79,7 @@ places:
     address: 289 N Main St
     why: 'Home goods, books, clothing and gifts, many made by artisans, in the 1905 Centerton Bank building, restored by Dave and Jenny Marrs. The patio looks over a play garden for kids. Monday to Friday 10 AM to 5 PM, Saturday until 6 PM.'
     url: 'https://www.marrsmercantile.com/pages/visit-us'
-  - group: Main Street
-    name: Challalujah Bakery
-    kind: Bakery
-    type: Bakery
-    area: North Main Street
-    address: 271 N Main St
-    why: 'Cinnamon rolls, honey challah, babka, sourdough and rye bread made with organic ingredients, plus keto treats that are gluten free and sugar free. Tuesday to Saturday, 9 AM to 5 PM.'
-    url: 'https://www.challalujahbakery.com/'
-  - group: Where to eat and coffee
+  - group: Shop, coffee and dinner
     name: The Wicked Bean
     kind: CafeOrCoffeeShop
     type: Coffee truck
@@ -99,7 +87,7 @@ places:
     address: 11507 Highway 72 W
     why: 'A full coffee shop packed into a trailer, with espresso, specialty lattes, smoothies and beans it roasts itself. Monday to Saturday, 6 AM to 5 PM.'
     url: 'https://www.thewickedbean.com/'
-  - group: Where to eat and coffee
+  - group: Shop, coffee and dinner
     name: El Pueblito
     kind: Restaurant
     type: Mexican
@@ -157,12 +145,13 @@ places:
     type: Fish hatchery and birding
     area: West Fish Hatchery Road
     address: 977 W Fish Hatchery Rd
-    why: 'A state hatchery of shallow fish ponds. When the ponds are drained they turn to mudflats, one of the few places left in NWA for shorebirds and waterbirds.'
+    why: 'A working state hatchery of shallow fish ponds. When the ponds are drained, the mudflats draw shorebirds and waterbirds, which makes it one of the most important places in the area to see them.'
     url: 'https://www.agfc.com/things-to-do/state-fish-hatcheries/'
 ---
 ## Good to know
 
-- **Closed days:** Marrs Mercantile and The Wicked Bean close on Sundays. Challalujah Bakery is closed Sunday and Monday.
+- **Closed days:** Marrs Mercantile and The Wicked Bean close on Sundays.
+- **Fish hatchery:** it is a working hatchery run by the Arkansas Game and Fish Commission. Call 479-480-7160 before a visit.
 - **McKissic Station Park:** fishing is allowed in the lake and stream. Swimming is not.
 - **Dogs:** Cornerwoods Park, Riverwood Park and the Keller Road Dog Park all have dog parks. Keller Road has separate areas for large and small dogs.
 
