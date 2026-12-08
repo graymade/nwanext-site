@@ -38,7 +38,7 @@ groups:
   - name: Games and rainy days
     short: Games
     intro: 'Bowling, laser tag and golf simulators, all indoors.'
-    art: t-rainy
+    art: t-bowling
     tint: card
   - name: Golf and the Greenway
     short: Golf and Greenway

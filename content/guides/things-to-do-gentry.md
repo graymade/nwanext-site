@@ -32,7 +32,7 @@ groups:
   - name: Home cooking and coffee
     short: Eat and coffee
     intro: 'Pie, breakfast all day and a coffee stop.'
-    art: r-classics
+    art: r-pie
     tint: moss
   - name: Parks and nature
     short: Parks
