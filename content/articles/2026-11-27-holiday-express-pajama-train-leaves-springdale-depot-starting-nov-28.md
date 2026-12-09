@@ -21,6 +21,12 @@ graphic: >-
   /media/posts/holiday-express-pajama-train-leaves-springdale-depot-starting-nov-28.jpg
 image_alt: 'NWA Next Instagram post: Pajamas on, all aboard'
 show_image: true
+updates:
+  - date: '2026-12-09'
+    note: >-
+      The evening ride leaves at 6 PM, not 8 PM. The remaining Saturday
+      departures are 11 AM, 1 PM, 3 PM and 6 PM, and the 6 PM ride on Saturday,
+      Dec. 12 is already on a waitlist.
 credits:
   - 'Photo: Arkansas & Missouri Railroad'
 tags:
@@ -35,7 +41,7 @@ synced_from: 'instagram:DgP5-4HjogQ'
 ---
 Pajamas on, all aboard. 🚂
 
-The Arkansas and Missouri Railroad's Holiday Express Pajama Train rolls out of the Springdale Depot starting Saturday, November 28. It is a one-hour round trip to Johnson in vintage cars, with hot cocoa, cookies, Christmas stories, carols, and Santa visiting for photos. Saturday departures are 11 AM, 1 PM, and 3 PM, and the 8 PM ride is already on a waitlist, so book ahead. The train runs select dates through December 19.
+The Arkansas and Missouri Railroad's Holiday Express Pajama Train rolls out of the Springdale Depot starting Saturday, November 28. It is a one-hour round trip to Johnson in vintage cars, with hot cocoa, cookies, Christmas stories, carols, and Santa visiting for photos. Saturday departures are 11 AM, 1 PM, 3 PM, and 6 PM, and the 6 PM ride on Dec 12 is already on a waitlist, so book ahead. The train runs select dates through December 19.
 
 🚂 Season starts Sat Nov 28
 📍 Springdale Depot, downtown Springdale
