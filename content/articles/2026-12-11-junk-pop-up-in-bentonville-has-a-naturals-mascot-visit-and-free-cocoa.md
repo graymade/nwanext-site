@@ -34,6 +34,9 @@ tags:
   - northwestarkansas
   - nwa
   - shoplocal
+updates:
+  - date: '2026-12-11'
+    note: JUNK added Saturday hours, open 10 AM to 8 PM on Saturday, Dec. 12, for parade night.
 featured: false
 synced_from: 'instagram:Dg0Aye9E7Ox'
 ---
@@ -47,4 +50,5 @@ There is a new daily deal in store each day too, so it is worth a look either wa
 
 📍 117 W Central Ave, Bentonville
 🕚 Friday 11 AM to 6 PM
+🕚 Saturday 10 AM to 8 PM for parade night
 [@junkonthesquare](https://www.instagram.com/junkonthesquare/)
