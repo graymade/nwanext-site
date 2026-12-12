@@ -5,8 +5,8 @@ city: Springdale
 category: Events
 summary: >-
   The International Hot Cocoa Crawl returns to downtown Springdale on Friday,
-  Dec. 11, from 5 to 8 PM. Tickets, which include a commemorative mug, go on
-  sale Nov. 11 at 7 PM.
+  Dec. 11, from 5 to 8 PM. Advance tickets are sold out, with about 200 day-of
+  tickets at Shiloh Square from 5 PM.
 event_date: '2026-12-11'
 instagram: 'https://www.instagram.com/p/DfYKwkPkz0F/'
 format: post
@@ -16,6 +16,12 @@ graphic: >-
   /media/posts/international-hot-cocoa-crawl-returns-to-downtown-springdale-on-dec-11.jpg
 image_alt: 'NWA Next Instagram post: Mark your calendars, Springdale'
 show_image: true
+updates:
+  - date: '2026-12-11'
+    note: >-
+      Advance tickets are sold out. About 200 day-of tickets go on sale at
+      Shiloh Square at 5 PM, first come, first served, with a wristband and a
+      paper cocoa cup instead of a commemorative mug.
 credits:
   - 'Photo: downtownspringdale'
 sources:
@@ -35,16 +41,16 @@ synced_from: 'instagram:DfYKwkPkz0F'
 ---
 Mark your calendars, Springdale. The Hot Cocoa Crawl is back. ☕
 
-The International Hot Cocoa Crawl returns to downtown Springdale on Friday, December 11, from 5 to 8 PM. Your ticket gets you a commemorative mug and access to all the participating stops around downtown, each pouring its own international take on hot cocoa.
+The International Hot Cocoa Crawl returns to downtown Springdale on Friday, December 11, from 5 to 8 PM. Your ticket gets you access to all the participating stops around downtown, each pouring its own international take on hot cocoa.
 
-It's become a downtown holiday tradition, and tickets go on sale November 11 at 7 PM. Set a reminder and keep an eye on [@downtownspringdale](https://www.instagram.com/downtownspringdale/) for the ticket link and stop details as they drop.
+It's become a downtown holiday tradition. Advance tickets are sold out, and about 200 day-of tickets will be available at Shiloh Square starting at 5 PM, first come, first served. Day-of tickets come with a wristband and a paper cocoa cup instead of a commemorative mug.
 
 📍 Downtown Springdale
 🗓️ Friday, December 11, 5–8 PM
-🎟️ Tickets on sale November 11 at 7 PM
+🎟️ Advance tickets sold out, about 200 day-of tickets from 5 PM at Shiloh Square
 
 [@downtownspringdale](https://www.instagram.com/downtownspringdale/)
 
 ## More details
 
-Tickets are sold online through Humanitix, linked from the crawl page (Downtown Springdale).
+Advance tickets were sold online through Humanitix, linked from the crawl page (Downtown Springdale).
