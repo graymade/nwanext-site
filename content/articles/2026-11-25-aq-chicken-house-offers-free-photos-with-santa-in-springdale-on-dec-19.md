@@ -6,7 +6,13 @@ category: Events
 event_date: '2026-12-19'
 summary: >-
   AQ Chicken House at 100 W Emma Ave in downtown Springdale hosts free pictures
-  with Santa on Saturday, Dec. 19, from 4 to 6 PM.
+  with Santa on Saturday, Dec. 19, from 4 to 6 PM. Bring your phone to take your
+  own.
+updates:
+  - date: '2026-12-14'
+    note: >-
+      There is no photographer this year, so bring your phone to take your own
+      pictures with Santa. It is still free, with no sign-up needed.
 sources:
   - name: AQ Chicken House
     url: 'https://www.aqchicken.com/'
@@ -34,7 +40,7 @@ synced_from: 'instagram:DgLrM8QjAfx'
 ---
 Santa is making a stop in downtown Springdale 🎅
 
-AQ Chicken House is hosting free pictures with Santa on Saturday, December 19, from 4 to 6 PM. Swing by, say hi to the big guy, and grab a picture while you are there. No charge for the photo.
+AQ Chicken House is hosting free pictures with Santa on Saturday, December 19, from 4 to 6 PM. Swing by, say hi to the big guy, and grab a picture while you are there. Bring your phone for your own photo, no charge and no sign-up needed.
 
 🎅 Free picture with Santa
 📍 AQ Chicken House, 100 W Emma Ave, Springdale
