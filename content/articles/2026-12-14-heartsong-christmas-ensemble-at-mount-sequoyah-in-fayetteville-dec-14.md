@@ -11,7 +11,7 @@ sources:
 origin: site
 featured: false
 ---
-The Heartsong Christmas Community Ensemble performs Christmas music at Mount Sequoyah on Monday evening, Dec. 14. The concert is open to the community, and cookies and hot chocolate will be sold.
+The Heartsong Christmas Community Ensemble performs Christmas music at Mount Sequoyah on Monday evening, Dec. 14. The concert is open to the community, and cookies and hot chocolate will be served as concessions.
 
 📍 Clapp Auditorium, Mount Sequoyah, 150 N Skyline Dr, Fayetteville
 🕖 Mon Dec 14, 6 PM
